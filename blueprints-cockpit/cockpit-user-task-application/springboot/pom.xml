@@ -183,6 +183,15 @@
             <groupId>io.vanillabp.blueprint.cockpit-user-task-backend-springboot</groupId>
             <artifactId>loan-approval</artifactId>
             <version>${cockpit-user-task-backend.version}</version>
+            <exclusions>
+              <!-- The generator reads only the OpenAPI files of this jar. Without the exclusion, Maven
+                   resolves the whole tree of the jar without the BOM of the project, in versions nothing
+                   else uses, and they come from Central on every run. -->
+              <exclusion>
+                <groupId>*</groupId>
+                <artifactId>*</artifactId>
+              </exclusion>
+            </exclusions>
           </dependency>
         </dependencies>
         <executions>
