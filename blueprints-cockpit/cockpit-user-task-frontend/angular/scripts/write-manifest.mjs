@@ -5,8 +5,11 @@
 // browser-stats.json, the metafile of esbuild, which the CLI uses inside. This script moves that file
 // to build/meta.json, because bc-check-entries reads it and the cockpit does not.
 //
-// The CLI also writes main-<hash>.js, the build of src/entries.ts. The cockpit never loads it, and
-// no other file imports it, so this script deletes it. The CLI has no option to leave it out.
+// The CLI also writes main-<hash>.js, the build of src/entries.ts. The cockpit never loads it
+// directly, so this script deletes it when no other output imports it. The CLI has no option to
+// leave it out. Since Angular 22.3 the shared Angular chunk may import small helpers from it. Then
+// the file stays, and it stays in build/meta.json too. Loading it does nothing else, because it
+// only defines the entries.
 
 import { readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -37,7 +40,10 @@ const BROWSER_ENTRY = 'src/entries.ts';
 for (const [output, { entryPoint }] of Object.entries(outputs)) {
   if (entryPoint !== BROWSER_ENTRY) continue;
   const importers = Object.keys(outputs).filter((other) => outputs[other].imports.some(({ path }) => path === output));
-  if (importers.length > 0) throw new Error(`write-manifest: ${importers.join(', ')} import ${output}, so it cannot be deleted.`);
+  if (importers.length > 0) {
+    console.log(`write-manifest: keeps ${output}, ${importers.join(', ')} imports helpers from it`);
+    continue;
+  }
   unlinkSync(join(outdir, output));
   delete outputs[output];
 }

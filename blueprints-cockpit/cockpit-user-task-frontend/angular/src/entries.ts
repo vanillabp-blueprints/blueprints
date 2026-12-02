@@ -1,4 +1,4 @@
-// The entry point of the Angular CLI build, see angular.json. The cockpit never loads this file.
+// The entry point of the Angular CLI build, see angular.json. The cockpit never loads this file directly.
 // Each import() below makes the Angular CLI write the entry as an ES module of its own, with the
 // hash of its content in the file name, the way it writes a lazy loaded route.
 // scripts/write-manifest.mjs then names these files in bc-manifest.json. Angular itself goes into

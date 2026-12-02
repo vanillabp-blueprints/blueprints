@@ -47,7 +47,7 @@ the page. `npm run build` writes the module id and the build id into `src/bc-bui
 | `src/shared/angular-element.ts`        | an Angular component as a web component: one application, no zone.js, the style in each shadow root                                      |
 | `src/shared/api.ts`                    | `loanApproval`, the one instance of the generated `UserTasksApi` and `ResponseError`; base URL `/wm/loan-approval` from the OpenAPI file |
 | `src/entries.ts`                       | the entry point of `ng build`: one `import()` per entry, so each entry becomes an ES module of its own                                   |
-| `scripts/write-manifest.mjs`           | `bc-manifest.json` from the list of outputs of the Angular CLI; deletes `main-<hash>.js`, which nobody loads                             |
+| `scripts/write-manifest.mjs`           | `bc-manifest.json` from the list of outputs of the Angular CLI; deletes `main-<hash>.js` unless a chunk imports it                       |
 | `test/browser/user-task-forms.test.js` | the browser tests, with areas and with `all` only                                                                                        |
 
 ## Boilerplate files

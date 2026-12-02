@@ -386,7 +386,9 @@ asks for no `index.html` and no polyfills, and its entry point `src/entries.ts` 
 with `import()`. The CLI writes each of these as a file of its own with the hash of its content
 in the name, the same way it writes a lazy loaded route, and puts Angular into a chunk the two
 forms share. The cockpit never loads `src/entries.ts` itself, it loads the entries, so
-`scripts/write-manifest.mjs` deletes the file the CLI writes for it, `main-<hash>.js`. With
+`scripts/write-manifest.mjs` deletes the file the CLI writes for it, `main-<hash>.js`. Since
+Angular 22.3 the shared Angular chunk may import small helpers from that file. Then the script
+keeps it, and loading it has no side effect, because it only defines the entries. With
 `statsJson` the CLI also writes its list of outputs. `scripts/write-manifest.mjs` takes the file of
 each entry from that list and writes `bc-manifest.json`. That script is the only part of the build
 which is not Angular's own.
