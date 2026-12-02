@@ -45,7 +45,7 @@
     -->
     <blueprint.bpms>camunda7</blueprint.bpms>
     <!-- Generates the Java interfaces of the APIs from their OpenAPI files. -->
-    <openapi-generator.version>7.27.0</openapi-generator.version>
+    <openapi-generator.version>7.28.0</openapi-generator.version>
   </properties>
 
   <dependencyManagement>
