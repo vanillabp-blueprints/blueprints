@@ -63,6 +63,7 @@ controllers in line, or the page reaches nothing.
 | `loan-approval/src/main/java/.../model/Aggregate.java`                                 | the loan request, the id of the open task and the `Status`                                                                                                                             |
 | `loan-approval/src/test/java/.../LoanApprovalIT.java`                                  | withdraw and approve through the module, what the cockpit was told, and every OpenAPI operation mapped                                                                                 |
 | `loan-approval/src/test/java/.../CockpitSimulator.java`                                | starts the dev shell simulator as the cockpit of the test, and reads cases and user tasks from it                                                                                      |
+| `loan-approval/src/main/java/.../config/LoanApprovalModuleDetails.java`                | the `WorkflowModuleDetailsProvider` of the module: the group `LOAN_APPROVAL` of the demo user. Without it the cockpit hides the module from every user, and nobody gets its forms      |
 
 ## Boilerplate files
 

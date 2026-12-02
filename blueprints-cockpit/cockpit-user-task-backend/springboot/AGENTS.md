@@ -65,6 +65,7 @@ controllers in line, or a form reaches nothing.
 | `loan-approval/src/test/java/.../CockpitGuiApi.java`                            | stands in for the two answers of the official GUI API which `Cockpit` asks for, because the simulator does not know who is logged in                                                                           |
 | `loan-approval/src/main/java/.../config/LoanApprovalAutoConfiguration.java`     | the module wires itself: component scan, `@EntityScan` and `@EnableJpaRepositories` of its own package, with fully qualified bean names                                                                        |
 | `loan-approval/src/main/resources/META-INF/spring/...AutoConfiguration.imports` | names both auto-configurations                                                                                                                                                                                 |
+| `loan-approval/src/main/java/.../config/LoanApprovalModuleDetails.java`         | the `WorkflowModuleDetailsProvider` of the module: the group `RISK_ASSESSMENT` of the demo user. Without it the cockpit hides the module from every user, and nobody gets its forms                            |
 
 ## Boilerplate files
 

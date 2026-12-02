@@ -320,6 +320,7 @@ Compared to [`module-simulator`](https://github.com/vanillabp-blueprints/module-
 | `e-signature-callback.yaml`                                                         | the status `DECLINED`, and 400 only for a report without a known status                                                                                                                                                                         |
 | `pom.xml`                                                                           | its own coordinates and description, the modules `simulator` and `loan-approval` as aggregators, the version of JaCoCo                                                                                                                          |
 | `application/pom.xml`                                                               | the workflow module under its new artifact id, and the Maven profile `test-driver`                                                                                                                                                              |
+| `LoanApprovalModuleDetails.java`                                                    | new: names the groups which see the module in the cockpit, the group `LOAN_OFFICER` of the demo user                                                                                                                                            |
 
 ## Running it
 
@@ -439,6 +440,7 @@ both, and each test says which one it means: `aClerkAssessesTheRiskInTheBrowser`
 | `loan-approval/workflow-module/src/test/.../ContractSigningIT.java`               | one test per behaviour of the e-signature service: signs, declines, fails, never answers                                                                                                                                                    |
 | `loan-approval/workflow-module/src/test/.../LoanRequestIT.java`                   | loans declined at once, and a report about a contract the application does not know                                                                                                                                                         |
 | `loan-approval/workflow-module/src/test/.../ProcessDriverIT.java`                 | the REST API of the driver, and the reason it gives for an unreachable state                                                                                                                                                                |
+| `.../loanapproval/config/LoanApprovalModuleDetails.java`                          | names the groups which see the module in the cockpit: the group `LOAN_OFFICER` of the demo user                                                                                                                                             |
 
 The order of events in a test: `advanceTo` lets every step of the state prepare the test data,
 builds a `Scenario` and runs the steps. `LoanRequestedStep` reserves a customer at the simulated

@@ -230,6 +230,7 @@ Compared to [`module-single`](https://github.com/vanillabp-blueprints/module-sin
 | `application/.../Application.java`                                                                 | the parameter of `main` is `final`                                                                                                                                                                              |
 | `application-camunda8.yaml`                                                                        | `name-clash-avoidance: use-prefix`                                                                                                                                                                              |
 | `application/src/test/.../ExternalSystemUnavailableIT.java`                                        | new: the 503 a user gets when the credit rating is missing                                                                                                                                                      |
+| `LoanApprovalModuleDetails.java`                                                                   | new: names the groups which see the module in the cockpit, the group `LOAN_OFFICER` of the demo user                                                                                                            |
 
 ## Running it
 
@@ -327,20 +328,21 @@ EXTERNAL_SYSTEMS=real CREDIT_RATING_URL=... E_SIGNATURE_URL=... \
 
 ## How it works
 
-|                                                 File                                                  |                                         Role                                         |
-|-------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|
-| `.../loanapproval/ApiController.java`                                                                 | the GET request which asks for a loan, and the 503 when the credit rating is missing |
-| `.../loanapproval/Service.java`                                                                       | asks `creditRating`, starts the workflow, hands the contract to `contractSigning`    |
-| `external-systems/credit-rating/rest-adapter/.../CreditRatingRestAdapter.java`                        | calls the generated client, and turns its answer into a `CreditScore`                |
-| `.../loanapproval/WorkflowTaskHandler.java`                                                           | the user task, the service task, and the details the cockpit shows                   |
-| `external-systems/e-signature/rest-adapter/.../ContractSigningRestAdapter.java`                       | hands the contract over with the generated client, and the address for the callback  |
-| `simulator/application/src/main/java/blueprint/simulator/esignature/ESignatureTestApiController.java` | signs on request and calls the application back with the generated callback client   |
-| `external-systems/e-signature/rest-adapter/.../CallbackController.java`                               | implements the generated callback interface and calls `SignedContracts`              |
-| `.../loanapproval/SignedContractsHandler.java`                                                        | implements `SignedContracts` and calls `Service`                                     |
-| `.../loanapproval/Workflow.java`                                                                      | starts the workflow, completes the user task, correlates "Contract signed"           |
-| `simulator/application/src/main/java/blueprint/simulator/SimulatorApplication.java`                   | the simulator, which extends the dev shell simulator of the cockpit                  |
-| `loan-approval/src/test/.../LoanApprovalIT.java`                                                      | the whole loan approval against the simulator, and the cases where it is declined    |
-| `application/src/test/.../ExternalSystemUnavailableIT.java`                                           | the profile `real` with no system there, and the 503 a user gets                     |
+|                                                 File                                                  |                                              Role                                               |
+|-------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|
+| `.../loanapproval/ApiController.java`                                                                 | the GET request which asks for a loan, and the 503 when the credit rating is missing            |
+| `.../loanapproval/Service.java`                                                                       | asks `creditRating`, starts the workflow, hands the contract to `contractSigning`               |
+| `external-systems/credit-rating/rest-adapter/.../CreditRatingRestAdapter.java`                        | calls the generated client, and turns its answer into a `CreditScore`                           |
+| `.../loanapproval/WorkflowTaskHandler.java`                                                           | the user task, the service task, and the details the cockpit shows                              |
+| `external-systems/e-signature/rest-adapter/.../ContractSigningRestAdapter.java`                       | hands the contract over with the generated client, and the address for the callback             |
+| `simulator/application/src/main/java/blueprint/simulator/esignature/ESignatureTestApiController.java` | signs on request and calls the application back with the generated callback client              |
+| `external-systems/e-signature/rest-adapter/.../CallbackController.java`                               | implements the generated callback interface and calls `SignedContracts`                         |
+| `.../loanapproval/SignedContractsHandler.java`                                                        | implements `SignedContracts` and calls `Service`                                                |
+| `.../loanapproval/Workflow.java`                                                                      | starts the workflow, completes the user task, correlates "Contract signed"                      |
+| `simulator/application/src/main/java/blueprint/simulator/SimulatorApplication.java`                   | the simulator, which extends the dev shell simulator of the cockpit                             |
+| `loan-approval/src/test/.../LoanApprovalIT.java`                                                      | the whole loan approval against the simulator, and the cases where it is declined               |
+| `application/src/test/.../ExternalSystemUnavailableIT.java`                                           | the profile `real` with no system there, and the 503 a user gets                                |
+| `.../loanapproval/config/LoanApprovalModuleDetails.java`                                              | names the groups which see the module in the cockpit: the group `LOAN_OFFICER` of the demo user |
 
 The order of events: the API asks `Service` for a loan. `Service` asks the credit rating through
 its port. Like every method of `Service`, this runs in a transaction, so a database connection

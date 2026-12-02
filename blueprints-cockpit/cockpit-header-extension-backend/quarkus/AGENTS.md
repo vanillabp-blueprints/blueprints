@@ -99,9 +99,8 @@ controllers in line, or the start form reaches nothing.
    status. Check the values the
    OpenAPI requires and answer 400 before a process starts. Let the service pick the id of the
    aggregate and start the process through `Workflow`. Never ask the cockpit to start a case.
-4. If not every user of the cockpit may start the process, add a bean which implements
-   `WorkflowModuleDetailsProvider`, with the id of the module and the access group which may
-   see it. One bean per module. It decides which modules the cockpit lists for a user, and so
+4. Add a bean which implements `WorkflowModuleDetailsProvider`, with the id of the module and
+   the access group which may see it. A module without it is hidden from every user. One bean per module. It decides which modules the cockpit lists for a user, and so
    who may get the button at all. It does not decide about tasks and cases, and it does not
    protect the endpoint. Keep the feature role, the right to use the button, apart from the
    access group: list it in `group-hierarchy` of the module's configuration, standing for the

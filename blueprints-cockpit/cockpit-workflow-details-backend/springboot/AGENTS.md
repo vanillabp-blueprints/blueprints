@@ -65,6 +65,7 @@ controllers in line, or the page reaches nothing.
 | `loan-approval/src/test/java/.../CockpitSimulator.java`                                | starts the dev shell simulator as the cockpit of the test, and reads cases and user tasks from it                                                                                      |
 | `loan-approval/src/main/java/.../config/LoanApprovalAutoConfiguration.java`            | the module wires itself: component scan, `@EntityScan` and `@EnableJpaRepositories` of its own package, with fully qualified bean names                                                |
 | `loan-approval/src/main/resources/META-INF/spring/...AutoConfiguration.imports`        | names the auto-configuration                                                                                                                                                           |
+| `loan-approval/src/main/java/.../config/LoanApprovalModuleDetails.java`                | the `WorkflowModuleDetailsProvider` of the module: the group `LOAN_APPROVAL` of the demo user. Without it the cockpit hides the module from every user, and nobody gets its forms      |
 
 ## Boilerplate files
 
