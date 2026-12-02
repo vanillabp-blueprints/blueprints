@@ -133,6 +133,7 @@ Compared to [`cockpit-user-task-backend`](https://github.com/vanillabp-blueprint
 | `dev-shell-simulator.yaml` (test)                       | the demo user is in the group `LOAN_APPROVAL` instead of `RISK_ASSESSMENT`                                                 |
 | `loan-approval/pom.xml`                                 | the clients of the official GUI API only in the test scope, where the test reads what the simulator was told               |
 | `...AutoConfiguration.imports`                          | names only `LoanApprovalAutoConfiguration`                                                                                 |
+| `LoanApprovalModuleDetails.java`                        | new: names the groups which see the module in the cockpit, the group `LOAN_APPROVAL` of the demo user                      |
 
 ## Running it
 
@@ -197,6 +198,7 @@ sends.
 | `loan-approval/src/test/.../LoanApprovalIT.java`                                       | withdraws a loan request and approves another, and checks what the cockpit was told, through a client generated from the OpenAPI file |
 | `loan-approval/src/test/.../CockpitSimulator.java`                                     | runs the dev shell simulator of the cockpit for the test, and reads cases and user tasks from it                                      |
 | `.../loanapproval/config/LoanApprovalAutoConfiguration.java`                           | wires the module into any application which has it as a dependency                                                                    |
+| `.../loanapproval/config/LoanApprovalModuleDetails.java`                               | names the groups which see the module in the cockpit: the group `LOAN_APPROVAL` of the demo user                                      |
 
 The order of events: the BPMS starts the workflow, and the cockpit adapter reports the case with
 the details of `WorkflowTaskHandler#workflowDetails`. The BPMS creates "Review loan request" and

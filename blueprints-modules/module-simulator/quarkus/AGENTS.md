@@ -99,6 +99,7 @@ Names this blueprint adds:
 | `application/src/main/resources/application-local.yaml`                                      | every adapter points at the simulator                                                                                                                                                                                              |
 | `application/src/main/resources/application-real.yaml`                                       | every adapter points at the real system, addresses from the environment                                                                                                                                                            |
 | `application/src/test/java/.../ExternalSystemUnavailableIT.java`                             | proves the 503 in the profile `real`                                                                                                                                                                                               |
+| `loan-approval/src/main/java/.../config/LoanApprovalModuleDetails.java`                      | the `WorkflowModuleDetailsProvider` of the module: the group `LOAN_OFFICER` of the demo user. Without it the cockpit hides the module from every user, and nobody gets its forms                                                   |
 
 ## Boilerplate files
 

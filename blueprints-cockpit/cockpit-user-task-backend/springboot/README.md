@@ -197,6 +197,7 @@ Compared to [`bpmn-user-task`](https://github.com/vanillabp-blueprints/bpmn-user
 | `dev-shell-simulator.yaml` (test)          | new: the one demo user of the dev shell simulator                                                                                          |
 | `pom.xml`                                  | no `application` module; the versions of the cockpit and of its adapter for Camunda 8, instead of `blueprint.bpms`                         |
 | `application/`                             | deleted: the application is a repository of its own, see below                                                                             |
+| `LoanApprovalModuleDetails.java`           | new: names the groups which see the module in the cockpit, the group `RISK_ASSESSMENT` of the demo user                                    |
 
 There is no application module. The application is a repository of its own, see above. So the
 blueprint has no smoke test of an application either. The application repository brings it.
@@ -290,6 +291,7 @@ does. The frontend's README shows how.
 | `loan-approval/src/test/.../CockpitSimulator.java`                                     | runs the dev shell simulator of the cockpit for the test                                                         |
 | `loan-approval/src/test/.../CockpitGuiApi.java`                                        | stands in for the official GUI API of the cockpit which `Cockpit` asks                                           |
 | `.../loanapproval/config/LoanApprovalAutoConfiguration.java`                           | wires the module into any application which has it as a dependency                                               |
+| `.../loanapproval/config/LoanApprovalModuleDetails.java`                               | names the groups which see the module in the cockpit: the group `RISK_ASSESSMENT` of the demo user               |
 
 The order of events: the BPMS creates "Assess risk" and calls `WorkflowTaskHandler#assessRisk`.
 The handler hands the id over to `Service`, which keeps it on the aggregate. In the same moment

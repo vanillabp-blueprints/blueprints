@@ -37,8 +37,9 @@ import io.vanillabp.spi.cockpit.workflowmodules.WorkflowModuleDetailsProvider;
  *
  * <p>
  * The module brings this bean itself, because the access group is a decision of the module.
- * Without such a bean, every user of the cockpit sees the module. An application which names the
- * group differently, for each customer for example, takes the group from its configuration here.
+ * Without such a bean, the module names no group, and the cockpit hides it from every user. An
+ * application which names the group differently, for each customer for example, takes the group
+ * from its configuration here.
  * </p>
  *
  * @see <a href=

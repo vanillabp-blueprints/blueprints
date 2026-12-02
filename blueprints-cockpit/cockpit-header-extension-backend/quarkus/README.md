@@ -93,7 +93,7 @@ the start form.
 
 The bean decides nothing about the task list and the case list. Whether a user sees a task or a
 case is decided for each of them, from what the cockpit adapter reported. A module without such a
-bean is visible to everybody.
+bean names no group, and the cockpit hides it from every user.
 
 The bean does not protect the endpoint either. Somebody who knows the address can still post to
 it. How a module protects its endpoints is the subject of a blueprint of its own about roles and

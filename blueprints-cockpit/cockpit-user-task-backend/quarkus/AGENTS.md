@@ -62,6 +62,7 @@ request. Keep the server of the OpenAPI, the path of `workflow-module-uri` and t
 | `loan-approval/src/test/java/.../LoanApprovalIT.java`                       | both tasks through the endpoints, what the cockpit was told, and every OpenAPI operation mapped                                                                                                                |
 | `loan-approval/src/test/java/.../CockpitSimulator.java`                     | starts the dev shell simulator as the cockpit of the test                                                                                                                                                      |
 | `loan-approval/src/test/java/.../CockpitGuiApi.java`                        | stands in for the two answers of the official GUI API which `Cockpit` asks for, because the simulator does not know who is logged in                                                                           |
+| `loan-approval/src/main/java/.../config/LoanApprovalModuleDetails.java`     | the `WorkflowModuleDetailsProvider` of the module: the group `RISK_ASSESSMENT` of the demo user. Without it the cockpit hides the module from every user, and nobody gets its forms                            |
 
 ## Boilerplate files
 
