@@ -80,11 +80,25 @@ jobs:
           # nightly spells that name out so this reading does not depend on how GitHub
           # builds a name out of a matrix entry. Nothing else in that workflow starts this
           # way: 'discover' collects the blueprints and 'platform' reads the snapshot.
-          gh api --paginate "repos/$GH_REPO/actions/runs/$RUN_ID/jobs" \
-            --jq '.jobs[]
-                  | select(.name | startswith("freshness ("))
-                  | [.name, .conclusion, .id, .html_url]
-                  | @tsv' > "$work/jobs.tsv"
+          #
+          # A night has more than three hundred jobs, and GitHub sometimes answers one page of
+          # that list with 502. One such answer ended this workflow with nothing but
+          # "gh: Server Error (HTTP 502)". So the list is asked for up to five times, a hundred
+          # jobs per page, and a list which never comes says so on the run page.
+          for attempt in 1 2 3 4 5; do
+            if gh api --paginate "repos/$GH_REPO/actions/runs/$RUN_ID/jobs?per_page=100" \
+                --jq '.jobs[]
+                      | select(.name | startswith("freshness ("))
+                      | [.name, .conclusion, .id, .html_url]
+                      | @tsv' > "$work/jobs.tsv"; then
+              break
+            fi
+            if [ "$attempt" -eq 5 ]; then
+              echo "::error title=The jobs of the nightly could not be read::GitHub did not hand out the job list of run $RUN_ID after five tries. Start this workflow again later."
+              exit 1
+            fi
+            sleep $((attempt * 30))
+          done
 
           : > "$work/red.tsv"
           built=0
