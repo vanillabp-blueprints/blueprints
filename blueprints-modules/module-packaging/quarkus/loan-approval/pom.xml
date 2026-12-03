@@ -17,7 +17,7 @@
     <maven.compiler.release>21</maven.compiler.release>
     <!-- The BPMS profile of the build, named once on the Maven command line. -->
     <bpms>none</bpms>
-    <quarkus.version>3.40.1.2</quarkus.version>
+    <quarkus.version>3.40.2</quarkus.version>
     <jandex-maven-plugin.version>3.6.1</jandex-maven-plugin.version>
     <lombok.version>1.18.48</lombok.version>
     <assertj.version>3.27.7</assertj.version>
@@ -27,7 +27,7 @@
     <cibseven-adapter.version>2.0.0-2.2-SNAPSHOT</cibseven-adapter.version>
     <operaton-adapter.version>2.0.0-SNAPSHOT</operaton-adapter.version>
     <!-- Generates the Java interface of the API from its OpenAPI file. -->
-    <openapi-generator.version>7.27.0</openapi-generator.version>
+    <openapi-generator.version>7.28.0</openapi-generator.version>
     <!-- The plugins of the build, named so the build stays reproducible without a parent. -->
     <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
     <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>

@@ -46,7 +46,7 @@
     <operaton-engine.version>2.2.1</operaton-engine.version>
     <cibseven-engine.version>2.2.0</cibseven-engine.version>
     <!-- Generates the Java interfaces of the APIs from their OpenAPI files. -->
-    <openapi-generator.version>7.27.0</openapi-generator.version>
+    <openapi-generator.version>7.28.0</openapi-generator.version>
   </properties>
 
   <dependencyManagement>

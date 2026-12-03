@@ -57,7 +57,7 @@
       the same train on Spring Boot 4.1. The Spring Boot parent wins for everything the two
       have in common.
     -->
-    <spring-cloud.version>2025.1.4</spring-cloud.version>
+    <spring-cloud.version>2025.1.5</spring-cloud.version>
   </properties>
 
   <dependencyManagement>
