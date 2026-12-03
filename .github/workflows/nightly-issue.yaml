@@ -83,10 +83,11 @@ jobs:
           #
           # A night has more than three hundred jobs, and GitHub sometimes answers one page of
           # that list with 502. One such answer ended this workflow with nothing but
-          # "gh: Server Error (HTTP 502)". So the list is asked for up to five times, a hundred
-          # jobs per page, and a list which never comes says so on the run page.
+          # "gh: Server Error (HTTP 502)". So the list is asked for up to five times, fifty
+          # jobs per page (GitHub failed a page of a hundred more often than smaller ones),
+          # and a list which never comes says so on the run page.
           for attempt in 1 2 3 4 5; do
-            if gh api --paginate "repos/$GH_REPO/actions/runs/$RUN_ID/jobs?per_page=100" \
+            if gh api --paginate "repos/$GH_REPO/actions/runs/$RUN_ID/jobs?per_page=50" \
                 --jq '.jobs[]
                       | select(.name | startswith("freshness ("))
                       | [.name, .conclusion, .id, .html_url]
