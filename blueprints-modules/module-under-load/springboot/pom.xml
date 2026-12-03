@@ -49,7 +49,7 @@
     <cibseven-adapter.version>2.0.0-2.2-SNAPSHOT</cibseven-adapter.version>
     <operaton-adapter.version>2.0.0-SNAPSHOT</operaton-adapter.version>
     <!-- Generates the Java code of the APIs from their OpenAPI files. -->
-    <openapi-generator.version>7.27.0</openapi-generator.version>
+    <openapi-generator.version>7.28.0</openapi-generator.version>
     <!-- The support library of the Business Cockpit, which builds the REST clients from keys. -->
     <businesscockpit.version>1.0.0-SNAPSHOT</businesscockpit.version>
   </properties>

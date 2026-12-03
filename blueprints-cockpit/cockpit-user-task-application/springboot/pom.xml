@@ -47,7 +47,7 @@
     <businesscockpit.version>1.0.0-SNAPSHOT</businesscockpit.version>
     <businesscockpit-camunda8.version>1.0.0-8.10-SNAPSHOT</businesscockpit-camunda8.version>
     <!-- Generates the clients of the smoke test from the OpenAPI files of the workflow module. -->
-    <openapi-generator.version>7.27.0</openapi-generator.version>
+    <openapi-generator.version>7.28.0</openapi-generator.version>
     <!--
       The two parts this application is made of. Each one has a release of its own: first the
       backend, then the frontend, then this application. A bot such as Renovate moves these
