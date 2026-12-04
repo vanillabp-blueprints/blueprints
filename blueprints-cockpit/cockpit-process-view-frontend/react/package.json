@@ -31,7 +31,7 @@
     "start": "node scripts/start.mjs"
   },
   "dependencies": {
-    "bpmn-js": "18.31.1",
+    "bpmn-js": "18.33.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
