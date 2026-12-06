@@ -93,8 +93,8 @@ If you cloned without it, `git submodule update --init` fetches the submodule la
 ### The module kit
 
 `@vanillabp/bc-module-kit` and `@vanillabp/bc-module-host` come from npmjs.com like every other
-package. While the kit is a prerelease, `package.json` pins both versions exactly. To take a newer
-snapshot, raise the pinned version and run `npm install`.
+package. `package.json` pins both versions exactly. To take a newer release, raise the pinned
+version and run `npm install`.
 
 ### Build and test
 
