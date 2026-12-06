@@ -27,8 +27,8 @@
       "enabled": false
     },
     {
-      "description": "The SPIN JSON dataformat of Camunda 7, Operaton and CIB seven has to have the version of the engine the adapter brings. A blueprint names that version in a property next to the adapter version, and it is raised together with the adapter. A newer dataformat on its own would run against an older engine.",
-      "matchPackageNames": ["/^org\\.(camunda|operaton|cibseven)\\.bpm:[a-z]+-engine-plugin-spin$/", "/^org\\.(camunda|operaton|cibseven)\\.spin:/"],
+      "description": "The SPIN JSON dataformat of Camunda 7, Operaton and CIB seven has to have the version of the engine the adapter brings. A blueprint names that version in a property next to the adapter version, and it is raised together with the adapter. A newer dataformat on its own would run against an older engine. The json-path which the dataformat of CIB seven 3.0 needs (cibseven-json-path.version) is the version CIB seven names, and it follows the engine the same way.",
+      "matchPackageNames": ["/^org\\.(camunda|operaton|cibseven)\\.bpm:[a-z]+-engine-plugin-spin$/", "/^org\\.(camunda|operaton|cibseven)\\.spin:/", "com.jayway.jsonpath:json-path"],
       "enabled": false
     },
     {
