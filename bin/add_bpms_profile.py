@@ -43,7 +43,7 @@ ENGINES = {
         "name": "Operaton",
         "group_id": "io.vanillabp",
         "artifact_prefix": "operaton-adapter",
-        "version": "2.0.0-SNAPSHOT",
+        "version": "2.0.1-SNAPSHOT",
         "webapps_path": "/operaton",
         "readme": (
             "[Operaton](https://operaton.org), the open source successor of Camunda 7, is"
@@ -56,7 +56,7 @@ ENGINES = {
         "name": "CIB seven",
         "group_id": "io.vanillabp",
         "artifact_prefix": "cibseven-adapter",
-        "version": "2.0.0-2.2-SNAPSHOT",
+        "version": "2.0.1-3.0-SNAPSHOT",
         # CIB seven kept the path of Camunda 7.
         "webapps_path": "/camunda",
         "readme": (

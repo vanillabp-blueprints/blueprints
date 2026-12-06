@@ -855,7 +855,7 @@ the new line into this table.
 | Java                         | 21             |
 | Spring Boot                  | 4.1.x          |
 | Quarkus                      | 3.37.x         |
-| `io.vanillabp:vanillabp-bom` | 2.0.0-SNAPSHOT |
+| `io.vanillabp:vanillabp-bom` | 2.0.1-SNAPSHOT |
 
 `io.vanillabp:vanillabp-bom` manages the versions of the VanillaBP artifacts. A BPMS adapter is
 released on its own and has its own version. So its coordinate is in the BPMS profile of every
