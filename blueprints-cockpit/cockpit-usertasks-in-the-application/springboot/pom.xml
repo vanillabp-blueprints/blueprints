@@ -43,8 +43,8 @@
       have the same version as the engine, so these follow the adapters, not Renovate.
     -->
     <camunda7-engine.version>7.24.0</camunda7-engine.version>
-    <operaton-engine.version>2.2.1</operaton-engine.version>
-    <cibseven-engine.version>2.2.0</cibseven-engine.version>
+    <operaton-engine.version>2.2.2</operaton-engine.version>
+    <cibseven-engine.version>3.0.0</cibseven-engine.version>
     <!--
       The Business Cockpit is released on its own, not with VanillaBP. The module takes only
       its Spring Boot support, for the exceptions about a task id.

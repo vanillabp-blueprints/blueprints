@@ -51,8 +51,8 @@
       have the same version as the engine, so these follow the adapters, not Renovate.
     -->
     <camunda7-engine.version>7.24.0</camunda7-engine.version>
-    <operaton-engine.version>2.2.1</operaton-engine.version>
-    <cibseven-engine.version>2.2.0</cibseven-engine.version>
+    <operaton-engine.version>2.2.2</operaton-engine.version>
+    <cibseven-engine.version>3.0.0</cibseven-engine.version>
     <!-- Generates the Java interfaces of the APIs from their OpenAPI files. -->
     <openapi-generator.version>7.28.0</openapi-generator.version>
   </properties>
