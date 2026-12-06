@@ -2,7 +2,7 @@
 #
 # Writes down which platform build the current Maven run resolved.
 #
-# Every VanillaBP artifact is 2.0.0-SNAPSHOT until the release, and the platform publishes
+# A VanillaBP snapshot keeps its version until the next release, and the platform publishes
 # under that same string several times a day, so the version a build reports says nothing
 # about which platform it met. The timestamp and the build number do, and they name a
 # platform build which can be read next to the one before it.

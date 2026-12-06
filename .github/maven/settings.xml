@@ -1,14 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Where CI reads the VanillaBP 2.0.0-SNAPSHOT artifacts from.
+  Where CI reads the VanillaBP artifacts from.
 
-  Until 2.0.0 is released, spi-for-java, the platform, the BPMS adapters and the Business
-  Cockpit publish their snapshots to two places: the snapshot repository of Maven Central,
-  which needs no login, and GitHub Packages of the vanillabp organization, which needs a token
-  even for public packages.
+  Releases come from Maven Central. The snapshots of spi-for-java, the platform, the BPMS
+  adapters and the Business Cockpit are published to two places: the snapshot repository of
+  Maven Central, which needs no login, and GitHub Packages of the vanillabp organization, which
+  needs a token even for public packages.
 
-  The environment variable VBP_SNAPSHOTS_FROM picks one. The workflows take it from the Actions
-  variable VANILLABP_SNAPSHOTS_FROM of the organization:
+  The profile 'vanillabp-snapshots' below reads the snapshot repository. It is in
+  <activeProfiles> while the blueprint POMs name snapshots. Once they name releases, that line
+  goes, and only the nightly build reads snapshots: it names the profile on the command line
+  with -Pvanillabp-snapshots, which a Quarkus test sees as well (see bin/mvn_with_retry.sh). The
+  nightly does that already, so removing the line is all the switch takes here.
+
+  The environment variable VBP_SNAPSHOTS_FROM picks where the snapshots come from. The workflows
+  take it from the Actions variable VANILLABP_SNAPSHOTS_FROM of the organization:
   - 'central' (the variable is not set): from 'central-snapshots' below.
   - 'github-packages': from 'vanillabp-github-packages' below, with the GITHUB_TOKEN of the run
     in VBP_PACKAGES_READ_TOKEN. Maven Central is then not asked for any VanillaBP snapshot, so
@@ -20,9 +26,9 @@
   A group is added when a build in this repository starts to resolve an artifact from there.
 
   This file is build infrastructure and deliberately not a <repositories> section of a
-  blueprint POM: a blueprint shows what an application needs, and after the release that
-  is Maven Central and nothing else. It works locally as well. There VBP_SNAPSHOTS_FROM is
-  empty, and everything comes from Maven Central.
+  blueprint POM: a blueprint shows what an application needs, and that is Maven Central and
+  nothing else. It works locally as well. There VBP_SNAPSHOTS_FROM is empty, and everything
+  comes from Maven Central and its snapshot repository.
 -->
 <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -36,6 +42,8 @@
     </servers>
     <activeProfiles>
         <activeProfile>github</activeProfile>
+        <!-- while the blueprint POMs name snapshots, see the top of this file -->
+        <activeProfile>vanillabp-snapshots</activeProfile>
     </activeProfiles>
     <profiles>
         <profile>
@@ -74,9 +82,15 @@
                         <enabled>true</enabled>
                     </releases>
                 </repository>
-                <!-- what a blueprint builds on: the BOM, the Spring Boot and Quarkus support,
-                     the schema and the BPMS adapters. They live in the snapshot repository of
-                     Maven Central, which needs no login -->
+            </repositories>
+        </profile>
+        <profile>
+            <id>vanillabp-snapshots</id>
+            <repositories>
+                <!-- the snapshots of what a blueprint builds on: the BOM, the Spring Boot and
+                     Quarkus support, the schema, the BPMS adapters and the Business Cockpit.
+                     They live in the snapshot repository of Maven Central, which needs no
+                     login -->
                 <repository>
                     <id>central-snapshots</id>
                     <url>https://central.sonatype.com/repository/maven-snapshots/</url>

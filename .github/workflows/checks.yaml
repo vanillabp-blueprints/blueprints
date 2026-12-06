@@ -83,3 +83,8 @@ jobs:
       # index declares the missing platform 'not-applicable'.
       - name: Compare the platform twins of every blueprint
         run: python bin/check_twin_diff.py blueprints.yaml
+      # The nightly build writes the snapshots of .github/nightly-snapshots.properties into the
+      # blueprint POMs. A property which was renamed, or a line still on the snapshot of a
+      # version the POMs already name as a release, would make it build the wrong thing.
+      - name: Check that the snapshots of the nightly fit the blueprint POMs
+        run: python bin/nightly_snapshots.py --check

@@ -857,6 +857,9 @@ the new line into this table.
 | Quarkus                      | 3.37.x         |
 | `io.vanillabp:vanillabp-bom` | 2.0.1-SNAPSHOT |
 
+The blueprints build against the versions their POMs name. Only the nightly build uses others:
+the snapshots of `.github/nightly-snapshots.properties`, see `When the night goes red`.
+
 `io.vanillabp:vanillabp-bom` manages the versions of the VanillaBP artifacts. A BPMS adapter is
 released on its own and has its own version. So its coordinate is in the BPMS profile of every
 blueprint POM, and that adapter documents its version. Neither is repeated here. A second place
@@ -888,7 +891,7 @@ There are four workflows, and they answer four different questions.
 |----------------------|-------------------------------------------------------------------------------------------------|
 | `checks.yaml`        | do index, documentation, file tables, harness copies, platform twins and BPMS profiles agree?   |
 | `build.yaml`         | does every blueprint build and test, alone and through the aggregator, on every BPMS it claims? |
-| `nightly.yaml`       | does it still, against the platform snapshot as it is published today?                          |
+| `nightly.yaml`       | does it still against the snapshots of VanillaBP, the adapters and the cockpit of today?        |
 | `nightly-issue.yaml` | does anybody hear about it when the night says no?                                              |
 
 The job which matters most is `blueprint`. It builds `<group>/<blueprint-id>/<platform>/` with
@@ -972,16 +975,21 @@ nightly issue.
 
 ### Reading the VanillaBP snapshots
 
-Until 2.0.0 is released, `spi-for-java`, the platform and the BPMS adapters publish their
+`spi-for-java`, the platform, the BPMS adapters and the Business Cockpit publish their
 snapshots to the snapshot repository of Maven Central, which needs no login.
-`.github/maven/settings.xml` names it, and the same file works locally. The
-blueprint POMs stay free of all this. A blueprint shows what an application needs, and after
-the release that is Maven Central.
+`.github/maven/settings.xml` names it in the profile `vanillabp-snapshots`, and the same file
+works locally. The blueprint POMs stay free of all this. A blueprint shows what an application
+needs, and that is Maven Central.
+
+While the blueprint POMs name snapshots, the settings file turns that profile on for every
+build. The nightly build also names it on the command line, with `-Pvanillabp-snapshots`. So
+once the POMs name releases, the line in `<activeProfiles>` goes, every other build reads
+Maven Central only, and the nightly keeps reading the snapshots.
 
 ### Which platform a run built against
 
-Every framework artifact is `2.0.0-SNAPSHOT`, and the framework publishes under that version
-several times a day. So the version in a build log does not say which framework a run used. Two
+A snapshot of the framework keeps its version until the next release, and the framework
+publishes under that version several times a day. So the version in a build log does not say which framework a run used. Two
 runs of the same branch can mean different things.
 
 `bin/platform_snapshot.sh` writes it down. `build.yaml` calls it in the aggregator job and in
@@ -1012,15 +1020,34 @@ platform change which breaks a blueprint. It has happened. A change in the Sprin
 integration left two blueprints unable to compile, every pull request stayed green, and a
 person found it a day later.
 
-`nightly.yaml` is the build which reads the platform snapshot from where it is published. It
-asks to run at 02:07 UTC. It only asks, because GitHub puts a scheduled run into a queue instead
+`nightly.yaml`, the `Nightly SNAPSHOTs build` of the README, builds every blueprint on every
+BPMS against the snapshots which VanillaBP, the BPMS adapters and the Business Cockpit publish
+from their main branches today. It does not take the versions of the blueprint POMs. It takes
+them from `.github/nightly-snapshots.properties`, one line `property=version` per POM property,
+and `bin/nightly_snapshots.py --apply` writes them into the blueprint POMs of its own checkout
+before anything is resolved. Nothing of that is committed. The npm module kit is not in that
+file: the frontends take its releases, and Renovate proposes them.
+
+So a red night is a signal for the next release. That release breaks a blueprint, or it needs a
+change in one. It is no alarm for somebody who copies a blueprint today, because the blueprints
+build against what their POMs name, and `build.yaml` checks that on every pull request.
+
+The POM files are rewritten, not overridden with `-D` on the command line, because a Quarkus
+test resolves the deployment artifacts of its extensions with a resolver of its own, and that
+resolver reads the POMs again. `checks.yaml` runs `bin/nightly_snapshots.py --check` on every
+pull request. It fails when a property of the file is in no POM, when a version there is no
+snapshot, or when a line is still on the snapshot of a version the POMs already name as a
+release.
+
+The workflow asks to run at 02:07 UTC. It only asks, because GitHub puts a scheduled run into a queue instead
 of starting it. The odd minute is because that queue is longest on the hour. The run also comes
 after the four platform repositories which measure the same published snapshot, the last of them
 at 01:11.
 
-It starts with the job `platform`. That job writes down which platform build the night got. No
-job of that run restores the Maven cache, and every job resolves its snapshots with
-`--update-snapshots`. So nothing here can quietly build against yesterday's framework.
+It starts with the job `platform`. That job writes down which platform build the night got and
+which versions the file gave it. The jobs restore the Maven cache of `main`, but they delete
+every snapshot in it first, and every job resolves its snapshots with `--update-snapshots`. So
+nothing here can quietly build against yesterday's framework.
 
 Every job which builds a blueprint, an application or a bundle resolves its snapshots in a step
 of its own, with `bin/resolve_snapshots_at_once.sh`, and then builds with
@@ -1054,13 +1081,30 @@ is open, every further red night is a comment on it, and so is the first night w
 again. Whoever fixes the break closes the issue. Nothing closes it on its own.
 
 This is the same build by hand. Run it when the issue names a blueprint. The issue also names
-the BPMS, and that is the profile to pass:
+the BPMS, and that is the profile to pass. The first line rewrites the POMs of your working
+tree, and the last one takes that back, together with any other change to a POM. So start from
+a clean tree:
 
 ```bash
+bin/nightly_snapshots.py --apply
 cd <group>/<blueprint-id>/<platform>
-mvn -s ../../../.github/maven/settings.xml \
-  --update-snapshots -P<bpms> verify
+mvn -s "$PWD/../../../.github/maven/settings.xml" \
+  --update-snapshots -Pvanillabp-snapshots -P<bpms> verify
+cd - && git checkout -- '*pom.xml'
 ```
+
+### After a release
+
+`.github/nightly-snapshots.properties` is the one place to change for the nightly. When a
+repository of the framework releases, its line there moves to the next snapshot that repository
+builds on `main`, for example from `2.0.1-SNAPSHOT` to `2.0.2-SNAPSHOT` once 2.0.1 is out. The
+blueprint POMs move to the release in the same pull request, and `checks.yaml` makes sure that
+the two do not end up the wrong way round.
+
+The first time the blueprint POMs name releases only, two more lines go: the
+`<activeProfile>vanillabp-snapshots</activeProfile>` in `.github/maven/settings.xml`, and the
+`VBP_SNAPSHOTS_FROM` of the workflows other than `nightly.yaml`, which would otherwise still
+turn on the profile for GitHub Packages. The nightly needs neither change.
 
 ## Dependency updates
 
@@ -1072,8 +1116,10 @@ the matrix does not compete with the branch somebody works on.
 Two exceptions are on purpose:
 
 - VanillaBP and the BPMS adapters are left out. Their versions follow the framework and are
-  raised when a release is cut. Once an adapter which pins its engine is released, the preset
-  it ships keeps an update inside the line the blueprints build against.
+  raised when a release is cut, together with their lines in
+  `.github/nightly-snapshots.properties` (see `After a release`). Once an adapter which pins its
+  engine is released, the preset it ships keeps an update inside the line the blueprints build
+  against.
 - Spring Boot and Quarkus are not merged automatically. Their versions are also written in the
   table under `Versions` above, and a bot cannot carry them there.
 
