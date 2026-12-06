@@ -218,8 +218,8 @@ jobs:
             # adapter default 'by-adapter' would ask for. A VANILLABP_* entry here would
             # override what the blueprint documents, which is the thing being tested.
           } >> "$GITHUB_ENV"
-      # --update-snapshots because everything VanillaBP is a SNAPSHOT until 2.0.0 is
-      # released: the Maven cache of this runner holds yesterday's, and Maven would keep it
+      # --update-snapshots while the blueprint POMs name VanillaBP snapshots: the Maven
+      # cache of this runner holds yesterday's, and Maven would keep it
       # for the rest of the day. A blueprint would then be built against a framework which
       # no longer exists, which has cost a red build more than once.
       # In a step of its own, so that every snapshot comes from the same minute and not from

@@ -3,7 +3,7 @@
 # Resolves every dependency of a build in one short step, the VanillaBP snapshots with them,
 # so that the build which follows reads all of them from one publish.
 #
-# Everything VanillaBP is 2.0.0-SNAPSHOT until the release, and the repositories of the
+# A VanillaBP snapshot keeps its version until the next release, and the repositories of the
 # framework publish several times a day. A publish takes about ten minutes, one artifact after
 # the other. A build with --update-snapshots asks for each snapshot only when a module first
 # needs it, and a build with tests runs for up to twenty minutes. So a build which overlaps a

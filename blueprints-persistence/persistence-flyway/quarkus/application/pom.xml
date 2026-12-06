@@ -335,7 +335,7 @@
           version and names them. Nothing is copied into this repository: raising this property
           raises the schema with it.
         -->
-        <cibseven-engine.version>2.2.0</cibseven-engine.version>
+        <cibseven-engine.version>3.0.0</cibseven-engine.version>
         <!-- CIB seven ships one set of scripts per database, and this is the one this blueprint runs. -->
         <cibseven-engine.database>h2</cibseven-engine.database>
       </properties>

@@ -41,7 +41,7 @@ load-run:
 loan-approval:
   client:
     base-url: http://localhost:8080
-    read-timeout: 30s
+    read-timeout: PT30S
 logging:
   level:
     blueprint.simulator: INFO
