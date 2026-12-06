@@ -7,8 +7,14 @@ one repository which holds many projects. Here these are many small projects. Ea
 and explains one aspect of building a business process application with VanillaBP.
 
 [![Build](https://github.com/vanillabp-blueprints/blueprints/actions/workflows/build.yaml/badge.svg)](https://github.com/vanillabp-blueprints/blueprints/actions/workflows/build.yaml)
-[![Nightly build](https://github.com/vanillabp-blueprints/blueprints/actions/workflows/nightly.yaml/badge.svg)](https://github.com/vanillabp-blueprints/blueprints/actions/workflows/nightly.yaml)
+[![Nightly SNAPSHOTs build](https://github.com/vanillabp-blueprints/blueprints/actions/workflows/nightly.yaml/badge.svg)](https://github.com/vanillabp-blueprints/blueprints/actions/workflows/nightly.yaml)
 [![Apache License V.2](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](./LICENSE)
+
+The nightly SNAPSHOTs build checks every blueprint against the current snapshots of
+VanillaBP, the BPMS adapters and the Business Cockpit, so it shows early what the next releases
+bring. Red means that the next release would break a blueprint, or needs a change in it. The
+blueprints themselves build against the versions named in their POMs, and the `Build` badge
+shows that.
 
 **This README is for contributors.** If you look for a blueprint to use, start at the
 [organisation page](https://github.com/vanillabp-blueprints). It lists all blueprints by
@@ -97,7 +103,7 @@ of the blueprint in `blueprints.yaml` names the same set. CI builds against that
 A pull request builds every blueprint it touches on Camunda 7 only. A blueprint which does not
 run on Camunda 7 builds on the first BPMS of its entry. Every merge to `main` and the nightly
 build test every BPMS of the entry, so a blueprint which breaks on another BPMS shows up the
-next morning at the latest, in the `Nightly build` badge above. CONTRIBUTING.md has the details.
+next morning at the latest, in the `Nightly SNAPSHOTs build` badge above. CONTRIBUTING.md has the details.
 
 What a BPMS does behind its profile is not explained here. The wiki of its adapter explains it,
 and `Documentation of VanillaBP itself` below links it. A blueprint which needed that knowledge
