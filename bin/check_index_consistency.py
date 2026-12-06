@@ -9,6 +9,12 @@ here, the '<modules>' of the root POM, and the entries of blueprints.yaml.
   monorepo directory     ->  has to sit in the group directory of its category
   index 'available'      ->  the directory has to exist here
   index 'not-applicable' ->  the directory must NOT exist here
+  index 'repo' elsewhere ->  the directory must NOT exist here either
+
+The split job pushes a directory of this monorepo into the repository '<id>-<platform>' of
+the organisation, and that is the 'repo' of its index entry. An entry whose 'repo' is another
+repository is built there and not here. A showcase is the case today: it is a whole
+application, developed where it is delivered, so no directory here stands for it.
 
 A frontend of the Business Cockpit builds with npm. Its directory is
 '<group>/<blueprint-id>/<framework>/' with a package.json, the framework is its platform in
@@ -34,6 +40,8 @@ from pathlib import Path
 import yaml
 
 MAVEN_NS = {"m": "http://maven.apache.org/POM/4.0.0"}
+# Where bin/split_blueprints.sh pushes the directories of this monorepo to.
+SPLIT_REPOSITORIES = "https://github.com/vanillabp-blueprints"
 PLATFORMS = ("springboot", "quarkus")
 
 # The UI frameworks a frontend of the Business Cockpit exists for. The index names them as the
@@ -91,6 +99,14 @@ def main():
         for platform in PLATFORMS + FRONTEND_PLATFORMS
         if (entry := blueprint["platforms"].get(platform)) is not None
     }
+    elsewhere = {
+        (blueprint["id"], platform): entry["repo"]
+        for blueprint in index["blueprints"]
+        for platform in PLATFORMS + FRONTEND_PLATFORMS
+        if (entry := blueprint["platforms"].get(platform)) is not None
+        and entry.get("repo")
+        and entry["repo"].rstrip("/") != f"{SPLIT_REPOSITORIES}/{blueprint['id']}-{platform}"
+    }
     category_of = {blueprint["id"]: blueprint["category"] for blueprint in index["blueprints"]}
     maven_directories = blueprint_directories(root)
     frontends = blueprint_directories(root, "package.json", FRONTEND_PLATFORMS)
@@ -123,7 +139,12 @@ def main():
                 f" blueprint of category '{category}' belongs into '{expected_group}/'"
             )
         status = indexed.get((blueprint_id, platform))
-        if status is None:
+        if (blueprint_id, platform) in elsewhere:
+            errors.append(
+                f"{blueprint_id}/{platform}: exists although the index says it is built in"
+                f" {elsewhere[(blueprint_id, platform)]}"
+            )
+        elif status is None:
             errors.append(
                 f"{blueprint_id}/{platform}: exists but has no entry in blueprints.yaml"
             )
@@ -148,7 +169,11 @@ def main():
             )
 
     for (blueprint_id, platform), status in sorted(indexed.items()):
-        if status == "available" and (blueprint_id, platform) not in directories:
+        if (
+            status == "available"
+            and (blueprint_id, platform) not in directories
+            and (blueprint_id, platform) not in elsewhere
+        ):
             errors.append(
                 f"{blueprint_id}/{platform}: the index says 'available' but the"
                 " directory does not exist here"
