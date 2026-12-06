@@ -10,12 +10,12 @@ credit-rating:
   # gives up after two seconds.
   client:
     base-url: ${CREDIT_RATING_URL}
-    read-timeout: 2s
+    read-timeout: PT2S
 e-signature:
   # The keys of the client of the e-signature service.
   client:
     base-url: ${E_SIGNATURE_URL}
-    read-timeout: 5s
+    read-timeout: PT5S
   callback-url: ${E_SIGNATURE_CALLBACK_URL}
 vanillabp:
   cockpit:
