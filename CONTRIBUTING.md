@@ -883,6 +883,41 @@ wins. If that does not find the adapter, it asks again with `.github/maven/setti
 reads the snapshot repository of Maven Central. So you need no profile and no settings of your
 own to start the cluster. If both fail, the script says what Maven reported and what you can do.
 
+### What the platform manages gets no version in a blueprint
+
+Spring Boot and Quarkus each publish a BOM (bill of materials) with the versions of the
+libraries they bring. A Spring Boot twin gets it through `spring-boot-starter-parent`, or
+imports the Spring Boot BOM where a module cannot have that parent. A Quarkus twin imports the
+Quarkus BOM. The BOM answers a question nobody here should have to ask: does this version of a
+library fit the Spring Boot or Quarkus version in use? The platform has already answered it.
+
+A library which the BOM of the twin's platform manages, or which a Spring Boot starter or a
+Quarkus extension brings along, gets no version property and no pin in the blueprint POM.
+Renovate raises the parent or the BOM, and the library moves with it.
+
+Each twin takes the versions of its own platform. A Spring Boot twin never imports the Quarkus
+BOM, and a Quarkus twin never imports the Spring Boot BOM. Where both are imported, the first
+import wins for every library the two have in common, and the other platform gets a version it
+was not built for. This happened in a framework repository with H2: the Spring Boot BOM was
+imported first, so the Quarkus half got H2 2.4, but Quarkus 3.40.2 needs 2.5.
+
+A pin of our own is an exception. There are three reasons for one: the BOM does not manage the
+library, a security fix is needed before the BOM has it, or the BOM brings a broken version. A
+comment stands right at the pin. It gives the reason and says what has to happen before the pin
+can go, for example "until the Quarkus BOM manages AssertJ". Whoever takes a Spring Boot or
+Quarkus update reads these comments, and removes in that same update every pin whose condition
+is now met. The comment is the same in every blueprint POM which carries the pin, so one search
+finds all copies. A pin without such a comment names a library which no BOM brings. It is still
+checked at every Spring Boot or Quarkus update, because a BOM may have taken the library on since.
+
+The two twins may build with different versions of the same library, because Quarkus already
+wants a newer one while Spring Boot still wants the older one, or the other way round. That is
+fine: an application runs on one platform only, and each twin builds and tests with the version
+of its platform. A blueprint has no module which both twins share (rule 1). If one ever gets
+one, that module sets no version of its own, compiles against the older of the two versions and
+uses only API which both have. The tests of each twin prove that it works with that platform's
+version. If the APIs drift apart, the part which differs moves into the twins.
+
 ## What CI builds
 
 There are four workflows, and they answer four different questions.

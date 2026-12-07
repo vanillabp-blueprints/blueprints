@@ -36,8 +36,6 @@ name: Build the cockpit applications
   # build.yaml leaves these parts out, so the nightly build does not reach them either. This
   # run is their night: every engine, against the platform snapshot of the day. Half an hour
   # after nightly.yaml, so the two do not ask Maven Central for the same artifacts at once.
-  schedule:
-    - cron: "37 2 * * *"
   workflow_dispatch:
 concurrency:
   # the event is part of it, so a push to main does not cancel the run of the night
