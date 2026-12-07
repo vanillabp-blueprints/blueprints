@@ -39,7 +39,7 @@
     "@vanillabp/bc-module-kit": "1.0.0",
     "esbuild": "0.28.2",
     "fflate": "0.8.3",
-    "playwright": "1.65.1",
+    "playwright": "1.65.2",
     "typescript": "5.9.3",
     "vue-tsc": "3.3.14"
   }
