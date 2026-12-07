@@ -33,7 +33,7 @@ name: Nightly issue
 # request never arrives here.
 "on":
   workflow_run:
-    workflows: ["Nightly build"]
+    workflows: ["Nightly SNAPSHOTs build"]
     types: [completed]
 permissions:
   contents: read

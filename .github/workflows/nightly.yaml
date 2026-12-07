@@ -7,9 +7,9 @@
 # So a red night is a signal for the next release: it breaks a blueprint, or it needs a change
 # in one. It is no alarm for somebody who copies a blueprint today.
 #
-# The name stays 'Nightly build', because 'Nightly issue' and the scheduler in vanillabp/ops
-# find this workflow by that name.
-name: Nightly build
+# The name is also the label of the badge in the README, and 'Nightly issue' finds this
+# workflow by it: change both together.
+name: Nightly SNAPSHOTs build
 "on":
   schedule:
     # Early enough to be green or red before anybody starts working.
