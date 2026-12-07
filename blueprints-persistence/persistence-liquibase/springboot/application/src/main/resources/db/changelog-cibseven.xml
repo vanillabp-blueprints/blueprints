@@ -8,8 +8,9 @@
   moved it to its own package. It is included, never copied: the engine version on the
   classpath decides what is correct, and its 'db.name' properties pick the statements for the
   database in use. The engine's own version table, ACT_GE_SCHEMA_LOG, stays the engine's
-  business. The upgrade to CIB seven 2.2 also creates the tables of CIB seven's modeler. The
-  adapter leaves the modeler off, so the engine does not use them.
+  business. The upgrade to CIB seven 2.2 also creates the tables of CIB seven's modeler, and
+  the upgrade to 3.0 changes them again. The adapter leaves the modeler off, so the engine does
+  not use them.
 
   Two things go with this. The adapter must be told to keep its hands off
   ('vanillabp.adapters.cibseven.database-schema-update: false' in application-cibseven.yaml),

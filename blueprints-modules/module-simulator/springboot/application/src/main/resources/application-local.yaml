@@ -9,12 +9,12 @@ credit-rating:
   # gives up after two seconds.
   client:
     base-url: http://localhost:8079/credit-rating
-    read-timeout: 2s
+    read-timeout: PT2S
 e-signature:
   # The keys of the client of the e-signature service.
   client:
     base-url: http://localhost:8079/e-signature
-    read-timeout: 5s
+    read-timeout: PT5S
   # Where the e-signature service reaches this application.
   callback-url: http://localhost:8080/e-signature/callback
 vanillabp:

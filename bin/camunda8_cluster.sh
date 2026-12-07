@@ -98,8 +98,10 @@ start() {
 # replace an adapter you installed yourself with the published one. Those settings often do not
 # name the snapshot repository of Maven Central, or name it only in a profile you have to pass.
 # So if that fails, the script tries again with .github/maven/settings.xml, which names that
-# repository, and you need no profile. In CI the script goes straight to that file, because the
-# CI build uses it too.
+# repository, and you need no profile of your own. In CI the script goes straight to that file,
+# because the CI build uses it too. The profile 'vanillabp-snapshots' of that file is named
+# here, because the nightly build writes snapshots into the POMs also once the normal build
+# reads releases only and that profile is no longer active by itself.
 adapter_client_version() {
   local adapter
   adapter="$(adapter_version)" || exit 1
@@ -111,11 +113,12 @@ adapter_client_version() {
   local tried
   if [ -n "${CI:-}" ]; then
     tried="${ci_settings}"
-    fetch_adapter_pom "${adapter}" "${work}" --settings "${ci_settings}" || true
+    fetch_adapter_pom "${adapter}" "${work}" --settings "${ci_settings}" -Pvanillabp-snapshots \
+      || true
   else
     tried="your own Maven settings, then ${ci_settings}"
     fetch_adapter_pom "${adapter}" "${work}" \
-      || fetch_adapter_pom "${adapter}" "${work}" --settings "${ci_settings}" \
+      || fetch_adapter_pom "${adapter}" "${work}" --settings "${ci_settings}" -Pvanillabp-snapshots \
       || true
   fi
 

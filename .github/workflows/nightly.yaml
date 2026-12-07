@@ -1,3 +1,14 @@
+# The nightly SNAPSHOTs build: every blueprint on every BPMS it claims, against the snapshots
+# which VanillaBP, the BPMS adapters and the Business Cockpit publish from their main branches
+# today. The versions come from .github/nightly-snapshots.properties, and each job writes them
+# into the blueprint POMs of its checkout before it builds (bin/nightly_snapshots.py). The
+# blueprints themselves build against the versions their POMs name, in build.yaml.
+#
+# So a red night is a signal for the next release: it breaks a blueprint, or it needs a change
+# in one. It is no alarm for somebody who copies a blueprint today.
+#
+# The name stays 'Nightly build', because 'Nightly issue' and the scheduler in vanillabp/ops
+# find this workflow by that name.
 name: Nightly build
 "on":
   schedule:
@@ -86,23 +97,29 @@ jobs:
         run: |
           set -o errexit -o nounset -o pipefail
           probe="${RUNNER_TEMP}/platform-probe"
+          # The versions of the night, and a check that the file still fits the POMs. Only
+          # this checkout is rewritten, so the probe below asks for the same version as the
+          # matrix will.
+          GITHUB_STEP_SUMMARY= python3 bin/nightly_snapshots.py --apply > "${RUNNER_TEMP}/overlay.md"
+          version="$(python3 bin/nightly_snapshots.py --get vanillabp.version)"
+          release="${version%-SNAPSHOT}"
           # The BOM, because every blueprint imports it and it carries the platform
           # versions. Asking for it through the settings file the matrix uses proves the
           # snapshot repository of Maven Central answers before sixty jobs rely on it. The
           # adapters are not asked for here: they have versions of their own, and the matrix
           # resolves them itself a minute later, fresh, as it does everything else.
           mvn -s "$GITHUB_WORKSPACE/.github/maven/settings.xml" \
-            --batch-mode --no-transfer-progress --update-snapshots \
+            --batch-mode --no-transfer-progress --update-snapshots -Pvanillabp-snapshots \
             -Dmaven.repo.local="${probe}" \
             org.apache.maven.plugins:maven-dependency-plugin:3.9.0:get \
-            -Dartifact=io.vanillabp:vanillabp-bom:2.0.0-SNAPSHOT:pom
+            -Dartifact="io.vanillabp:vanillabp-bom:${version}:pom"
           # Which remote build a snapshot came from is not in the '-SNAPSHOT' name Maven
           # keeps it under, but the timestamped file it downloaded lies next to it, and
           # Maven's own metadata of that directory says the same thing. Both are read
           # because the first one depends on how the plugin fetched the file.
-          directory="${probe}/io/vanillabp/vanillabp-bom/2.0.0-SNAPSHOT"
+          directory="${probe}/io/vanillabp/vanillabp-bom/${version}"
           build="$(ls "${directory}" \
-            | sed -n 's|^vanillabp-bom-\(2\.0\.0-[0-9.]*-[0-9]*\)\.pom$|\1|p' \
+            | sed -n "s|^vanillabp-bom-\(${release//./\\.}-[0-9.]*-[0-9]*\)\.pom\$|\1|p" \
             | head -1)"
           if [ -z "${build}" ]; then
             # the platform comes from one snapshot repository, so there is one such file
@@ -111,19 +128,21 @@ jobs:
               stamp="$(sed -n 's|.*<timestamp>\(.*\)</timestamp>.*|\1|p' "${meta}" | head -1)"
               number="$(sed -n 's|.*<buildNumber>\(.*\)</buildNumber>.*|\1|p' "${meta}" \
                 | head -1)"
-              build="2.0.0-${stamp}-${number}"
+              build="${release}-${stamp}-${number}"
             fi
           fi
           {
             echo "The platform build this run resolved:"
             echo
             if [ -n "${build}" ]; then
-              echo "- \`io.vanillabp:vanillabp-bom:2.0.0-SNAPSHOT\`, published as \`${build}\`"
+              echo "- \`io.vanillabp:vanillabp-bom:${version}\`, published as \`${build}\`"
             else
-              echo "- \`io.vanillabp:vanillabp-bom:2.0.0-SNAPSHOT\` was read, and nothing"
+              echo "- \`io.vanillabp:vanillabp-bom:${version}\` was read, and nothing"
               echo "  Maven left behind names the build it came from"
             fi
             echo "- asked for at $(date -u '+%Y-%m-%d %H:%M UTC'), from the snapshot repository of Maven Central"
+            echo
+            cat "${RUNNER_TEMP}/overlay.md"
           } > platform-snapshot.md
           cat platform-snapshot.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
@@ -171,10 +190,14 @@ jobs:
             find "${repository}" -type d -name '*-SNAPSHOT' -prune -exec rm -rf {} +
             find "${repository}" -type f -name '*.lastUpdated' -delete
           fi
+      # After the cache steps, because their keys hash the POMs. The snapshots of the night
+      # need what the matrix will need, so the POMs name them before anything is resolved.
+      - name: Write the snapshots of the night into the blueprint POMs
+        run: python3 bin/nightly_snapshots.py --apply
       - name: Collect what the cache of main lacks
         run: bin/collect_what_the_cache_lacks.sh "${HOME}/.m2/nightly-delta"
           -s "$GITHUB_WORKSPACE/.github/maven/settings.xml"
-          --batch-mode --no-transfer-progress
+          --batch-mode --no-transfer-progress -Pvanillabp-snapshots
       # Not 'maven-' at the start: build.yaml and the matrix restore the newest cache whose key
       # starts with that, and this one holds a few files rather than a repository.
       - uses: actions/cache/save@v6
@@ -275,6 +298,11 @@ jobs:
             mkdir -p "${repository}"
             cp -a "${HOME}/.m2/nightly-delta/." "${repository}/"
           fi
+      # The versions of the night, from .github/nightly-snapshots.properties. After the cache
+      # steps, whose keys hash the POMs, and before the cluster script, which reads the version
+      # of the Camunda 8 adapter out of the POMs.
+      - name: Write the snapshots of the night into the blueprint POMs
+        run: python3 bin/nightly_snapshots.py --apply
       # Written before the build, so the upload below has the name whatever the build does.
       # 'Nightly issue' builds the same name out of the job name, so the two have to agree:
       # the blueprint path with its slashes turned into dashes, then the BPMS.
@@ -322,17 +350,20 @@ jobs:
       # it has to be.
       # All snapshots at once first, then the build with exactly those, so that a publish
       # during the build cannot give it parts of two platform builds. The script says more.
+      # -Pvanillabp-snapshots reads the snapshot repository, see .github/maven/settings.xml.
+      # On the command line, so a Quarkus test sees it too, also once the blueprint POMs
+      # name releases and the normal build no longer turns the profile on.
       - name: Resolve the current snapshots at once
         working-directory: "${{ matrix.blueprint }}"
         run: $GITHUB_WORKSPACE/bin/resolve_snapshots_at_once.sh
           -s "$GITHUB_WORKSPACE/.github/maven/settings.xml"
-          --batch-mode --no-transfer-progress -P${{ matrix.bpms }}
+          --batch-mode --no-transfer-progress -Pvanillabp-snapshots -P${{ matrix.bpms }}
       - name: Build against the current snapshots
         working-directory: "${{ matrix.blueprint }}"
         run: $GITHUB_WORKSPACE/bin/mvn_with_retry.sh
           -s "$GITHUB_WORKSPACE/.github/maven/settings.xml"
           --batch-mode --no-transfer-progress --no-snapshot-updates
-          -P${{ matrix.bpms }} install
+          -Pvanillabp-snapshots -P${{ matrix.bpms }} install
       # A red night used to leave nothing behind but the log of the job, so the issue it
       # opens could quote no more than the lines Maven marked as an error. An error line
       # says that a test failed. The report says what the test expected and what it got.

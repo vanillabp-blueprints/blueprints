@@ -27,8 +27,8 @@
       "enabled": false
     },
     {
-      "description": "The SPIN JSON dataformat of Camunda 7, Operaton and CIB seven has to have the version of the engine the adapter brings. A blueprint names that version in a property next to the adapter version, and it is raised together with the adapter. A newer dataformat on its own would run against an older engine.",
-      "matchPackageNames": ["/^org\\.(camunda|operaton|cibseven)\\.bpm:[a-z]+-engine-plugin-spin$/", "/^org\\.(camunda|operaton|cibseven)\\.spin:/"],
+      "description": "The SPIN JSON dataformat of Camunda 7, Operaton and CIB seven has to have the version of the engine the adapter brings. A blueprint names that version in a property next to the adapter version, and it is raised together with the adapter. A newer dataformat on its own would run against an older engine. The json-path which the dataformat of CIB seven 3.0 needs (cibseven-json-path.version) is the version CIB seven names, and it follows the engine the same way.",
+      "matchPackageNames": ["/^org\\.(camunda|operaton|cibseven)\\.bpm:[a-z]+-engine-plugin-spin$/", "/^org\\.(camunda|operaton|cibseven)\\.spin:/", "com.jayway.jsonpath:json-path"],
       "enabled": false
     },
     {
@@ -55,13 +55,6 @@
       "matchManagers": ["maven-wrapper"],
       "matchDepNames": ["maven"],
       "allowedVersions": "<3.10"
-    },
-    {
-      "description": "The module kit of the cockpit frontends is a prerelease for now, 0.1.0-snapshot.N, and package.json pins it exactly. Renovate proposes prereleases only when the current version is one, and never a version above the 'latest' tag of npmjs.com. Both are switched off here, so every new snapshot gets a pull request even when 'latest' stays behind on an older one.",
-      "matchDatasources": ["npm"],
-      "matchPackageNames": ["@vanillabp/bc-module-kit", "@vanillabp/bc-module-host"],
-      "ignoreUnstable": false,
-      "respectLatest": false
     },
     {
       "description": "The Angular compiler accepts one minor line of TypeScript only, and the Angular frontend pins TypeScript to it. A new minor or major of TypeScript comes with the Angular release which accepts it, so it is raised together with Angular by hand and not proposed on its own, which could never install. Patches stay inside the line and are still proposed.",
