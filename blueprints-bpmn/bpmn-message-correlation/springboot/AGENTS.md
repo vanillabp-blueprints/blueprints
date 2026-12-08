@@ -106,7 +106,7 @@ can come at such a moment, set `message-time-to-live` for the workflow module in
 vanillabp:
   workflow-modules:
     loan-approval:
-      message-time-to-live: 10m
+      message-time-to-live: PT10M
 ```
 
 Then the message waits that long for the workflow on every BPMS which supports it. This

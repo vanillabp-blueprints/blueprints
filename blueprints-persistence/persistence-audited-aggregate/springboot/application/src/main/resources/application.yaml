@@ -34,8 +34,8 @@ vanillabp:
     # so the notice is delivered late enough for the difference to be visible. Without
     # this, the second attempt would happen half a minute later, which is the right
     # distance for a receiver which is really down and a long time to watch a log.
-    attempt-frequency: 5s
-    poll-interval: 5s
+    attempt-frequency: PT5S
+    poll-interval: PT5S
 logging:
   level:
     blueprint.workflowmodule: INFO
