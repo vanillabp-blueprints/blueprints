@@ -14,4 +14,4 @@ loan-approval:
 vanillabp:
   workflow-modules:
     loan-approval:
-      message-time-to-live: 1m
+      message-time-to-live: PT1M

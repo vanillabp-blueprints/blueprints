@@ -16,8 +16,8 @@ vanillabp:
     # the second attempt. Half a minute is what VanillaBP keeps between attempts by
     # default, which is right for a receiver which is really down and too long for a
     # build.
-    attempt-frequency: 2s
-    poll-interval: 2s
+    attempt-frequency: PT2S
+    poll-interval: PT2S
 logging:
   level:
     blueprint.workflowmodule: INFO
