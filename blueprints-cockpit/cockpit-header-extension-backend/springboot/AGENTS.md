@@ -107,8 +107,8 @@ controllers in line, or the start form reaches nothing.
    access group, so its members see the module as well. Never return the feature role as the
    access group, or a user who only may look at the module does not see it.
 5. Keep the bean inside the package the auto-configuration scans, so the module brings it along.
-6. Copy `CockpitSimulator`, `dev-shell-simulator.yaml` and the dependency plugin execution of
-   `loan-approval/pom.xml` which copies the simulator. Adapt `LoanApprovalIT`, keeping the tests
+6. Copy `CockpitSimulator`, `dev-shell-simulator.yaml` and the download plugin execution of
+   `loan-approval/pom.xml` which downloads the simulator. Adapt `LoanApprovalIT`, keeping the tests
    which check every operation of both OpenAPI files against the endpoints.
    The test calls the endpoints through the client which the execution `start-form-test-client` of
    `loan-approval/pom.xml` generates from the OpenAPI file, and writes no path and no field by

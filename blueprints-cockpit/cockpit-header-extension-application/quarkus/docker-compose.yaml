@@ -1,9 +1,9 @@
 # A Business Cockpit and its MongoDB, to see the application report its cases and user tasks.
 #
 # The cockpit is the runnable JAR of the Business Cockpit. It takes its users from the dev shell
-# simulator of the cockpit, a second runnable JAR. Maven copies both to target/ first:
+# simulator of the cockpit, a second runnable JAR. Maven downloads both to target/ first:
 #
-#   mvn dependency:copy@business-cockpit
+#   mvn download:wget@business-cockpit download:wget@dev-shell-simulator
 #   docker compose up -d
 #
 # Both containers use the network of your machine. So the cockpit reaches the application at

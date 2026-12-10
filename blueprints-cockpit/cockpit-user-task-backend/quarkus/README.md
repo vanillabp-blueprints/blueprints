@@ -225,7 +225,7 @@ embedded. It also points Quarkus at the configuration of the test. The profile i
 `loan-approval/pom.xml`. Its dependencies are optional and never reach the JAR or somebody who
 uses the module.
 
-The simulator comes with this build. The build copies its runnable JAR to
+The simulator comes with this build. The build downloads its runnable JAR to
 `loan-approval/target/`:
 
 ```bash
@@ -342,7 +342,7 @@ cockpit in between. It starts the dev shell simulator of the cockpit as a proces
 points `vanillabp.cockpit.rest.base-url` at it, in `LoanApprovalIT.ReportToTheSimulator`, before
 Quarkus starts the module. The module runs with its real cockpit adapter.
 The test asks the simulator what a cockpit user interface would ask: which user tasks there are,
-and what their details say. Maven copies the runnable JAR of the simulator to `target/` before
+and what their details say. Maven downloads the runnable JAR of the simulator to `target/` before
 the integration tests run, and the test writes the simulator's log to
 `target/dev-shell-simulator.log`.
 

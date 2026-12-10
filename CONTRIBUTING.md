@@ -1018,6 +1018,12 @@ The blueprint POMs name releases, so the settings file does not turn that profil
 build reads Maven Central only, except the nightly build. It names the profile on the command
 line, with `-Pvanillabp-snapshots`.
 
+Two JARs come from another place. Maven Central does not have the runnable JARs of the Business
+Cockpit and of its dev shell simulator, so the cockpit blueprints download them from the
+[GitHub release of the cockpit](https://github.com/vanillabp/business-cockpit/releases). The
+version in `dev-shell-simulator.version` has to be a release for that reason, and the nightly
+does not change it.
+
 ### Which platform a run built against
 
 A snapshot of the framework keeps its version until the next release, and the framework

@@ -288,7 +288,7 @@ specific to that engine are in its profile file
 `application/src/main/resources/application-camunda8.yaml`. The module's own test has a copy.
 
 To run the application, start the dev shell simulator first. It stands in for the cockpit and
-listens on port 8079. The build copies its runnable JAR to `loan-approval/target/`:
+listens on port 8079. The build downloads its runnable JAR to `loan-approval/target/`:
 
 ```bash
 java -jar loan-approval/target/dev-shell-simulator.jar \
@@ -372,7 +372,7 @@ at it. The official API of the cockpit does not show the excluded candidates, th
 and the kind of notification. The simulator keeps them anyway, and it answers the last report
 about a user task, as the module sent it, at `/simulator-api/usertask/{id}/report`. The test
 asserts on that report. What a user of the cockpit sees, such as the end of a task or the
-workflow, it reads from the official API. Maven copies the runnable JAR of the simulator to
+workflow, it reads from the official API. Maven downloads the runnable JAR of the simulator to
 `target/` before the integration tests run, and the test writes the simulator's log to
 `target/dev-shell-simulator.log`.
 

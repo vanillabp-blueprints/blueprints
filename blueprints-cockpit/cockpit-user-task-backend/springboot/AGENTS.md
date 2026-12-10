@@ -133,8 +133,8 @@ auto-configuration wires the module.
    find every class of the module. Write no route to an nginx: the library
    `business-cockpit-spring-boot-support` brings it for every module, once the application sets
    `<workflow-module-id>.user-interface.address`.
-9. Copy `CockpitSimulator`, `CockpitGuiApi`, `dev-shell-simulator.yaml` and the dependency plugin execution of
-   `loan-approval/pom.xml` which copies the simulator. Adapt `LoanApprovalIT`, keeping the tests
+9. Copy `CockpitSimulator`, `CockpitGuiApi`, `dev-shell-simulator.yaml` and the download plugin execution of
+   `loan-approval/pom.xml` which downloads the simulator. Adapt `LoanApprovalIT`, keeping the tests
    which check every operation of both OpenAPI files against the endpoints.
    The test calls the endpoints through the client which the execution `user-task-forms-test-client` of
    `loan-approval/pom.xml` generates from the OpenAPI file, and writes no path and no field by

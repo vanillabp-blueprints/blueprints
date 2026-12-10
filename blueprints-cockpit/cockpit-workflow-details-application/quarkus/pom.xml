@@ -34,7 +34,7 @@
     <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
     <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
     <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
-    <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
+    <download-maven-plugin.version>2.2.0</download-maven-plugin.version>
     <!-- Not part of the Quarkus BOM, so this blueprint says which version it uses. -->
     <assertj.version>3.27.7</assertj.version>
     <!-- All VanillaBP artifacts are version managed by the VanillaBP BOM. -->
@@ -309,41 +309,42 @@
         </executions>
       </plugin>
       <!--
-        Copies the runnable JARs of the Business Cockpit and of the dev shell simulator to
+        Downloads the runnable JARs of the Business Cockpit and of the dev shell simulator to
         target/, where 'docker-compose.yaml' starts them. The cockpit asks the simulator for its
         users. This is not part of the build, because only somebody who wants to see the module
         in a cockpit needs it. Run it by hand:
 
-          mvn dependency:copy@business-cockpit
+          mvn download:wget@business-cockpit download:wget@dev-shell-simulator
+
+        Maven Central does not have the two JARs, so they come from the GitHub release of the
+        Business Cockpit.
       -->
       <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-dependency-plugin</artifactId>
-        <version>${maven-dependency-plugin.version}</version>
+        <groupId>io.github.download-maven-plugin</groupId>
+        <artifactId>download-maven-plugin</artifactId>
+        <version>${download-maven-plugin.version}</version>
         <executions>
           <execution>
             <id>business-cockpit</id>
             <goals>
-              <goal>copy</goal>
+              <goal>wget</goal>
             </goals>
             <phase>none</phase>
             <configuration>
-              <artifactItems>
-                <artifactItem>
-                  <groupId>io.vanillabp.businesscockpit</groupId>
-                  <artifactId>container</artifactId>
-                  <version>${businesscockpit.version}</version>
-                  <classifier>runnable</classifier>
-                  <destFileName>business-cockpit.jar</destFileName>
-                </artifactItem>
-                <artifactItem>
-                  <groupId>io.vanillabp.businesscockpit</groupId>
-                  <artifactId>dev-shell-simulator</artifactId>
-                  <version>${businesscockpit.version}</version>
-                  <classifier>runnable</classifier>
-                  <destFileName>dev-shell-simulator.jar</destFileName>
-                </artifactItem>
-              </artifactItems>
+              <url>https://github.com/vanillabp/business-cockpit/releases/download/${businesscockpit.version}/container-${businesscockpit.version}-runnable.jar</url>
+              <outputFileName>business-cockpit.jar</outputFileName>
+              <outputDirectory>${project.build.directory}</outputDirectory>
+            </configuration>
+          </execution>
+          <execution>
+            <id>dev-shell-simulator</id>
+            <goals>
+              <goal>wget</goal>
+            </goals>
+            <phase>none</phase>
+            <configuration>
+              <url>https://github.com/vanillabp/business-cockpit/releases/download/${businesscockpit.version}/dev-shell-simulator-${businesscockpit.version}-runnable.jar</url>
+              <outputFileName>dev-shell-simulator.jar</outputFileName>
               <outputDirectory>${project.build.directory}</outputDirectory>
             </configuration>
           </execution>

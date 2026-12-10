@@ -125,8 +125,8 @@ request. Keep the server of the OpenAPI, the path of `workflow-module-uri` and t
    the server of the file is `http://localhost:8080/<workflow-module-id>`, its paths start with
    `/api`, and `ApiController` carries `@Path("/<workflow-module-id>/api/loan-requests")`. The
    URLs stay the server plus the path.
-8. Copy `CockpitSimulator`, `CockpitGuiApi`, `dev-shell-simulator.yaml` and the dependency plugin
-   execution of `loan-approval/pom.xml` which copies the simulator. Adapt `LoanApprovalIT`,
+8. Copy `CockpitSimulator`, `CockpitGuiApi`, `dev-shell-simulator.yaml` and the download plugin
+   execution of `loan-approval/pom.xml` which downloads the simulator. Adapt `LoanApprovalIT`,
    keeping the tests which check every operation of both OpenAPI files against the endpoints.
    The test calls the endpoints through the client which the execution `user-task-forms-test-client` of
    `loan-approval/pom.xml` generates from the OpenAPI file, and writes no path and no field by

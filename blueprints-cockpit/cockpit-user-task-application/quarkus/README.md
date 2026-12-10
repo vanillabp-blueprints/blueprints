@@ -146,10 +146,10 @@ to that engine are in `application-camunda8.yaml`.
 
 `docker-compose.yaml` starts a Business Cockpit and its MongoDB. The cockpit is a runnable JAR,
 and it takes its users from the dev shell simulator of the cockpit, a second runnable JAR. Maven
-copies both to `target/`:
+downloads both to `target/`:
 
 ```bash
-mvn dependency:copy@business-cockpit
+mvn download:wget@business-cockpit download:wget@dev-shell-simulator
 docker compose up -d
 mvn quarkus:dev
 ```
