@@ -33,9 +33,9 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <java.version>21</java.version>
     <!-- All VanillaBP artifacts are version managed by the VanillaBP BOM. -->
-    <vanillabp.version>2.0.1-SNAPSHOT</vanillabp.version>
+    <vanillabp.version>2.0.1</vanillabp.version>
     <!-- BPMS adapters are released independently of the platform, so they carry their own version. -->
-    <camunda8-adapter.version>2.0.1-8.10-SNAPSHOT</camunda8-adapter.version>
+    <camunda8-adapter.version>2.0.1-8.10</camunda8-adapter.version>
     <!-- Generates the Java interfaces of the APIs from their OpenAPI files. -->
     <openapi-generator.version>7.28.0</openapi-generator.version>
   </properties>

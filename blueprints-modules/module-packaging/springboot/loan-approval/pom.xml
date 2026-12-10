@@ -18,11 +18,11 @@
     <!-- The BPMS profile of the build, named once on the Maven command line. -->
     <bpms>none</bpms>
     <spring-boot.version>4.1.3</spring-boot.version>
-    <vanillabp.version>2.0.1-SNAPSHOT</vanillabp.version>
-    <camunda7-adapter.version>2.0.1-SNAPSHOT</camunda7-adapter.version>
-    <camunda8-adapter.version>2.0.1-8.10-SNAPSHOT</camunda8-adapter.version>
-    <cibseven-adapter.version>2.0.1-3.0-SNAPSHOT</cibseven-adapter.version>
-    <operaton-adapter.version>2.0.1-SNAPSHOT</operaton-adapter.version>
+    <vanillabp.version>2.0.1</vanillabp.version>
+    <camunda7-adapter.version>2.0.1</camunda7-adapter.version>
+    <camunda8-adapter.version>2.0.1-8.10</camunda8-adapter.version>
+    <cibseven-adapter.version>2.0.1-3.0</cibseven-adapter.version>
+    <operaton-adapter.version>2.0.1</operaton-adapter.version>
     <!-- Generates the Java interface of the API from its OpenAPI file. -->
     <openapi-generator.version>7.28.0</openapi-generator.version>
     <!-- The plugins of the build, named so the build stays reproducible without a parent. -->

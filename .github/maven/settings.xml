@@ -7,11 +7,9 @@
   Maven Central, which needs no login, and GitHub Packages of the vanillabp organization, which
   needs a token even for public packages.
 
-  The profile 'vanillabp-snapshots' below reads the snapshot repository. It is in
-  <activeProfiles> while the blueprint POMs name snapshots. Once they name releases, that line
-  goes, and only the nightly build reads snapshots: it names the profile on the command line
-  with -Pvanillabp-snapshots, which a Quarkus test sees as well (see bin/mvn_with_retry.sh). The
-  nightly does that already, so removing the line is all the switch takes here.
+  The profile 'vanillabp-snapshots' below reads the snapshot repository. The blueprint POMs name
+  releases, so no build reads snapshots but the nightly one: it names the profile on the command
+  line with -Pvanillabp-snapshots, which a Quarkus test sees as well (see bin/mvn_with_retry.sh).
 
   The environment variable VBP_SNAPSHOTS_FROM picks where the snapshots come from. The workflows
   take it from the Actions variable VANILLABP_SNAPSHOTS_FROM of the organization:
@@ -28,7 +26,7 @@
   This file is build infrastructure and deliberately not a <repositories> section of a
   blueprint POM: a blueprint shows what an application needs, and that is Maven Central and
   nothing else. It works locally as well. There VBP_SNAPSHOTS_FROM is empty, and everything
-  comes from Maven Central and its snapshot repository.
+  comes from Maven Central.
 -->
 <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -42,8 +40,6 @@
     </servers>
     <activeProfiles>
         <activeProfile>github</activeProfile>
-        <!-- while the blueprint POMs name snapshots, see the top of this file -->
-        <activeProfile>vanillabp-snapshots</activeProfile>
     </activeProfiles>
     <profiles>
         <profile>
