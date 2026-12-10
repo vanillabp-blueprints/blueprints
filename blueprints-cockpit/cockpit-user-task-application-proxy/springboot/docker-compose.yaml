@@ -1,7 +1,7 @@
 # The whole picture on one machine: the application, the nginx of the frontend, the Business
 # Cockpit with its MongoDB and the users it knows. Build first, the README says how:
 #
-#   mvn package dependency:copy@business-cockpit
+#   mvn package download:wget@business-cockpit download:wget@dev-shell-simulator
 #   docker compose up
 #
 # The application, the cockpit and the simulator of its users run from the jars in target/.

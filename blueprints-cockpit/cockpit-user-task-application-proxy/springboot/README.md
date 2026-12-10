@@ -137,11 +137,11 @@ Camunda 8 is a remote engine, so a cluster has to run. Its address is in
 
 `docker-compose.yaml` runs the application, the nginx, the Business Cockpit and the MongoDB of the
 cockpit. The cockpit reads its users from the dev shell simulator, so that runs as well. The
-cockpit and the simulator are published as runnable jars, not as images. So Maven copies them to
+cockpit and the simulator are published as runnable jars, not as images. So Maven downloads them to
 `target/` first:
 
 ```bash
-mvn package dependency:copy@business-cockpit
+mvn package download:wget@business-cockpit download:wget@dev-shell-simulator
 docker compose up
 ```
 

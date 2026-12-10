@@ -96,7 +96,7 @@ to that engine are in `application-camunda8.yaml`.
 `docker-compose.yaml` starts a Business Cockpit and its MongoDB, as in `cockpit-user-task-application`:
 
 ```bash
-mvn dependency:copy@business-cockpit
+mvn download:wget@business-cockpit download:wget@dev-shell-simulator
 docker compose up -d
 mvn quarkus:dev
 ```

@@ -230,7 +230,7 @@ shell, a small web page which stands in for the cockpit. The dev shell needs two
 it. One is the dev shell simulator, which stands in for the server of the cockpit. The other is
 this backend.
 
-Build once. The build copies the runnable JAR of the simulator to `loan-approval/target/`:
+Build once. The build downloads the runnable JAR of the simulator to `loan-approval/target/`:
 
 ```bash
 mvn install -DskipTests
@@ -339,7 +339,7 @@ The integration test talks to the module the way a form does, only without the p
 cockpit in between. It starts the dev shell simulator of the cockpit as a process of its own and
 points `vanillabp.cockpit.rest.base-url` at it. The module runs with its real cockpit adapter.
 The test asks the simulator what a cockpit user interface would ask: which user tasks there are,
-and what their details say. Maven copies the runnable JAR of the simulator to `target/` before
+and what their details say. Maven downloads the runnable JAR of the simulator to `target/` before
 the integration tests run, and the test writes the simulator's log to
 `target/dev-shell-simulator.log`.
 

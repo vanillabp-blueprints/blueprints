@@ -850,12 +850,12 @@ had to be edited for that would be wrong more often than right. The exact versio
 POMs. Moving the line itself is a pull request somebody reads, and that pull request carries
 the new line into this table.
 
-|                              |    Version     |
-|------------------------------|----------------|
-| Java                         | 21             |
-| Spring Boot                  | 4.1.x          |
-| Quarkus                      | 3.37.x         |
-| `io.vanillabp:vanillabp-bom` | 2.0.1-SNAPSHOT |
+|                              | Version |
+|------------------------------|---------|
+| Java                         | 21      |
+| Spring Boot                  | 4.1.x   |
+| Quarkus                      | 3.37.x  |
+| `io.vanillabp:vanillabp-bom` | 2.0.1   |
 
 The blueprints build against the versions their POMs name. Only the nightly build uses others:
 the snapshots of `.github/nightly-snapshots.properties`, see `When the night goes red`.
@@ -879,8 +879,7 @@ said 8.10.0 while the adapter was built against 8.10.5. Set `CAMUNDA_VERSION` to
 version on purpose.
 
 Locally the script first asks Maven with your own settings, so an adapter you installed yourself
-wins. If that does not find the adapter, it asks again with `.github/maven/settings.xml`, which
-reads the snapshot repository of Maven Central. So you need no profile and no settings of your
+wins. If that does not find the adapter, it asks again with `.github/maven/settings.xml`. So you need no profile and no settings of your
 own to start the cluster. If both fail, the script says what Maven reported and what you can do.
 
 ### What the platform manages gets no version in a blueprint
@@ -964,10 +963,9 @@ mvn -s ../../../.github/maven/settings.xml -Pcamunda8 clean install verify
 bin/camunda8_cluster.sh stop
 ```
 
-The cluster script finds the adapter snapshot on its own, but the build does not. `-s` names
-the settings which read the snapshot repository of Maven Central, see
-`Reading the VanillaBP snapshots`. Leave it out when your own settings already reach that
-repository.
+The blueprints name releases, so `-s` is not needed to find them. It names the settings CI builds
+with. To build against snapshots, add `-Pvanillabp-snapshots`, see `Reading the VanillaBP
+snapshots`.
 
 `clean` matters when you switch the profile in a tree you have already built. The output of the
 previous profile stays in `target/`. The build then runs against the adapter of that profile,
@@ -1016,10 +1014,15 @@ snapshots to the snapshot repository of Maven Central, which needs no login.
 works locally. The blueprint POMs stay free of all this. A blueprint shows what an application
 needs, and that is Maven Central.
 
-While the blueprint POMs name snapshots, the settings file turns that profile on for every
-build. The nightly build also names it on the command line, with `-Pvanillabp-snapshots`. So
-once the POMs name releases, the line in `<activeProfiles>` goes, every other build reads
-Maven Central only, and the nightly keeps reading the snapshots.
+The blueprint POMs name releases, so the settings file does not turn that profile on. Every
+build reads Maven Central only, except the nightly build. It names the profile on the command
+line, with `-Pvanillabp-snapshots`.
+
+Two JARs come from another place. Maven Central does not have the runnable JARs of the Business
+Cockpit and of its dev shell simulator, so the cockpit blueprints download them from the
+[GitHub release of the cockpit](https://github.com/vanillabp/business-cockpit/releases). The
+version in `dev-shell-simulator.version` has to be a release for that reason, and the nightly
+does not change it.
 
 ### Which platform a run built against
 
