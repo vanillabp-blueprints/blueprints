@@ -98,6 +98,21 @@
                     </releases>
                 </repository>
             </repositories>
+            <!-- Maven looks for a plugin, and for the dependencies a POM gives a plugin, only
+                 here. The Quarkus cockpit blueprints give the OpenAPI generator a jar of the
+                 Business Cockpit that way. -->
+            <pluginRepositories>
+                <pluginRepository>
+                    <id>central-snapshots</id>
+                    <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+                    <snapshots>
+                        <enabled>true</enabled>
+                    </snapshots>
+                    <releases>
+                        <enabled>false</enabled>
+                    </releases>
+                </pluginRepository>
+            </pluginRepositories>
         </profile>
         <profile>
             <id>snapshots-from-github-packages</id>
@@ -123,6 +138,19 @@
                     </snapshots>
                 </repository>
             </repositories>
+            <!-- for the dependencies of plugins, see the profile 'vanillabp-snapshots' -->
+            <pluginRepositories>
+                <pluginRepository>
+                    <id>vanillabp-github-packages</id>
+                    <url>https://maven.pkg.github.com/vanillabp/*</url>
+                    <releases>
+                        <enabled>false</enabled>
+                    </releases>
+                    <snapshots>
+                        <enabled>true</enabled>
+                    </snapshots>
+                </pluginRepository>
+            </pluginRepositories>
         </profile>
     </profiles>
 </settings>
