@@ -1,3 +1,4 @@
+# 'Main build issue' (main-build-issue.yaml) finds this workflow by its name.
 name: Build the cockpit application with the user interface behind a proxy
 # blueprints-cockpit/cockpit-user-task-application-proxy/<platform> needs two things before its
 # own build: the workflow module of the backend of the same platform in the Maven repository, and
@@ -65,7 +66,7 @@ jobs:
           java-version: 25
           distribution: temurin
       - name: Use Maven 3.9
-        uses: ./.github/actions/use-maven
+        uses: vanillabp/maven-release-parent/.github/actions/use-maven@main
       - uses: actions/setup-node@v7
         with:
           node-version: 26

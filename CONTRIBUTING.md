@@ -919,14 +919,15 @@ version. If the APIs drift apart, the part which differs moves into the twins.
 
 ## What CI builds
 
-There are four workflows, and they answer four different questions.
+There are five workflows, and they answer five different questions.
 
-|       Workflow       |                                            Question                                             |
-|----------------------|-------------------------------------------------------------------------------------------------|
-| `checks.yaml`        | do index, documentation, file tables, harness copies, platform twins and BPMS profiles agree?   |
-| `build.yaml`         | does every blueprint build and test, alone and through the aggregator, on every BPMS it claims? |
-| `nightly.yaml`       | does it still against the snapshots of VanillaBP, the adapters and the cockpit of today?        |
-| `nightly-issue.yaml` | does anybody hear about it when the night says no?                                              |
+|        Workflow         |                                            Question                                             |
+|-------------------------|-------------------------------------------------------------------------------------------------|
+| `checks.yaml`           | do index, documentation, file tables, harness copies, platform twins and BPMS profiles agree?   |
+| `build.yaml`            | does every blueprint build and test, alone and through the aggregator, on every BPMS it claims? |
+| `nightly.yaml`          | does it still against the snapshots of VanillaBP, the adapters and the cockpit of today?        |
+| `nightly-issue.yaml`    | does anybody hear about it when the night says no?                                              |
+| `main-build-issue.yaml` | does anybody hear about it when a push to `main` says no?                                       |
 
 The job which matters most is `blueprint`. It builds `<group>/<blueprint-id>/<platform>/` with
 a plain `mvn`, without the aggregator, the wrapper or the root POM. That is exactly the
@@ -998,7 +999,7 @@ has about 80. So the engines are split by event:
 The jobs without an engine, `checks.yaml`, `frontend.yaml` and the aggregator `monorepo`, run on
 every pull request as before. `bin/build_matrix.py --engine camunda7` is what narrows the list.
 A pull request which is green on Camunda 7 can still break another engine. The push to `main`
-or the next night shows it, and the night opens the issue described under
+or the next night shows it, and both open the issue described under
 `When the night goes red`.
 
 The applications and bundles of the cockpit blueprints are not part of `nightly.yaml`, because
@@ -1116,7 +1117,16 @@ A red night becomes a GitHub issue under the label `nightly`, written by `nightl
 There is one issue for the whole night. The first thing in it is the count of the blueprints
 which broke. Many at once means the platform, one alone means that blueprint. While the issue
 is open, every further red night is a comment on it, and so is the first night which is green
-again. Whoever fixes the break closes the issue. Nothing closes it on its own.
+again. Whoever fixes the break closes the issue. Nothing in this repository closes it.
+
+A red build of `main` after a push gets the same kind of issue, under the label `main-build`,
+written by `main-build-issue.yaml`. It listens to `Build`, `Checks` and the three cockpit
+workflows. A pull request builds Camunda 7 only, so this is where a break on another engine
+shows first. Every text in both issues says what started the build, the night or a push. A red
+push with a green night means the push broke it: revert the merge or fix it forward. Red in
+both means a version moved: update it. A red night and a red push within 24 hours go into one
+issue, whichever came first. vanillabp/ops closes an issue once the newest run of the workflow
+which its newest text links to is green.
 
 This is the same build by hand. Run it when the issue names a blueprint. The issue also names
 the BPMS, and that is the profile to pass. The first line rewrites the POMs of your working

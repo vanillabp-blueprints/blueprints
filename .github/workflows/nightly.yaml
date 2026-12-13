@@ -82,7 +82,7 @@ jobs:
           java-version: 25
           distribution: temurin
       - name: Use Maven 3.9
-        uses: ./.github/actions/use-maven
+        uses: vanillabp/maven-release-parent/.github/actions/use-maven@main
       - name: Which platform build this run resolves
         run: |
           set -o errexit -o nounset -o pipefail
@@ -163,7 +163,7 @@ jobs:
           java-version: 25
           distribution: temurin
       - name: Use Maven 3.9
-        uses: ./.github/actions/use-maven
+        uses: vanillabp/maven-release-parent/.github/actions/use-maven@main
       # The same cache and the same clean-up as the matrix, so that what this job collects is
       # exactly what a job of the matrix would otherwise fetch itself.
       - uses: actions/cache/restore@v6
@@ -247,7 +247,7 @@ jobs:
           java-version: 25
           distribution: temurin
       - name: Use Maven 3.9
-        uses: ./.github/actions/use-maven
+        uses: vanillabp/maven-release-parent/.github/actions/use-maven@main
       # The cache of the last build on main, read-only, as in build.yaml. This run used to
       # start without any cache, so each of its 258 jobs downloaded Spring Boot, Quarkus and
       # the engines from Maven Central, twenty at a time. Central answered that with 429,

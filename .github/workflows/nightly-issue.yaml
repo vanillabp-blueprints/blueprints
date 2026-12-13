@@ -24,6 +24,12 @@ name: Nightly issue
 # the next, and closing and reopening would split one break over several issues. Whoever
 # merged the fix knows it is one and closes this.
 #
+# A red push to main gets an issue as well, from main-build-issue.yaml. A red night and a red
+# push on the same day are one break, so they share one issue: when no issue of the night is
+# open, a red night comments on the issue of a push whose newest red report is less than 24
+# hours old. main-build-issue.yaml says why 24 hours and not the date. Every text says which
+# trigger wrote it, the night or a push, because that tells the reader what to do.
+#
 # A workflow of its own rather than a step of the nightly, for two reasons. Writing an issue needs
 # 'issues: write', which a build has no use for and should not be granted. And a night which
 # is green again has to be reported by a run which SUCCEEDED, which no step of a failed
@@ -177,6 +183,32 @@ jobs:
               | sed -n 's/.*nightly-state: \([a-z]*\).*/\1/p' | tail -1
           }
 
+          # The open issues of a red build of main after a push, which main-build-issue.yaml
+          # opens, lowest first.
+          push_issues() {
+            gh issue list --state open --label main-build --limit 100 --json number \
+              | jq -r '.[].number' | sort -n
+          }
+
+          # The issue of a red push of the same day: the lowest one whose newest red report
+          # is less than 24 hours old. A red night goes there rather than into an issue of
+          # its own, because a merge in the evening and the night after it are one break
+          # on two dates. main-build-issue.yaml says more, and follows the same rule.
+          same_day_push_issue() {
+            local since newest_red
+            since=$(date -u -d '-24 hours' +%FT%TZ)
+            for n in $(push_issues); do
+              newest_red=$(gh issue view "$n" --json body,createdAt,comments \
+                | jq -r '[{body, createdAt}] + [.comments[] | {body, createdAt}]
+                         | map(select(.body | test("(nightly|main-build)-state: red")))
+                         | last | .createdAt // empty')
+              if [ -n "$newest_red" ] && [[ "$newest_red" > "$since" ]]; then
+                echo "$n"
+                return
+              fi
+            done
+          }
+
           while IFS=$'\t' read -r subject state; do
             title=$(title_of "$subject")
             number=$(gh issue list --state open --label "$label" --limit 100 \
@@ -185,8 +217,18 @@ jobs:
 
             if [ "$state" = green ]; then
               # Only worth saying where an issue is open and the last thing it was told was
-              # red. Otherwise every quiet night would add a comment.
+              # a red night. Otherwise every quiet night would add a comment. That can be an
+              # issue of a red push as well, which a red night of the same day went into.
               if [ -z "$number" ] || [ "$(last_state "$number")" != red ]; then
+                number=""
+                for n in $(push_issues); do
+                  if [ "$(last_state "$n")" = red ]; then
+                    number=$n
+                    break
+                  fi
+                done
+              fi
+              if [ -z "$number" ]; then
                 continue
               fi
               {
@@ -198,6 +240,7 @@ jobs:
                 fi
                 echo
                 echo "- run: $RUN_URL"
+                echo "- trigger: the night, not a push to main"
                 echo "- commit: $SERVER_URL/$GH_REPO/commit/$HEAD_SHA"
                 echo
                 cat "$work/snapshot.md"
@@ -225,6 +268,7 @@ jobs:
               fi
               echo
               echo "- run: $RUN_URL"
+              echo "- trigger: the night, not a push to main"
               echo "- commit: $SERVER_URL/$GH_REPO/commit/$HEAD_SHA"
               echo
               cat "$work/snapshot.md"
@@ -312,6 +356,11 @@ jobs:
                 echo "as well, named after its blueprint and its BPMS in the same way."
               } >> "$work/body.md"
               echo >> "$work/body.md"
+            fi
+
+            # No open issue of the night: a red push of the same day may have one.
+            if [ -z "$number" ]; then
+              number=$(same_day_push_issue)
             fi
 
             if [ -n "$number" ]; then

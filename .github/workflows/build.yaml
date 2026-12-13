@@ -1,3 +1,4 @@
+# 'Main build issue' (main-build-issue.yaml) finds this workflow by its name.
 name: Build
 "on":
   push:
@@ -148,7 +149,7 @@ jobs:
           java-version: 25
           distribution: temurin
       - name: Use Maven 3.9
-        uses: ./.github/actions/use-maven
+        uses: vanillabp/maven-release-parent/.github/actions/use-maven@main
       # Read-only on purpose: the cache is written by the aggregator job, which downloaded
       # everything once. 'cache: maven' of setup-java cannot do this - it keys on the hash of
       # all POMs, so all jobs share ONE cache whose content is whatever the job that saved it
@@ -328,7 +329,7 @@ jobs:
       # of its own from Central, which no cache holds, and when that one download failed the
       # whole matrix was skipped. The wrapper stays for people who build on their machine.
       - name: Use Maven 3.9
-        uses: ./.github/actions/use-maven
+        uses: vanillabp/maven-release-parent/.github/actions/use-maven@main
       - uses: actions/cache@v6
         with:
           path: ~/.m2/repository
