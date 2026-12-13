@@ -1,3 +1,4 @@
+# 'Main build issue' (main-build-issue.yaml) finds this workflow by its name.
 name: Build the cockpit frontends
 # The npm projects of the cockpit blueprints, blueprints-cockpit/*-frontend/<framework>. They
 # build with Node alone, apart from the Maven build in build.yaml: many companies give their
