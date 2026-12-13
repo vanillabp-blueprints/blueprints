@@ -33,16 +33,10 @@ concurrency:
   cancel-in-progress: true
 permissions:
   contents: read
-  # reads the VanillaBP snapshots from GitHub Packages, see VBP_SNAPSHOTS_FROM below
-  packages: read
 env:
-  # Where Maven reads the VanillaBP snapshots from, see .github/maven/settings.xml: from
-  # GitHub Packages once the vanillabp organization sets the Actions variable
-  # VANILLABP_SNAPSHOTS_FROM to 'github-packages', else from the snapshot repository of Maven
-  # Central. Reading GitHub Packages needs a token even for public packages. The GITHUB_TOKEN
-  # of the run is enough, with 'packages: read' above.
-  VBP_SNAPSHOTS_FROM: "${{ vars.VANILLABP_SNAPSHOTS_FROM == 'github-packages' && 'github-packages' || 'central' }}"
-  VBP_PACKAGES_READ_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+  # No VBP_SNAPSHOTS_FROM here, and no 'packages: read'. The blueprint POMs name releases,
+  # and those come from Maven Central. Without the variable no snapshot repository of
+  # .github/maven/settings.xml is turned on. Only nightly.yaml reads snapshots.
   FRONTEND: blueprints-cockpit/cockpit-user-task-frontend/react
 jobs:
   application-proxy:

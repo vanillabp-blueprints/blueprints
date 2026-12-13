@@ -11,13 +11,15 @@
   releases, so no build reads snapshots but the nightly one: it names the profile on the command
   line with -Pvanillabp-snapshots, which a Quarkus test sees as well (see bin/mvn_with_retry.sh).
 
-  The environment variable VBP_SNAPSHOTS_FROM picks where the snapshots come from. The workflows
-  take it from the Actions variable VANILLABP_SNAPSHOTS_FROM of the organization:
-  - 'central' (the variable is not set): from 'central-snapshots' below.
+  The environment variable VBP_SNAPSHOTS_FROM picks where the snapshots come from. Only
+  nightly.yaml sets it, from the Actions variable VANILLABP_SNAPSHOTS_FROM of the organization.
+  The other workflows leave it unset, because they build the releases the POMs name. The
+  nightly gets one of two values:
+  - 'central' (the Actions variable is not set): from 'central-snapshots' below.
   - 'github-packages': from 'vanillabp-github-packages' below, with the GITHUB_TOKEN of the run
     in VBP_PACKAGES_READ_TOKEN. Maven Central is then not asked for any VanillaBP snapshot, so
     its rate limit (HTTP 429) cannot stop the build. Should GitHub Packages fail, the
-    organization clears the variable, and every build reads from Maven Central again, without
+    organization clears the variable, and the nightly reads from Maven Central again, without
     a push.
 
   The groups in the filter files are what this repository reads, not what VanillaBP publishes.
@@ -50,8 +52,9 @@
                  everything. Without the filter, a build with update-snapshots asks
                  central-snapshots for every SNAPSHOT of this repository too, which is never
                  published there. Those requests are what makes Maven Central answer 429.
-                 Outside a runner, GITHUB_WORKSPACE and VBP_SNAPSHOTS_FROM are empty, the filter
-                 finds no file and lets everything through. A new group which a blueprint reads
+                 Outside a runner GITHUB_WORKSPACE is empty, and outside the nightly
+                 VBP_SNAPSHOTS_FROM is. Then the filter finds no file and lets everything
+                 through, to Maven Central, which serves releases only. A new group which a blueprint reads
                  goes into the files of both directories. -->
             <properties>
                 <aether.remoteRepositoryFilter.groupId>true</aether.remoteRepositoryFilter.groupId>

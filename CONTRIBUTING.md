@@ -1149,10 +1149,13 @@ builds on `main`, for example from `2.0.1-SNAPSHOT` to `2.0.2-SNAPSHOT` once 2.0
 blueprint POMs move to the release in the same pull request, and `checks.yaml` makes sure that
 the two do not end up the wrong way round.
 
-The first time the blueprint POMs name releases only, two more lines go: the
-`<activeProfile>vanillabp-snapshots</activeProfile>` in `.github/maven/settings.xml`, and the
-`VBP_SNAPSHOTS_FROM` of the workflows other than `nightly.yaml`, which would otherwise still
-turn on the profile for GitHub Packages. The nightly needs neither change.
+Nothing else changes. `.github/maven/settings.xml` turns no snapshot profile on by itself, and
+only `nightly.yaml` sets `VBP_SNAPSHOTS_FROM`. That variable turns on the profile for GitHub
+Packages, so a workflow which sets it reads snapshots from there. Keep it out of every other
+workflow. If the blueprint POMs ever name snapshots again before a release, as they did before
+2.0.1, the Maven calls of `build.yaml`, `cockpit-applications.yaml` and
+`cockpit-application-proxy.yaml` need `-Pvanillabp-snapshots` until then. Take it out again in
+the pull request which moves the POMs to the release.
 
 ## Dependency updates
 
