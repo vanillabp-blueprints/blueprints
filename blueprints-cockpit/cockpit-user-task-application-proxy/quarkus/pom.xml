@@ -45,12 +45,14 @@
     <operaton-adapter.version>2.0.1</operaton-adapter.version>
     <!--
       The cockpit adapters are released with the Business Cockpit, not with VanillaBP. There
-      is one per BPMS. The one for Camunda 8 carries the Camunda 8 line in its version, like
-      the BPMS adapter it belongs to. The BOM of the cockpit is not imported, because it
-      imports the BOM of another platform. So the version is named here.
+      is one per BPMS. The ones for Camunda 8 and CIB seven carry the line of their BPMS in
+      their version, like the BPMS adapters they belong to. The BOM of the cockpit is not
+      imported, because it imports the BOM of another platform. So the version is named
+      here.
     -->
     <businesscockpit.version>1.0.0</businesscockpit.version>
     <businesscockpit-camunda8.version>1.0.0-8.10</businesscockpit-camunda8.version>
+    <businesscockpit-cibseven.version>1.0.0</businesscockpit-cibseven.version>
     <!-- The workflow module, released by the backend repository. -->
     <cockpit-user-task-backend.version>1.0.0-SNAPSHOT</cockpit-user-task-backend.version>
     <!--
@@ -362,7 +364,7 @@
         <dependency>
           <groupId>io.vanillabp.businesscockpit</groupId>
           <artifactId>businesscockpit-cibseven-adapter-quarkus</artifactId>
-          <version>${businesscockpit.version}</version>
+          <version>${businesscockpit-cibseven.version}</version>
         </dependency>
       </dependencies>
     </profile>
