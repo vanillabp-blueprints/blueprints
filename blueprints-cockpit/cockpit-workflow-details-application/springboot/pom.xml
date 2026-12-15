@@ -41,12 +41,13 @@
     <operaton-adapter.version>2.0.1</operaton-adapter.version>
     <!--
       The cockpit adapters are released with the Business Cockpit, not with VanillaBP. There
-      is one per BPMS. The one for Camunda 8 carries the Camunda 8 line in its version, like
-      the BPMS adapter it belongs to.
+      is one per BPMS. The ones for Camunda 8 and CIB seven carry the line of their BPMS in
+      their version, like the BPMS adapters they belong to.
     -->
     <businesscockpit.version>1.0.0</businesscockpit.version>
     <download-maven-plugin.version>2.2.0</download-maven-plugin.version>
     <businesscockpit-camunda8.version>1.0.0-8.10</businesscockpit-camunda8.version>
+    <businesscockpit-cibseven.version>1.0.0</businesscockpit-cibseven.version>
     <!-- Generates the clients of the smoke test from the OpenAPI files of the workflow module. -->
     <openapi-generator.version>7.28.0</openapi-generator.version>
     <!--
@@ -341,7 +342,7 @@
         <dependency>
           <groupId>io.vanillabp.businesscockpit</groupId>
           <artifactId>businesscockpit-cibseven-adapter-spring-boot</artifactId>
-          <version>${businesscockpit.version}</version>
+          <version>${businesscockpit-cibseven.version}</version>
         </dependency>
       </dependencies>
     </profile>

@@ -304,7 +304,7 @@
         <dependency>
           <groupId>io.vanillabp.businesscockpit</groupId>
           <artifactId>businesscockpit-cibseven-adapter-spring-boot</artifactId>
-          <version>${businesscockpit.version}</version>
+          <version>${businesscockpit-cibseven.version}</version>
           <scope>test</scope>
         </dependency>
       </dependencies>
