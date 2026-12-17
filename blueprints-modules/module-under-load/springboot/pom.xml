@@ -50,7 +50,10 @@
     <operaton-adapter.version>2.0.1</operaton-adapter.version>
     <!-- Generates the Java code of the APIs from their OpenAPI files. -->
     <openapi-generator.version>7.28.0</openapi-generator.version>
-    <!-- The support library of the Business Cockpit, which builds the REST clients from keys. -->
+    <!--
+      The version of the BOM of the Business Cockpit. The support library, which builds the REST
+      clients from keys, takes its version from it.
+    -->
     <businesscockpit.version>1.0.0</businesscockpit.version>
   </properties>
 
@@ -60,6 +63,17 @@
         <groupId>io.vanillabp</groupId>
         <artifactId>vanillabp-bom</artifactId>
         <version>${vanillabp.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <!--
+        The BOM of the Business Cockpit imports a VanillaBP BOM of its own. It comes after the
+        VanillaBP BOM above, so the VanillaBP version of this POM wins.
+      -->
+      <dependency>
+        <groupId>io.vanillabp.businesscockpit</groupId>
+        <artifactId>business-cockpit-bom</artifactId>
+        <version>${businesscockpit.version}</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>

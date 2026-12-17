@@ -40,7 +40,6 @@
     <dependency>
       <groupId>io.vanillabp.businesscockpit</groupId>
       <artifactId>business-cockpit-quarkus-support</artifactId>
-      <version>${businesscockpit.version}</version>
     </dependency>
     <dependency>
       <groupId>io.quarkus</groupId>
@@ -54,7 +53,6 @@
     <dependency>
       <groupId>io.vanillabp.businesscockpit</groupId>
       <artifactId>official-gui-api-quarkus-client</artifactId>
-      <version>${businesscockpit.version}</version>
     </dependency>
     <dependency>
       <groupId>io.quarkus</groupId>

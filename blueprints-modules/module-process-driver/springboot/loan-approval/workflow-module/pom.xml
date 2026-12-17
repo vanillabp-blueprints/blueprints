@@ -35,7 +35,6 @@
     <dependency>
       <groupId>io.vanillabp.businesscockpit</groupId>
       <artifactId>business-cockpit-spring-boot-support</artifactId>
-      <version>${businesscockpit.version}</version>
     </dependency>
     <!--
       The systems around the module, as ports: interfaces named after the role each system
@@ -104,7 +103,6 @@
     <dependency>
       <groupId>io.vanillabp.businesscockpit</groupId>
       <artifactId>official-gui-api-spring-boot-client</artifactId>
-      <version>${businesscockpit.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>

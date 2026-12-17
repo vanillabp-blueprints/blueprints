@@ -865,6 +865,14 @@ released on its own and has its own version. So its coordinate is in the BPMS pr
 blueprint POM, and that adapter documents its version. Neither is repeated here. A second place
 to look up a version is a second place to have it wrong.
 
+A blueprint with Business Cockpit artifacts also imports
+`io.vanillabp.businesscockpit:business-cockpit-bom`, in its top-level POM. The order is: the
+platform BOM (or `spring-boot-starter-parent` as the parent), then `vanillabp-bom`, then
+`business-cockpit-bom`. The cockpit BOM imports a VanillaBP BOM of its own. It comes last, so the
+VanillaBP version of the blueprint wins. The modules name no version of an artifact the cockpit
+BOM manages. The cockpit adapters of the BPMS are not in that BOM, so they keep their version
+properties, like the BPMS adapters.
+
 An adapter may carry a compatibility value inside its version. Where it does, the engine the CI
 starts has to move with it. Renovate cannot cross that boundary on its own. `renovate.json`
 extends the preset which that adapter ships, because that preset reads the value. The adapter

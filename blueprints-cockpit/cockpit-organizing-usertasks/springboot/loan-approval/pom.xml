@@ -37,7 +37,6 @@
     <dependency>
       <groupId>io.vanillabp.businesscockpit</groupId>
       <artifactId>business-cockpit-spring-boot-support</artifactId>
-      <version>${businesscockpit.version}</version>
     </dependency>
     <!--
       The titles and the search texts of the user tasks are rendered from templates. The
@@ -100,7 +99,6 @@
     <dependency>
       <groupId>io.vanillabp.businesscockpit</groupId>
       <artifactId>official-gui-api-spring-boot-client</artifactId>
-      <version>${businesscockpit.version}</version>
       <scope>test</scope>
     </dependency>
     <!--
@@ -111,7 +109,6 @@
     <dependency>
       <groupId>io.vanillabp.businesscockpit</groupId>
       <artifactId>dev-shell-simulator-api-client</artifactId>
-      <version>${businesscockpit.version}</version>
       <scope>test</scope>
     </dependency>
     <!-- Runs a test method as a user with given authorities, to prove who may call an endpoint. -->

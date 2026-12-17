@@ -36,7 +36,6 @@
     <dependency>
       <groupId>io.vanillabp.businesscockpit</groupId>
       <artifactId>business-cockpit-quarkus-support</artifactId>
-      <version>${businesscockpit.version}</version>
     </dependency>
     <!--
       The titles and the search texts of the user tasks are rendered from templates. The
@@ -99,7 +98,6 @@
     <dependency>
       <groupId>io.vanillabp.businesscockpit</groupId>
       <artifactId>business-cockpit-quarkus-support-test</artifactId>
-      <version>${businesscockpit.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -130,7 +128,6 @@
     <dependency>
       <groupId>io.vanillabp.businesscockpit</groupId>
       <artifactId>official-gui-api-quarkus-client</artifactId>
-      <version>${businesscockpit.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>

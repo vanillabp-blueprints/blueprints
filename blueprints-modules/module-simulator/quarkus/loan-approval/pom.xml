@@ -30,13 +30,11 @@
     <!--
       The same for the Business Cockpit: its annotations, such as @UserTaskDetailsProvider. It
       knows no BPMS either. The cockpit adapter of the BPMS is chosen by the application, next
-      to the BPMS adapter. The BOM of the cockpit is not imported, because it imports the BOM of
-      another platform. So the version is named here.
+      to the BPMS adapter.
     -->
     <dependency>
       <groupId>io.vanillabp.businesscockpit</groupId>
       <artifactId>business-cockpit-quarkus-support</artifactId>
-      <version>${businesscockpit.version}</version>
     </dependency>
     <!--
       The systems around the module, as ports: interfaces named after the role each system
@@ -167,7 +165,6 @@
     <dependency>
       <groupId>io.vanillabp.businesscockpit</groupId>
       <artifactId>official-gui-api-quarkus-client</artifactId>
-      <version>${businesscockpit.version}</version>
       <scope>test</scope>
     </dependency>
   </dependencies>

@@ -63,7 +63,7 @@ Blueprint-specific names, each occurring in more than one place:
 
 |                                    File                                     |                                                                            Purpose                                                                             |
 |-----------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `pom.xml` (blueprint root)                                                  | the modules, the shared settings of the OpenAPI generator, the VanillaBP BOM import                                                                            |
+| `pom.xml` (blueprint root)                                                  | the modules, the shared settings of the OpenAPI generator, the imports of the VanillaBP BOM and the cockpit BOM                                                |
 | `loan-approval/pom.xml`                                                     | `vanillabp-spring-boot-support` and the generated server interface, never an adapter                                                                           |
 | `loan-approval-api/pom.xml`                                                 | the API module with its `client` and `server`                                                                                                                  |
 | `load-run-api/pom.xml`                                                      | the API module of the load run with its `client` and `server`                                                                                                  |

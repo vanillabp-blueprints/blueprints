@@ -68,7 +68,7 @@ request. Keep the server of the OpenAPI, the path of `workflow-module-uri` and t
 
 |                             File                             |                                                                                                              Purpose                                                                                                               |
 |--------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `pom.xml` (blueprint root)                                   | the Quarkus BOM and the VanillaBP BOM import, the versions of the BPMS adapters and of the cockpit adapters, the rule which keeps every adapter in the test scope                                                                  |
+| `pom.xml` (blueprint root)                                   | the imports of the Quarkus BOM, the VanillaBP BOM and the cockpit BOM, the versions of the BPMS adapters and of the cockpit adapters, the rule which keeps every adapter in the test scope                                         |
 | `loan-approval/pom.xml`                                      | `vanillabp-quarkus-support`, `business-cockpit-quarkus-support`, the REST client and the index of the module's classes; per BPMS profile both adapters for the test; the profile `local`, which runs the module with `quarkus:dev` |
 | `loan-approval/src/test/resources/application.yaml`          | the database, a free port, a short outbox poll interval, the address of the simulator                                                                                                                                              |
 | `loan-approval/src/test/resources/application-camunda7.yaml` | the Camunda 7 settings of the test, and the same file per other BPMS                                                                                                                                                               |
@@ -86,11 +86,12 @@ request. Keep the server of the OpenAPI, the path of `workflow-module-uri` and t
    `/wm/<workflow-module-id>`. The frontend reads this file through a git submodule of the
    backend repository. The test of the workflow module reads it from the classpath.
 2. Add `io.vanillabp.businesscockpit:business-cockpit-quarkus-support` to the workflow module,
-   with the version of the cockpit. Do not import the BOM of the cockpit, because it imports the
-   BOM of another platform. Add the cockpit adapter of your BPMS next to the BPMS adapter,
-   wherever the BPMS adapter is declared: `businesscockpit-<bpms>-adapter-quarkus`. In the
-   workflow module, both adapters stay in the test scope. The rule
-   `no-adapter-in-a-workflow-module` of the blueprint POM breaks the build otherwise.
+   without a version. Import `io.vanillabp.businesscockpit:business-cockpit-bom` in the parent
+   POM after the VanillaBP BOM, and the BOM names the version. Add the cockpit adapter of your
+   BPMS next to the BPMS adapter, wherever the BPMS adapter is declared:
+   `businesscockpit-<bpms>-adapter-quarkus`. In the workflow module, both adapters stay in the
+   test scope. The rule `no-adapter-in-a-workflow-module` of the blueprint POM breaks the build
+   otherwise.
 3. Write the keys below `vanillabp.workflow-modules.<workflow-module-id>.cockpit` into the
    module's own configuration file: `workflow-module-uri` ending with `/<workflow-module-id>`,
    `ui-uri-type`, `ui-uri-path`, `i18n-languages`, `bpmn-description-language` and
