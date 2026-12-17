@@ -69,20 +69,20 @@ controllers in line, or the page reaches nothing.
 
 ## Boilerplate files
 
-|                                    File                                     |                                                                    Purpose                                                                    |
-|-----------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
-| `pom.xml` (blueprint root)                                                  | the VanillaBP BOM import, the versions of the BPMS adapters and of the cockpit adapters, the rule which keeps every adapter in the test scope |
-| `loan-approval/pom.xml`                                                     | `vanillabp-spring-boot-support` and the cockpit `support`; per BPMS profile both adapters for the test                                        |
-| `loan-approval/src/main/java/.../ApiController.java`                        | GET endpoints for a human: start, approve, show                                                                                               |
-| `loan-approval/src/main/resources/loan-approval/openapi/loan-requests.yaml` | those GET endpoints as an OpenAPI file. The build generates `LoanRequestsApi` from it, and `ApiController` implements it                      |
-| `loan-approval/src/main/java/.../model/AggregateRepository.java`            | the repository of the aggregate                                                                                                               |
-| `loan-approval/src/test/resources/application.yaml`                         | the database, a short outbox poll interval, the address of the simulator                                                                      |
-| `loan-approval/src/test/resources/application-camunda7.yaml`                | the Camunda 7 settings of the test, and the same file per other BPMS                                                                          |
-| `loan-approval/src/test/resources/dev-shell-simulator.yaml`                 | the users the simulator knows. It does not start without one                                                                                  |
-| `loan-approval/src/test/java/.../ModuleTestApplication.java`                | the minimal application the module's test boots. It scans nothing, the auto-configuration wires the module                                    |
-| `loan-approval/src/test/java/.../WorkflowModuleTest.java`                   | base class of the integration test: waits for workflow progress                                                                               |
-| `loan-approval/src/test/java/.../LocalBackend.java`                         | runs the module with `spring-boot:test-run` for the development of the page                                                                   |
-| `docs/loan_approval.png`                                                    | the picture of the process the README shows, rendered from the BPMN model                                                                     |
+|                                    File                                     |                                                                                  Purpose                                                                                  |
+|-----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `pom.xml` (blueprint root)                                                  | the imports of the VanillaBP BOM and the cockpit BOM, the versions of the BPMS adapters and of the cockpit adapters, the rule which keeps every adapter in the test scope |
+| `loan-approval/pom.xml`                                                     | `vanillabp-spring-boot-support` and the cockpit `support`; per BPMS profile both adapters for the test                                                                    |
+| `loan-approval/src/main/java/.../ApiController.java`                        | GET endpoints for a human: start, approve, show                                                                                                                           |
+| `loan-approval/src/main/resources/loan-approval/openapi/loan-requests.yaml` | those GET endpoints as an OpenAPI file. The build generates `LoanRequestsApi` from it, and `ApiController` implements it                                                  |
+| `loan-approval/src/main/java/.../model/AggregateRepository.java`            | the repository of the aggregate                                                                                                                                           |
+| `loan-approval/src/test/resources/application.yaml`                         | the database, a short outbox poll interval, the address of the simulator                                                                                                  |
+| `loan-approval/src/test/resources/application-camunda7.yaml`                | the Camunda 7 settings of the test, and the same file per other BPMS                                                                                                      |
+| `loan-approval/src/test/resources/dev-shell-simulator.yaml`                 | the users the simulator knows. It does not start without one                                                                                                              |
+| `loan-approval/src/test/java/.../ModuleTestApplication.java`                | the minimal application the module's test boots. It scans nothing, the auto-configuration wires the module                                                                |
+| `loan-approval/src/test/java/.../WorkflowModuleTest.java`                   | base class of the integration test: waits for workflow progress                                                                                                           |
+| `loan-approval/src/test/java/.../LocalBackend.java`                         | runs the module with `spring-boot:test-run` for the development of the page                                                                                               |
+| `docs/loan_approval.png`                                                    | the picture of the process the README shows, rendered from the BPMN model                                                                                                 |
 
 `WorkflowModuleTest` is identical in every blueprint. Copy it unchanged.
 

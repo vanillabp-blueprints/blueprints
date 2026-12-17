@@ -69,17 +69,17 @@ controllers in line, or a form reaches nothing.
 
 ## Boilerplate files
 
-|                             File                             |                                                                    Purpose                                                                    |
-|--------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
-| `pom.xml` (blueprint root)                                   | the VanillaBP BOM import, the versions of the BPMS adapters and of the cockpit adapters, the rule which keeps every adapter in the test scope |
-| `loan-approval/pom.xml`                                      | `vanillabp-spring-boot-support` and `business-cockpit-spring-boot-support`; per BPMS profile both adapters for the test                       |
-| `loan-approval/src/test/resources/application.yaml`          | the database, a short outbox poll interval, the address of the simulator                                                                      |
-| `loan-approval/src/test/resources/application-camunda7.yaml` | the Camunda 7 settings of the test, and the same file per other BPMS                                                                          |
-| `loan-approval/src/test/resources/dev-shell-simulator.yaml`  | the users the simulator knows. It does not start without one                                                                                  |
-| `loan-approval/src/test/java/.../ModuleTestApplication.java` | the minimal application the module's test boots. It scans nothing, the auto-configuration wires the module                                    |
-| `loan-approval/src/test/java/.../WorkflowModuleTest.java`    | base class of the integration test: waits for workflow progress                                                                               |
-| `loan-approval/src/test/java/.../LocalBackend.java`          | runs the module with `spring-boot:test-run` for the development of the forms                                                                  |
-| `docs/loan_approval.png`                                     | the picture of the process the README shows, rendered from the BPMN model                                                                     |
+|                             File                             |                                                                                  Purpose                                                                                  |
+|--------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `pom.xml` (blueprint root)                                   | the imports of the VanillaBP BOM and the cockpit BOM, the versions of the BPMS adapters and of the cockpit adapters, the rule which keeps every adapter in the test scope |
+| `loan-approval/pom.xml`                                      | `vanillabp-spring-boot-support` and `business-cockpit-spring-boot-support`; per BPMS profile both adapters for the test                                                   |
+| `loan-approval/src/test/resources/application.yaml`          | the database, a short outbox poll interval, the address of the simulator                                                                                                  |
+| `loan-approval/src/test/resources/application-camunda7.yaml` | the Camunda 7 settings of the test, and the same file per other BPMS                                                                                                      |
+| `loan-approval/src/test/resources/dev-shell-simulator.yaml`  | the users the simulator knows. It does not start without one                                                                                                              |
+| `loan-approval/src/test/java/.../ModuleTestApplication.java` | the minimal application the module's test boots. It scans nothing, the auto-configuration wires the module                                                                |
+| `loan-approval/src/test/java/.../WorkflowModuleTest.java`    | base class of the integration test: waits for workflow progress                                                                                                           |
+| `loan-approval/src/test/java/.../LocalBackend.java`          | runs the module with `spring-boot:test-run` for the development of the forms                                                                                              |
+| `docs/loan_approval.png`                                     | the picture of the process the README shows, rendered from the BPMN model                                                                                                 |
 
 `WorkflowModuleTest` is identical in every blueprint. Copy it unchanged. `ModuleTestApplication`
 does what the shared `TestApplication` of the other blueprints does: it scans nothing, and the
@@ -92,10 +92,12 @@ auto-configuration wires the module.
    `/wm/<workflow-module-id>`. The frontend reads this file through a git submodule of the
    backend repository. The test of the workflow module reads it from the classpath.
 2. Add `io.vanillabp.businesscockpit:business-cockpit-spring-boot-support` to the workflow
-   module. Add the cockpit adapter of your BPMS next to the BPMS adapter, wherever the BPMS
-   adapter is declared: `businesscockpit-<bpms>-adapter-spring-boot`. In the workflow module,
-   both adapters stay in the test scope. The rule `no-adapter-in-a-workflow-module` of the
-   blueprint POM breaks the build otherwise.
+   module, without a version. Import `io.vanillabp.businesscockpit:business-cockpit-bom` in the
+   parent POM after the VanillaBP BOM, and the BOM names the version. Add the cockpit adapter
+   of your BPMS next to the BPMS adapter, wherever the BPMS adapter is declared:
+   `businesscockpit-<bpms>-adapter-spring-boot`. In the workflow module, both adapters stay in
+   the test scope. The rule `no-adapter-in-a-workflow-module` of the blueprint POM breaks the
+   build otherwise.
 3. Write the keys below `vanillabp.workflow-modules.<workflow-module-id>.cockpit` into the
    module's own configuration file: `workflow-module-uri` ending with `/<workflow-module-id>`,
    `ui-uri-type`, `ui-uri-path`, `i18n-languages`, `bpmn-description-language` and

@@ -24,9 +24,25 @@
   <properties>
     <java.version>21</java.version>
     <openapi-generator.version>7.28.0</openapi-generator.version>
-    <!-- The support library of the Business Cockpit, which builds the REST clients from keys. -->
+    <!--
+      The version of the BOM of the Business Cockpit. The support library, which builds the REST
+      clients from keys, takes its version from it.
+    -->
     <businesscockpit.version>1.0.0</businesscockpit.version>
   </properties>
+
+  <!-- The BOM of Spring Boot comes with the parent. The BOM of the cockpit follows it. -->
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>io.vanillabp.businesscockpit</groupId>
+        <artifactId>business-cockpit-bom</artifactId>
+        <version>${businesscockpit.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
 
   <!--
     What the generated sources import, the annotations of Jackson and of Jakarta, and the
@@ -37,7 +53,6 @@
     <dependency>
       <groupId>io.vanillabp.businesscockpit</groupId>
       <artifactId>business-cockpit-spring-boot-support</artifactId>
-      <version>${businesscockpit.version}</version>
     </dependency>
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>

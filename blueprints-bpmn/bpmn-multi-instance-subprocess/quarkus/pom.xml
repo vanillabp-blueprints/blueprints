@@ -54,9 +54,10 @@
     <operaton-engine.version>2.2.2</operaton-engine.version>
     <cibseven-engine.version>3.0.0</cibseven-engine.version>
     <!--
-      CIB seven 3.0 reads JSON with json-path 3, for Jackson 3. Spring Boot and Quarkus manage
-      json-path 2, and with it the engine does not start once SPIN is on the classpath. So the
-      cibseven profiles manage the version CIB seven names.
+      CIB seven 3.0 reads JSON with json-path 3, for Jackson 3. With json-path 2 the engine does
+      not start once SPIN is on the classpath. The Quarkus BOM does not manage json-path. The
+      cibseven profiles still manage the version CIB seven names, so no other library can bring
+      an older one.
     -->
     <cibseven-json-path.version>3.0.0</cibseven-json-path.version>
     <!-- Generates the Java interfaces of the APIs from their OpenAPI files. -->

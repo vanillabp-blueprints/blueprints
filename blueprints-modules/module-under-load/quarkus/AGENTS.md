@@ -60,26 +60,26 @@ Blueprint-specific names, each occurring in more than one place:
 
 ## Boilerplate files
 
-|                                File                                 |                                                  Purpose                                                   |
-|---------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------|
-| `pom.xml` (blueprint root)                                          | the modules, the shared settings of the OpenAPI generator, the VanillaBP BOM import                        |
-| `loan-approval/pom.xml`                                             | `vanillabp-quarkus-support` and the generated server interface, never an adapter                           |
-| `loan-approval-api/pom.xml`                                         | the API module with its `client` and `server`                                                              |
-| `load-run-api/pom.xml`                                              | the API module of the load run with its `client` and `server`                                              |
-| `external-systems/credit-bureau/credit-bureau-api/pom.xml`          | the API module of the credit bureau with its `client` and `server`                                         |
-| `external-systems/credit-bureau/rest-adapter/pom.xml`               | the module, the generated client and the REST client of Quarkus                                            |
-| `simulator/pom.xml`                                                 | a parent of its own, the generated clients and interfaces, SnakeYAML, the load profile copied in           |
-| `application/pom.xml`                                               | the BPMS adapter, the REST adapter, the Prometheus registry, JMX for `quarkus:dev`, starting the simulator |
-| `simulator/src/main/java/.../SimulatorApplication.java`             | the simulator, an application of its own                                                                   |
-| `simulator/src/main/java/.../loadrun/LoadRunController.java`        | the two URLs of a run; `load-run-api/load-run.yaml` describes them                                         |
-| `simulator/src/main/java/.../config/LoadRunConfiguration.java`      | wires the driver and checks its settings at startup                                                        |
-| `loan-approval/src/main/java/.../loanapproval/model/Aggregate.java` | the shared `isApproved()` and `payoutRunAt`, and the documents which give the aggregate its size           |
-| `loan-approval/src/test/java/.../ScriptedCreditBureau.java`         | the credit bureau of the module test, which can stay silent                                                |
-| `loan-approval/src/test/java/.../LoanApprovalIT.java`               | each path of the process, one loan at a time                                                               |
-| `simulator/src/test/java/.../loadrun/StoppingTheRunTest.java`       | a call the end of a run cuts off is no failure of the application, a refused call is                       |
-| `loan-approval/src/test/java/.../WorkflowModuleTest.java`           | base class of the integration test: waits for workflow progress                                            |
-| `application/src/test/java/.../ApplicationSmokeTest.java`           | boots the application, which validates the BPMN-to-code wiring                                             |
-| `docs/loan_approval.png`                                            | the picture of the process the README shows                                                                |
+|                                File                                 |                                                     Purpose                                                     |
+|---------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
+| `pom.xml` (blueprint root)                                          | the modules, the shared settings of the OpenAPI generator, the imports of the VanillaBP BOM and the cockpit BOM |
+| `loan-approval/pom.xml`                                             | `vanillabp-quarkus-support` and the generated server interface, never an adapter                                |
+| `loan-approval-api/pom.xml`                                         | the API module with its `client` and `server`                                                                   |
+| `load-run-api/pom.xml`                                              | the API module of the load run with its `client` and `server`                                                   |
+| `external-systems/credit-bureau/credit-bureau-api/pom.xml`          | the API module of the credit bureau with its `client` and `server`                                              |
+| `external-systems/credit-bureau/rest-adapter/pom.xml`               | the module, the generated client and the REST client of Quarkus                                                 |
+| `simulator/pom.xml`                                                 | a parent of its own, the generated clients and interfaces, SnakeYAML, the load profile copied in                |
+| `application/pom.xml`                                               | the BPMS adapter, the REST adapter, the Prometheus registry, JMX for `quarkus:dev`, starting the simulator      |
+| `simulator/src/main/java/.../SimulatorApplication.java`             | the simulator, an application of its own                                                                        |
+| `simulator/src/main/java/.../loadrun/LoadRunController.java`        | the two URLs of a run; `load-run-api/load-run.yaml` describes them                                              |
+| `simulator/src/main/java/.../config/LoadRunConfiguration.java`      | wires the driver and checks its settings at startup                                                             |
+| `loan-approval/src/main/java/.../loanapproval/model/Aggregate.java` | the shared `isApproved()` and `payoutRunAt`, and the documents which give the aggregate its size                |
+| `loan-approval/src/test/java/.../ScriptedCreditBureau.java`         | the credit bureau of the module test, which can stay silent                                                     |
+| `loan-approval/src/test/java/.../LoanApprovalIT.java`               | each path of the process, one loan at a time                                                                    |
+| `simulator/src/test/java/.../loadrun/StoppingTheRunTest.java`       | a call the end of a run cuts off is no failure of the application, a refused call is                            |
+| `loan-approval/src/test/java/.../WorkflowModuleTest.java`           | base class of the integration test: waits for workflow progress                                                 |
+| `application/src/test/java/.../ApplicationSmokeTest.java`           | boots the application, which validates the BPMN-to-code wiring                                                  |
+| `docs/loan_approval.png`                                            | the picture of the process the README shows                                                                     |
 
 `WorkflowModuleTest` and `ApplicationSmokeTest` are identical in every blueprint. Copy them
 unchanged.
