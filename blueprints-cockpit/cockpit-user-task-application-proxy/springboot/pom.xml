@@ -56,12 +56,12 @@
     -->
     <user-interface.image>vanillabp-blueprints/cockpit-user-task-ui:1.0.0-SNAPSHOT</user-interface.image>
     <!--
-      The release train of Spring Cloud, for the gateway. 2025.1 is built against Spring Boot
-      4.0, and there is no train for 4.1 yet. The Business Cockpit runs the same gateway with
-      the same train on Spring Boot 4.1. The Spring Boot parent wins for everything the two
-      have in common.
+      The release train of Spring Cloud, for the gateway. 2026.0 is the train for Spring Boot
+      4.2. An older train stops the start: Spring Cloud checks the version of Spring Boot, and
+      2025.1 accepts only 4.0 and 4.1. So this version moves with every minor of Spring Boot.
+      The Spring Boot parent wins for everything the two have in common.
     -->
-    <spring-cloud.version>2025.1.5</spring-cloud.version>
+    <spring-cloud.version>2026.0.1</spring-cloud.version>
   </properties>
 
   <dependencyManagement>
