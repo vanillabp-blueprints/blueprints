@@ -8,6 +8,19 @@ where it stands. The cockpit loads the page at runtime from the workflow module 
 This project builds it with npm and nothing else, and it delivers it in two ways: as a UI jar for
 a Java application, and as an nginx image.
 
+1. [What this blueprint shows](#what-this-blueprint-shows)<br>
+   The aspect this blueprint explains, and why it is done this way.
+2. [Running it](#running-it)<br>
+   How to build it, start it and walk through it.
+3. [How it works](#how-it-works)<br>
+   The files which matter, in the order they are used.
+4. [Documentation](#documentation)<br>
+   Where the reference documentation answers the rest.
+5. [Noteworthy & Contributors](#noteworthy--contributors)<br>
+   Who develops VanillaBP.
+6. [License](#license)<br>
+   The terms under which you may use this code.
+
 The data comes from the API of
 [`bpmn-history-and-diagram`](https://github.com/vanillabp-blueprints/blueprints/tree/main/blueprints-bpmn/bpmn-history-and-diagram):
 the BPMN XML of the process, and the history of the case. That blueprint is the backend of this

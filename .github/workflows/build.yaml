@@ -386,7 +386,7 @@ jobs:
         # nothing above downloads: the deployment artifacts the tests load, the Dev UI with its
         # web jars, and the '-dev' artifacts of the extensions. So each of the 150 or so
         # Quarkus jobs fetched them from Maven Central itself. Under that load Central refused
-        # some of them, and the two repeats of the resolver did not outlast it. Quarkus then
+        # some of them, and the repeats of the resolver (two then) did not outlast it. Quarkus then
         # reports "Failed to resolve artifact io.quarkus:quarkus-devui" and drops the HTTP
         # answer, so bin/mvn_with_retry.sh cannot tell a refused download from a missing
         # artifact and does not repeat the build.

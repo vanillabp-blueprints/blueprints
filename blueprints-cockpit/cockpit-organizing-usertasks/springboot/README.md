@@ -10,6 +10,21 @@ user task decide who sees it, who gets it, who must not get it, who hears about 
 is due and who may still read it later. The documentation describes each of these values on
 its own. This blueprint shows how they work together in one running workflow module.
 
+1. [What this blueprint shows](#what-this-blueprint-shows)<br>
+   The aspect this blueprint explains, and why it is done this way.
+2. [Delta to the base blueprint](#delta-to-the-base-blueprint)<br>
+   What differs from the base blueprint, file by file.
+3. [Running it](#running-it)<br>
+   How to build it, start it and walk through it.
+4. [How it works](#how-it-works)<br>
+   The files which matter, in the order they are used.
+5. [Documentation](#documentation)<br>
+   Where the reference documentation answers the rest.
+6. [Noteworthy & Contributors](#noteworthy--contributors)<br>
+   Who develops VanillaBP.
+7. [License](#license)<br>
+   The terms under which you may use this code.
+
 Each section below starts with the question it answers. Read the one you have.
 
 ## What this blueprint shows

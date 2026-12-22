@@ -10,6 +10,21 @@ where all of that is kept. Every user task is a row of its own next to the workf
 and its draft stays in that row. The aggregate gets the result when the task is completed, and
 not a moment before.
 
+1. [What this blueprint shows](#what-this-blueprint-shows)<br>
+   The aspect this blueprint explains, and why it is done this way.
+2. [Delta to the base blueprint](#delta-to-the-base-blueprint)<br>
+   What differs from the base blueprint, file by file.
+3. [Running it](#running-it)<br>
+   How to build it, start it and walk through it.
+4. [How it works](#how-it-works)<br>
+   The files which matter, in the order they are used.
+5. [Documentation](#documentation)<br>
+   Where the reference documentation answers the rest.
+6. [Noteworthy & Contributors](#noteworthy--contributors)<br>
+   Who develops VanillaBP.
+7. [License](#license)<br>
+   The terms under which you may use this code.
+
 The patterns do not need a task list. They hold for an application with forms of its own, and
 the same way for one whose tasks the VanillaBP Business Cockpit shows.
 

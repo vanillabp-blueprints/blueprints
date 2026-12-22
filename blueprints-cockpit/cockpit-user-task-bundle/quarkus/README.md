@@ -9,6 +9,21 @@ and the JAR of its user interface, built with npm. An application which runs sev
 modules would need two dependencies per module. This blueprint packs both JARs into one library,
 a bundle. The application adds one dependency per module, and nothing else.
 
+1. [What this blueprint shows](#what-this-blueprint-shows)<br>
+   The aspect this blueprint explains, and why it is done this way.
+2. [Delta to the base blueprint](#delta-to-the-base-blueprint)<br>
+   What differs from the base blueprint, file by file.
+3. [Running it](#running-it)<br>
+   How to build it, start it and walk through it.
+4. [How it works](#how-it-works)<br>
+   The files which matter, in the order they are used.
+5. [Documentation](#documentation)<br>
+   Where the reference documentation answers the rest.
+6. [Noteworthy & Contributors](#noteworthy--contributors)<br>
+   Who develops VanillaBP.
+7. [License](#license)<br>
+   The terms under which you may use this code.
+
 ## What this blueprint shows
 
 ![The loan approval process, with two user tasks in a row](docs/loan_approval.png)

@@ -7,6 +7,19 @@ Cockpit, written in React, and a dev shell with a page "Process driver". Somebod
 form chooses a state of the process there. One click brings a real loan approval to that state
 and opens its user task. Nobody has to click through the process to get there.
 
+1. [What this blueprint shows](#what-this-blueprint-shows)<br>
+   The aspect this blueprint explains, and why it is done this way.
+2. [Running it](#running-it)<br>
+   How to build it, start it and walk through it.
+3. [How it works](#how-it-works)<br>
+   The files which matter, in the order they are used.
+4. [Documentation](#documentation)<br>
+   Where the reference documentation answers the rest.
+5. [Noteworthy & Contributors](#noteworthy--contributors)<br>
+   Who develops VanillaBP.
+6. [License](#license)<br>
+   The terms under which you may use this code.
+
 The backend is the blueprint `module-process-driver`. It has the workflow module, the process
 driver and the REST API of the driver. This project takes both OpenAPI files from it, through the
 git submodule `backend/`. It builds the micro-frontends with npm and nothing else, and it delivers

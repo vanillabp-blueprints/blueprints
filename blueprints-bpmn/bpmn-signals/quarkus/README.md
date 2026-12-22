@@ -8,6 +8,21 @@ Some news is not addressed to anybody. Today's interest rate is published, and e
 approval which waits for it goes on. That may be one, a dozen, or none, and the publisher knows
 nothing about them. That is a signal. This blueprint shows what it can and cannot do.
 
+1. [What this blueprint shows](#what-this-blueprint-shows)<br>
+   The aspect this blueprint explains, and why it is done this way.
+2. [Delta to the base blueprint](#delta-to-the-base-blueprint)<br>
+   What differs from the base blueprint, file by file.
+3. [Running it](#running-it)<br>
+   How to build it, start it and walk through it.
+4. [How it works](#how-it-works)<br>
+   The files which matter, in the order they are used.
+5. [Documentation](#documentation)<br>
+   Where the reference documentation answers the rest.
+6. [Noteworthy & Contributors](#noteworthy--contributors)<br>
+   Who develops VanillaBP.
+7. [License](#license)<br>
+   The terms under which you may use this code.
+
 ## What this blueprint shows
 
 ![The loan approval process, waiting at a signal catch event](docs/loan_approval.png)

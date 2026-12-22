@@ -10,6 +10,19 @@ which implements them. An application pulls it in as a dependency and decides wh
 process engine runs it. If you build a business process application with VanillaBP, this is the
 shape it has.
 
+1. [What this blueprint shows](#what-this-blueprint-shows)<br>
+   The aspect this blueprint explains, and why it is done this way.
+2. [Running it](#running-it)<br>
+   How to build it, start it and walk through it.
+3. [How it works](#how-it-works)<br>
+   The files which matter, in the order they are used.
+4. [Documentation](#documentation)<br>
+   Where the reference documentation answers the rest.
+5. [Noteworthy & Contributors](#noteworthy--contributors)<br>
+   Who develops VanillaBP.
+6. [License](#license)<br>
+   The terms under which you may use this code.
+
 ## What this blueprint shows
 
 ![The loan approval process](docs/loan_approval.png)

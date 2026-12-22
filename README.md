@@ -6,6 +6,23 @@ The development monorepo of the [VanillaBP](https://www.vanillabp.io) blueprints
 one repository which holds many projects. Here these are many small projects. Each one shows
 and explains one aspect of building a business process application with VanillaBP.
 
+1. [How blueprints are developed and delivered](#how-blueprints-are-developed-and-delivered)<br>
+   Developed here, delivered as one read-only repository per blueprint and platform.
+2. [Repository layout](#repository-layout)<br>
+   Where the blueprints, their twins and the build files live.
+3. [Building](#building)<br>
+   The Maven commands for all blueprints, for one, and for the formatting.
+4. [The BPMS is a Maven profile](#the-bpms-is-a-maven-profile)<br>
+   How a build picks the BPMS, and which BPMS a pull request builds on.
+5. [Contributing](#contributing)<br>
+   Where the conventions for a new blueprint are written down.
+6. [Documentation of VanillaBP itself](#documentation-of-vanillabp-itself)<br>
+   Links to the reference documentation the blueprints do not repeat.
+7. [Noteworthy & Contributors](#noteworthy--contributors)<br>
+   Who develops VanillaBP.
+8. [License](#license)<br>
+   The terms under which you may use this code.
+
 [![Build](https://github.com/vanillabp-blueprints/blueprints/actions/workflows/build.yaml/badge.svg)](https://github.com/vanillabp-blueprints/blueprints/actions/workflows/build.yaml)
 [![Nightly SNAPSHOTs build](https://github.com/vanillabp-blueprints/blueprints/actions/workflows/nightly.yaml/badge.svg)](https://github.com/vanillabp-blueprints/blueprints/actions/workflows/nightly.yaml)
 [![Apache License V.2](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](./LICENSE)

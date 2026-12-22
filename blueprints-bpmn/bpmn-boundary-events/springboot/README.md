@@ -8,6 +8,21 @@ Something happens while a task is open: a deadline passes, a reminder is due, a 
 withdraws. With a boundary event the process reacts to it. There are two kinds, and the
 difference decides what your code has to handle. This blueprint puts both on the same task.
 
+1. [What this blueprint shows](#what-this-blueprint-shows)<br>
+   The aspect this blueprint explains, and why it is done this way.
+2. [Delta to the base blueprint](#delta-to-the-base-blueprint)<br>
+   What differs from the base blueprint, file by file.
+3. [Running it](#running-it)<br>
+   How to build it, start it and walk through it.
+4. [How it works](#how-it-works)<br>
+   The files which matter, in the order they are used.
+5. [Documentation](#documentation)<br>
+   Where the reference documentation answers the rest.
+6. [Noteworthy & Contributors](#noteworthy--contributors)<br>
+   Who develops VanillaBP.
+7. [License](#license)<br>
+   The terms under which you may use this code.
+
 ## What this blueprint shows
 
 ![The loan approval process, with a non-interrupting reminder and an interrupting deadline on one task](docs/loan_approval.png)

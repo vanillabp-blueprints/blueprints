@@ -8,6 +8,21 @@ An application does not need a relational database to run VanillaBP. This bluepr
 It is the same loan approval as the base blueprint, with the workflow aggregate in MongoDB and
 no data source anywhere in the project. A delta on top of `module-single`.
 
+1. [What this blueprint shows](#what-this-blueprint-shows)<br>
+   The aspect this blueprint explains, and why it is done this way.
+2. [Delta to the base blueprint](#delta-to-the-base-blueprint)<br>
+   What differs from the base blueprint, file by file.
+3. [Running it](#running-it)<br>
+   How to build it, start it and walk through it.
+4. [How it works](#how-it-works)<br>
+   The files which matter, in the order they are used.
+5. [Documentation](#documentation)<br>
+   Where the reference documentation answers the rest.
+6. [Noteworthy & Contributors](#noteworthy--contributors)<br>
+   Who develops VanillaBP.
+7. [License](#license)<br>
+   The terms under which you may use this code.
+
 It is more than a swapped repository, because of the count. A workflow needs **three** stores,
 and all three of them move.
 
