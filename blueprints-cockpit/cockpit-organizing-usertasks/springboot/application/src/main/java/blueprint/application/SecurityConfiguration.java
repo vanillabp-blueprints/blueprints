@@ -1,5 +1,7 @@
 package blueprint.application;
 
+import java.util.Set;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
@@ -12,6 +14,7 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
 import blueprint.workflowmodule.loanapproval.config.Permission;
+import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * How users log in. This is the part of security which belongs to the application: it is the
@@ -28,15 +31,24 @@ import blueprint.workflowmodule.loanapproval.config.Permission;
 @Configuration
 public class SecurityConfiguration {
 
+  /** The methods which only read and never change anything. */
+  private static final Set<String> READING_METHODS = Set.of("GET", "HEAD", "OPTIONS", "TRACE");
+
   /**
    * Every request below {@code /loan-approval/api}, the API of the workflow module, needs a
    * user who logged in. Everything else is not touched, for example the web applications of
    * an embedded BPMS, which bring their own login.
    *
    * <p>
-   * CSRF protection is off, because the API takes no cookies: every request carries its
-   * credentials, and no session is kept. An application whose forms use a session cookie
-   * keeps CSRF protection on.
+   * A browser keeps the HTTP Basic login and sends it with every later request to this
+   * application, also with a request which a page of another site starts, for example a form
+   * which posts to an endpoint. So CSRF protection stays on for every request which may change
+   * something and which a browser sends for another site. The browser names the site in the
+   * header {@code Sec-Fetch-Site}, which no page can set. No CSRF token is handed out, so such
+   * a request is always refused with 403. Clients which are not browsers, a CRM or curl, send
+   * no such header, and a page of this application's own origin is let in. An application
+   * whose own pages log in with a session cookie keeps the token check of Spring Security for
+   * every request.
    * </p>
    *
    * @param http The builder of the filter chain.
@@ -53,9 +65,33 @@ public class SecurityConfiguration {
             .anyRequest()
             .authenticated())
         .httpBasic(Customizer.withDefaults())
-        .csrf(csrf -> csrf.disable())
+        .csrf(csrf -> csrf.requireCsrfProtectionMatcher(SecurityConfiguration::changesSomethingForAnotherSite))
         .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .build();
+
+  }
+
+  /**
+   * Whether a browser sent this request for a page of another site, and whether it may change
+   * something. GET, HEAD, OPTIONS and TRACE only read.
+   *
+   * <p>
+   * {@code same-origin} is a page of this application, {@code none} is an address the user
+   * typed or a bookmark. {@code same-site} is another origin on the same site, for example
+   * another port of {@code localhost}, and is refused like {@code cross-site}.
+   * </p>
+   *
+   * @param request The request.
+   * @return {@code true} if the request has to be refused.
+   */
+  static boolean changesSomethingForAnotherSite(
+      final HttpServletRequest request) {
+
+    if (READING_METHODS.contains(request.getMethod())) {
+      return false;
+    }
+    final var site = request.getHeader("Sec-Fetch-Site");
+    return site != null && !site.equals("same-origin") && !site.equals("none");
 
   }
 
