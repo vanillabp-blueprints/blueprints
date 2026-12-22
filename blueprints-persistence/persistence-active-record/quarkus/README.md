@@ -10,6 +10,21 @@ twice. It has two use cases. One aggregate is a JPA (Jakarta Persistence) entity
 itself, the other a MongoDB document which stores itself. Both live in the same workflow
 module. A delta on top of `module-single`.
 
+1. [What this blueprint shows](#what-this-blueprint-shows)<br>
+   The aspect this blueprint explains, and why it is done this way.
+2. [Delta to the base blueprint](#delta-to-the-base-blueprint)<br>
+   What differs from the base blueprint, file by file.
+3. [Running it](#running-it)<br>
+   How to build it, start it and walk through it.
+4. [How it works](#how-it-works)<br>
+   The files which matter, in the order they are used.
+5. [Documentation](#documentation)<br>
+   Where the reference documentation answers the rest.
+6. [Noteworthy & Contributors](#noteworthy--contributors)<br>
+   Who develops VanillaBP.
+7. [License](#license)<br>
+   The terms under which you may use this code.
+
 The interesting part of this blueprint is what is not in it. Nothing configures the
 persistence. Nothing is injected to reach it. And nothing says which of the two databases an
 aggregate belongs to.

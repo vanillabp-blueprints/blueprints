@@ -89,3 +89,14 @@ jobs:
       # version the POMs already name as a release, would make it build the wrong thing.
       - name: Check that the snapshots of the nightly fit the blueprint POMs
         run: python bin/nightly_snapshots.py --check
+
+  # A README with four or more sections gets a table of contents at the top, so a reader sees
+  # at once what the page holds and where to jump. The check only finds a README which has
+  # none; it does not compare the entries with the headings. The script lives in
+  # vanillabp/maven-release-parent, which also runs its self test.
+  readme-toc-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Every long README has a table of contents
+        uses: vanillabp/maven-release-parent/.github/actions/check-readme-toc@main

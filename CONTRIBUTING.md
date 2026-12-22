@@ -853,7 +853,7 @@ the new line into this table.
 |                              | Version |
 |------------------------------|---------|
 | Java                         | 21      |
-| Spring Boot                  | 4.1.x   |
+| Spring Boot                  | 4.2.x   |
 | Quarkus                      | 3.37.x  |
 | `io.vanillabp:vanillabp-bom` | 2.0.1   |
 

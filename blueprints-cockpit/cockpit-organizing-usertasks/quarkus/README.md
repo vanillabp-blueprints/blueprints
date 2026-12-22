@@ -10,6 +10,21 @@ user task decide who sees it, who gets it, who must not get it, who hears about 
 is due and who may still read it later. The documentation describes each of these values on
 its own. This blueprint shows how they work together in one running workflow module.
 
+1. [What this blueprint shows](#what-this-blueprint-shows)<br>
+   The aspect this blueprint explains, and why it is done this way.
+2. [Delta to the base blueprint](#delta-to-the-base-blueprint)<br>
+   What differs from the base blueprint, file by file.
+3. [Running it](#running-it)<br>
+   How to build it, start it and walk through it.
+4. [How it works](#how-it-works)<br>
+   The files which matter, in the order they are used.
+5. [Documentation](#documentation)<br>
+   Where the reference documentation answers the rest.
+6. [Noteworthy & Contributors](#noteworthy--contributors)<br>
+   Who develops VanillaBP.
+7. [License](#license)<br>
+   The terms under which you may use this code.
+
 Each section below starts with the question it answers. Read the one you have.
 
 ## What this blueprint shows
@@ -248,6 +263,7 @@ Compared to [`cockpit-usertasks-in-the-application`](https://github.com/vanillab
 | `application.yaml`                                                                       | six demo users with HTTP basic authentication, and where the reports go: the dev shell simulator                                                                                                                                                                         |
 | `application-camunda7.yaml`, `application-operaton.yaml`, `application-cibseven.yaml`    | no JSON format and no SPIN plugin, in the application and in the test: no list of documents is stored in the engine                                                                                                                                                      |
 | `OrganizingUserTasksIT.java`                                                             | replaces `LoanApprovalIT` and `UserTaskFormSecurityIT`: one test per pattern, which checks what the cockpit was told, and the proof that tasks and their data are loaded only when read                                                                                  |
+| `RequestsFromAnotherSiteTest.java`                                                       | sends the call which did not reach the customer, a POST without a body, instead of a saved draft                                                                                                                                                                         |
 | `LoanApprovalIT.java`, `UserTaskFormSecurityIT.java`                                     | deleted, `OrganizingUserTasksIT.java` takes their place                                                                                                                                                                                                                  |
 | `dev-shell-simulator.yaml` (test)                                                        | new: the demo users of the dev shell simulator, with the roles of the module as groups                                                                                                                                                                                   |
 | `CockpitSimulator.java`                                                                  | new: starts the dev shell simulator of the cockpit for the test, and reads the reports back from it                                                                                                                                                                      |

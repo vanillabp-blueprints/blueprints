@@ -11,6 +11,21 @@ transactions nobody coordinates. A persistence layer which writes whole records 
 commit undo the earlier one. There is no exception and no log line, and the process runs
 exactly as modelled.
 
+1. [What this blueprint shows](#what-this-blueprint-shows)<br>
+   The aspect this blueprint explains, and why it is done this way.
+2. [Delta to the base blueprint](#delta-to-the-base-blueprint)<br>
+   What differs from the base blueprint, file by file.
+3. [Running it](#running-it)<br>
+   How to build it, start it and walk through it.
+4. [How it works](#how-it-works)<br>
+   The files which matter, in the order they are used.
+5. [Documentation](#documentation)<br>
+   Where the reference documentation answers the rest.
+6. [Noteworthy & Contributors](#noteworthy--contributors)<br>
+   Who develops VanillaBP.
+7. [License](#license)<br>
+   The terms under which you may use this code.
+
 This blueprint shows the data model which makes the collision impossible. It also shows a test
 which causes the collision on purpose instead of hoping for it.
 

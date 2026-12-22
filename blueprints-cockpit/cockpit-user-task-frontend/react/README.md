@@ -7,6 +7,19 @@ loads them at runtime from the workflow module `loan-approval`. This project bui
 npm and nothing else, and it delivers them in two ways: as a UI jar for a Java application, and
 as an nginx image.
 
+1. [What this blueprint shows](#what-this-blueprint-shows)<br>
+   The aspect this blueprint explains, and why it is done this way.
+2. [Running it](#running-it)<br>
+   How to build it, start it and walk through it.
+3. [How it works](#how-it-works)<br>
+   The files which matter, in the order they are used.
+4. [Documentation](#documentation)<br>
+   Where the reference documentation answers the rest.
+5. [Noteworthy & Contributors](#noteworthy--contributors)<br>
+   Who develops VanillaBP.
+6. [License](#license)<br>
+   The terms under which you may use this code.
+
 It is one of three parts of the blueprint `cockpit-user-task`:
 
 |                Part                |                                   What it holds                                   |

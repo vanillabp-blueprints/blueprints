@@ -10,6 +10,21 @@ where all of that is kept. Every user task is a row of its own next to the workf
 and its draft stays in that row. The aggregate gets the result when the task is completed, and
 not a moment before.
 
+1. [What this blueprint shows](#what-this-blueprint-shows)<br>
+   The aspect this blueprint explains, and why it is done this way.
+2. [Delta to the base blueprint](#delta-to-the-base-blueprint)<br>
+   What differs from the base blueprint, file by file.
+3. [Running it](#running-it)<br>
+   How to build it, start it and walk through it.
+4. [How it works](#how-it-works)<br>
+   The files which matter, in the order they are used.
+5. [Documentation](#documentation)<br>
+   Where the reference documentation answers the rest.
+6. [Noteworthy & Contributors](#noteworthy--contributors)<br>
+   Who develops VanillaBP.
+7. [License](#license)<br>
+   The terms under which you may use this code.
+
 The patterns do not need a task list. They hold for an application with forms of its own, and
 the same way for one whose tasks the VanillaBP Business Cockpit shows.
 
@@ -93,12 +108,13 @@ Compared to [`bpmn-user-task`](https://github.com/vanillabp-blueprints/bpmn-user
 | `Workflow.java`                                                                       | `documentChecked` completes one task of the multi-instance user task; no `loanRequestWithdrawn` and no BPMN error                                                               |
 | `Permission.java`                                                                     | new: the authorities of the module, one per kind of user task                                                                                                                   |
 | `MethodSecurityConfiguration.java`                                                    | new: switches on `@Secured` for the module                                                                                                                                      |
-| `SecurityConfiguration.java`                                                          | new, in the application: HTTP Basic and two demo users                                                                                                                          |
+| `SecurityConfiguration.java`                                                          | new, in the application: HTTP Basic, two demo users, and the refusal of a request which changes something and which a browser sends for a page of another site                  |
 | `loan-approval.yaml`                                                                  | the documents to check, the declaration of the list the model loops over, and `concurrent-branches-reviewed`, because the branches were checked                                 |
 | `LoanApprovalProperties.java`                                                         | `requiredDocuments`, the documents to check                                                                                                                                     |
 | `LoanApprovalIT.java`                                                                 | the tasks as rows, a draft which stays in its task, completion, cancellation, a task sent twice, tasks and data loaded only when read                                           |
 | `StoredLoanApprovals.java`                                                            | new, in the tests: reads a loan approval with all tasks and their data inside a transaction                                                                                     |
 | `UserTaskFormSecurityIT.java`                                                         | new: who may read, save and complete which form                                                                                                                                 |
+| `RequestsFromAnotherSiteTest.java`                                                    | new: a browser request for another site which changes something is refused; the same request from the own origin, or from a client which is not a browser, is let in            |
 | `loan-approval/pom.xml`                                                               | Spring Security, and its test support; `business-cockpit-spring-boot-support` for the exceptions about a task id; `hibernate-maven-plugin`, which makes the data of a task lazy |
 | `application.yaml`                                                                    | `open-in-view: false`, so nothing reads the tasks after the transaction                                                                                                         |
 | `application-camunda7.yaml`, `application-operaton.yaml`, `application-cibseven.yaml` | the JSON format and the SPIN plugin, in the application and in the test, so the engine stores the list the model loops over as JSON                                             |
@@ -205,7 +221,7 @@ are then marked as canceled, and their drafts stay where they were.
 | `.../openapi/user-task-forms.yaml`                                                     | the API as an OpenAPI file. The build generates the interface `UserTaskFormsApi` from it, and `UserTaskFormController` implements it |
 | `.../loanapproval/Workflow.java`                                                       | `startWorkflow` and `completeUserTask`, the only place `ProcessService` is used                                                      |
 | `.../loanapproval/config/Permission.java`                                              | the authorities of the module                                                                                                        |
-| `application/src/main/java/.../SecurityConfiguration.java`                             | how users log in: HTTP Basic, two demo users                                                                                         |
+| `application/src/main/java/.../SecurityConfiguration.java`                             | how users log in: HTTP Basic, two demo users; refuses a change which a browser sends for a page of another site                      |
 | `loan-approval/src/test/.../LoanApprovalIT.java`                                       | plays the tasks through and waits for the aggregate                                                                                  |
 | `loan-approval/src/test/.../UserTaskFormSecurityIT.java`                               | calls the form endpoints as users with and without the authority                                                                     |
 

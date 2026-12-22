@@ -160,7 +160,7 @@ public class SchemaIT {
 
     final var location = Stream
         .of(flyway.getConfiguration().getLocations())
-        .map(Location::getPath)
+        .map(Location::getRootPath)
         .filter(path -> path.startsWith(SCHEMA_ARTIFACT_LOCATION))
         .findFirst();
     assertThat(location)
