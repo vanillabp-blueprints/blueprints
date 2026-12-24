@@ -63,7 +63,7 @@
     "@vanillabp/bc-module-host": "1.0.0",
     "@vanillabp/bc-module-kit": "1.0.0",
     "esbuild": "0.28.2",
-    "fflate": "0.8.3",
+    "fflate": "0.8.4",
     "playwright": "1.65.2",
     "typescript": "5.9.3"
   },
