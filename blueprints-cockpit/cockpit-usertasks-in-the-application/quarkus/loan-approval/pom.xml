@@ -36,6 +36,19 @@
       <artifactId>quarkus-rest-jackson</artifactId>
     </dependency>
     <!--
+      TaskDataConverter writes and reads JSON with Jackson 2. The module names both libraries
+      itself, so it does not depend on what Quarkus brings for REST: Quarkus 4 brings Jackson 3
+      there. The Quarkus BOM manages the versions.
+    -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.datatype</groupId>
+      <artifactId>jackson-datatype-jsr310</artifactId>
+    </dependency>
+    <!--
       The module protects its own endpoints: each user task has a role, and only a user who
       holds it may read, save or complete that task. How users log in is not the module's
       business. The application decides that, once for all its modules.

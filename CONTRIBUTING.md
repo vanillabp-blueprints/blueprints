@@ -854,7 +854,7 @@ the new line into this table.
 |------------------------------|---------|
 | Java                         | 21      |
 | Spring Boot                  | 4.2.x   |
-| Quarkus                      | 3.37.x  |
+| Quarkus                      | 3.40.x  |
 | `io.vanillabp:vanillabp-bom` | 2.0.1   |
 
 The blueprints build against the versions their POMs name. Only the nightly build uses others:
@@ -1085,6 +1085,11 @@ resolver reads the POMs again. `checks.yaml` runs `bin/nightly_snapshots.py --ch
 pull request. It fails when a property of the file is in no POM, when a version there is no
 snapshot, or when a line is still on the snapshot of a version the POMs already name as a
 release.
+
+`quarkus.version` may stand in that file as a release. When VanillaBP moves to a new major version
+of Quarkus, its snapshots need that version, but the blueprints keep the old one until the release
+of VanillaBP is out. So the night shows early what the blueprints need for the move. The line goes
+in the pull request which moves the POMs, and `--check` asks for that.
 
 The workflow asks to run at 02:07 UTC. It only asks, because GitHub puts a scheduled run into a queue instead
 of starting it. The odd minute is because that queue is longest on the hour. The run also comes
