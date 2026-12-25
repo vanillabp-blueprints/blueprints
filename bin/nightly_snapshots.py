@@ -18,7 +18,9 @@ Usage:
   bin/nightly_snapshots.py --get <name>    print the version the file gives a property
 
 What --check and --apply refuse:
-- a version which is not a snapshot: the night is for snapshots, releases are in the POMs,
+- a version which is not a snapshot: the night is for snapshots, releases are in the POMs.
+  The version of Quarkus is the one exception, see FRAMEWORKS below,
+- a Quarkus version which every POM already names: the line has done its work and goes,
 - a property no blueprint POM names: a typo, or a property which was renamed,
 - a snapshot of a version which a POM already names as a release. The release is newer than
   any snapshot of it, so the night would build against something older than the blueprints.
@@ -33,6 +35,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OVERLAY = ROOT / ".github" / "nightly-snapshots.properties"
+
+# The frameworks a release of VanillaBP is built on. When our main branches move to a new major
+# version of one, their snapshots need it, but the blueprint POMs stay on the old one until our
+# release is out. Until then the night writes the new version, a release, into the POMs.
+FRAMEWORKS = {"quarkus.version"}
 
 
 def read_overlay() -> dict[str, str]:
@@ -64,13 +71,17 @@ def problems(versions: dict[str, str], poms: list[Path]) -> list[str]:
     found: list[str] = []
     texts = {pom: pom.read_text(encoding="utf-8") for pom in poms}
     for name, version in versions.items():
-        if not version.endswith("-SNAPSHOT"):
+        if not version.endswith("-SNAPSHOT") and name not in FRAMEWORKS:
             found.append(f"{name}={version} is no snapshot. Releases belong in the blueprint POMs.")
             continue
         named = [(pom, match.group(2)) for pom, text in texts.items()
                  for match in element(name).finditer(text)]
         if not named:
             found.append(f"{name} is in no blueprint POM. Is it spelled the way the POMs spell it?")
+            continue
+        if name in FRAMEWORKS:
+            if all(value == version for _, value in named):
+                found.append(f"{name}={version} is what every blueprint POM already names. Remove the line.")
             continue
         release = version.removesuffix("-SNAPSHOT")
         ahead = sorted({str(pom.relative_to(ROOT)) for pom, value in named if value == release})
