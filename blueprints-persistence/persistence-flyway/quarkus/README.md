@@ -117,10 +117,11 @@ target/classes/db/migration-engine/V7.24.0.1__camunda_engine.sql
                                    ...
 ```
 
-Two properties in the `camunda7` profile decide it. `camunda7-engine.version` is also the
-migration version. `camunda7-engine.database` is needed because Camunda ships one set of
-scripts per database. Raising the engine version raises the schema with it. The new scripts are
-new migrations, not edits to applied ones. Those scripts write the engine's own version table,
+No file here names the engine version. The build takes the JAR which the adapter brings and reads
+the version from its name, so the schema and the engine cannot be of two versions. That version is
+also the migration version. A newer adapter with a newer engine raises the schema with it. The new
+scripts are new migrations, not edits to applied ones. The property `camunda7-engine.database` in
+the `camunda7` profile is needed because Camunda ships one set of scripts per database. Those scripts write the engine's own version table,
 `ACT_GE_SCHEMA_LOG`, and it stays the engine's business. A configured table prefix does not
 work with them, because their statements carry fixed table names.
 
@@ -215,9 +216,8 @@ reads their `camunda:` attributes:
 mvn install verify -Pcibseven
 ```
 
-The `operaton` profile takes the scripts out of Operaton's engine JAR in the same way. Its
-property `operaton-engine.version` is the migration version. The `cibseven` profile does the
-same with CIB seven's engine JAR and `cibseven-engine.version`. It leaves out the script of CIB
+The `operaton` profile takes the scripts out of Operaton's engine JAR in the same way. The
+`cibseven` profile does the same with CIB seven's engine JAR. It leaves out the script of CIB
 seven's modeler, because the adapter switches the modeler off.
 
 Start the application:

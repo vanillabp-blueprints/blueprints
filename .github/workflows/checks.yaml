@@ -45,6 +45,12 @@ jobs:
       # hand). This reads the paths and asks the file system.
       - name: Check that the file tables name files which exist
         run: python bin/check_table_paths.py
+      # A yaml block of a README quotes a configuration file and is shortened on purpose, so
+      # nothing says that a setting has changed below it. This compares what is left.
+      - name: Check that the yaml blocks of the READMEs say what their files say
+        run: |
+          python bin/check_yaml_blocks.py --self-test
+          python bin/check_yaml_blocks.py
       # A decision number of another repository can change, and a copied blueprint keeps
       # pointing at it. Texts and comments link the wiki page which describes the behaviour.
       # A blueprint repository is a complete application, so the delta table of its README
@@ -62,8 +68,12 @@ jobs:
       # nobody survives, and leaving the setting out of one profile is enough to do it:
       # the default is the other mode. module-bpms-migration did exactly that until story
       # 704 measured it, and no test saw it, because a test boots ONE profile.
-      - name: Check that the BPMS profiles agree on how identifiers are scoped
-        run: python bin/check_scoping_modes.py
+      # The same files say whether a Camunda 8 profile sets 'job-lease'. The adapter has no
+      # default for it and ends the start, which a build shows only after many minutes.
+      - name: Check that the BPMS profiles agree on how identifiers are scoped and set job-lease
+        run: |
+          python bin/check_scoping_modes.py --self-test
+          python bin/check_scoping_modes.py
       # A profile which switches itself on switches off the BPMS profile which is active by
       # default, and a build without -P<bpms> then has no BPMS adapter. CI always names a
       # BPMS, so no build here would see it. module-simulator and module-under-load did it.
@@ -78,8 +88,8 @@ jobs:
       - name: Check that every module keeps its resources in the directory of its ID
         run: python bin/check_module_resources.py
       # Active since the first platform twin exists (2026-08-15). It keeps the two twins of
-      # a blueprint saying the same thing: every difference between their Java sources is
-      # either the platform, and then it is approved with a reason, or a mistake. The index
+      # a blueprint saying the same thing: every difference between their sources (Java,
+      # configuration, models and the rest below 'src') is either the platform, and then it is approved with a reason, or a mistake. The index
       # comes along because a blueprint with a single twin is a failure as well, unless the
       # index declares the missing platform 'not-applicable'.
       - name: Compare the platform twins of every blueprint

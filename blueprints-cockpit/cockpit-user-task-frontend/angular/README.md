@@ -399,12 +399,18 @@ asks for no `index.html` and no polyfills, and its entry point `src/entries.ts` 
 with `import()`. The CLI writes each of these as a file of its own with the hash of its content
 in the name, the same way it writes a lazy loaded route, and puts Angular into a chunk the two
 forms share. The cockpit never loads `src/entries.ts` itself, it loads the entries, so
-`scripts/write-manifest.mjs` deletes the file the CLI writes for it, `main-<hash>.js`. Since
-Angular 22.3 the shared Angular chunk may import small helpers from that file. Then the script
-keeps it, and loading it has no side effect, because it only defines the entries. With
+`scripts/write-manifest.mjs` deletes the file the CLI writes for it, `main-<hash>.js`. With
 `statsJson` the CLI also writes its list of outputs. `scripts/write-manifest.mjs` takes the file of
 each entry from that list and writes `bc-manifest.json`. That script is the only part of the build
 which is not Angular's own.
+
+Every build has a new build id, but the file with Angular keeps its name. The last step of the CLI
+would change that: it bundles the chunks once more and moves small helpers, which Angular needs, into
+`main-<hash>.js`. That file names every entry and is new in every build, and so would be the name of
+the chunk which imports it. So `scripts/ng-build.mjs` switches that step off with
+`NG_BUILD_OPTIMIZE_CHUNKS`. After a new build the browser loads the entries and one small chunk again,
+and takes Angular from its cache. `test/framework-chunk.test.js` builds twice and checks that the name
+stays.
 
 All web components of this module share one Angular application. `createApplication` creates it
 when the first web component is drawn, and `createComponent` draws each component into the shadow

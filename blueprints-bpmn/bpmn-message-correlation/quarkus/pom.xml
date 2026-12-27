@@ -36,7 +36,10 @@
     <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
     <maven-failsafe-plugin.version>3.6.1</maven-failsafe-plugin.version>
     <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
-    <!-- Not part of the Quarkus BOM, so this blueprint says which version it uses. -->
+    <!--
+      Not part of the Quarkus BOM, so this blueprint says which version it uses. A pin
+      goes when the Quarkus BOM manages its library.
+    -->
     <lombok.version>1.18.48</lombok.version>
     <assertj.version>3.27.7</assertj.version>
     <!-- All VanillaBP artifacts are version managed by the VanillaBP BOM. -->

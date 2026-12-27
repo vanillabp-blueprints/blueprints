@@ -165,6 +165,10 @@ jobs:
       # markers go, as in nightly.yaml; the files themselves stay.
       - name: Forget the downloads which failed in an earlier run
         run: find ~/.m2/repository -type f -name '*.lastUpdated' -delete 2>/dev/null || true
+      # every file of the local repository newer than this mark was fetched by this job
+      - uses: vanillabp/maven-release-parent/.github/actions/count-fetched-artifacts@main
+        with:
+          step: mark
       # The aggregator of this run wrote the key above. When it is not found, GitHub has
       # already removed that cache, and this job got an older one which lacks what the
       # aggregator added in this run. The job still works, but it fetches the rest from
@@ -270,6 +274,12 @@ jobs:
       - name: Stop the Camunda 8 cluster
         if: always() && matrix.bpms == 'camunda8'
         run: bin/camunda8_cluster.sh stop
+      # also after a failed build: a 429 of Maven Central is the case to measure
+      - name: Count what Maven fetched past the cache
+        if: always()
+        uses: vanillabp/maven-release-parent/.github/actions/count-fetched-artifacts@main
+        with:
+          step: report
 
   # The second part, after the first one. '!cancelled()' lets it run when the first part is
   # red or empty. A red blueprint should not hide the result of the others.
@@ -343,6 +353,10 @@ jobs:
       # markers go, as in nightly.yaml; the files themselves stay.
       - name: Forget the downloads which failed in an earlier run
         run: find ~/.m2/repository -type f -name '*.lastUpdated' -delete 2>/dev/null || true
+      # every file of the local repository newer than this mark was fetched by this job
+      - uses: vanillabp/maven-release-parent/.github/actions/count-fetched-artifacts@main
+        with:
+          step: mark
       # The cache above can hold a platform jar from yesterday. The step at the end of this
       # job reads what is newer than this marker, so it names what Maven fetched in this run
       # and not what the cache happened to carry in.
@@ -494,6 +508,12 @@ jobs:
       # io.vanillabp.blueprints, and com.acme.* of the blueprints about versioned modules.
       - name: Leave the blueprints out of the cache
         run: rm -rf ~/.m2/repository/io/vanillabp/blueprint* ~/.m2/repository/com/acme
+      # also after a failed build: a 429 of Maven Central is the case to measure
+      - name: Count what Maven fetched past the cache
+        if: always()
+        uses: vanillabp/maven-release-parent/.github/actions/count-fetched-artifacts@main
+        with:
+          step: report
 
   # One name that never changes, so branch protection has something to require and
   # Renovate has something to wait for. The matrix above is generated from the

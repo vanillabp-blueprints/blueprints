@@ -45,15 +45,15 @@ it.
 
 ## Core files
 
-|                                    File                                     |                                                           Why it matters                                                            |
-|-----------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| `loan-approval/src/main/resources/loan-approval/db/migration/V1.0.0__*.sql` | the module's schema: its aggregate table. It is inside the module's resource directory, because modules share one classpath         |
-| `application/pom.xml`, profile `camunda7`                                   | takes Camunda's scripts out of the engine JAR and names them for Flyway; the engine version is a property and the migration version |
-| `application/src/main/resources/application.yaml`                           | the locations per owner, `strategy: validate`, `vanillabp.outbox.create-schema: false`, `quarkus.flyway.migrate-at-start: false`    |
-| `application/src/main/resources/application-camunda7.yaml`                  | `database-schema-update: false` and the engine's migrations, added where the engine is embedded                                     |
-| `loan-approval/src/test/resources/application.yaml`                         | `quarkus.flyway.locations`: the module's test IS an application and applies its own migrations                                      |
-| `application/src/test/java/.../SchemaIT.java`                               | reads VanillaBP's migrations, asserts their tables exist and that every owner is in the one history                                 |
-| `application/src/test/java/.../WorkflowOnTheOwnSchemaIT.java`               | runs a workflow on the schema the migration built                                                                                   |
+|                                    File                                     |                                                               Why it matters                                                                |
+|-----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| `loan-approval/src/main/resources/loan-approval/db/migration/V1.0.0__*.sql` | the module's schema: its aggregate table. It is inside the module's resource directory, because modules share one classpath                 |
+| `application/pom.xml`, profile `camunda7`                                   | takes Camunda's scripts out of the engine JAR and names them for Flyway; the version of the JAR the adapter brings is the migration version |
+| `application/src/main/resources/application.yaml`                           | the locations per owner, `strategy: validate`, `vanillabp.outbox.create-schema: false`, `quarkus.flyway.migrate-at-start: false`            |
+| `application/src/main/resources/application-camunda7.yaml`                  | `database-schema-update: false` and the engine's migrations, added where the engine is embedded                                             |
+| `loan-approval/src/test/resources/application.yaml`                         | `quarkus.flyway.locations`: the module's test IS an application and applies its own migrations                                              |
+| `application/src/test/java/.../SchemaIT.java`                               | reads VanillaBP's migrations, asserts their tables exist and that every owner is in the one history                                         |
+| `application/src/test/java/.../WorkflowOnTheOwnSchemaIT.java`               | runs a workflow on the schema the migration built                                                                                           |
 
 Rules which hold beyond this blueprint:
 
@@ -114,7 +114,8 @@ Rules which hold beyond this blueprint:
    `vanillabp.outbox.create-schema: false`. With an embedded Camunda 7 engine also
    `vanillabp.adapters.<adapter-id>.database-schema-update: false`, and let the build take
    `org/camunda/bpm/engine/db/create/activiti.<database>.create.*.sql` out of the engine JAR
-   and name the files `V<engine-version>.<n>__camunda_<part>.sql`, in the order engine,
+   and name the files `V<engine-version>.<n>__camunda_<part>.sql`, with the version of the JAR
+   which the adapter brings and not with a second pin, in the order engine,
    identity, history, CMMN, DMN. Keep that in the engine's Maven profile, so that a build for a
    remote engine does not carry it.
 7. If the project's database is not H2, every location changes with it: VanillaBP's SQL

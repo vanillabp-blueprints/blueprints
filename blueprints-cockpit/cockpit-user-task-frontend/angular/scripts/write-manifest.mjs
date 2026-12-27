@@ -1,5 +1,5 @@
 // Writes bc-manifest.json into dist/micro-frontends, which tells the cockpit which file holds
-// which entry. `ng build` runs before and writes one ES module per entry, see src/entries.ts.
+// which entry. scripts/ng-build.mjs runs before and writes one ES module per entry, see src/entries.ts.
 //
 // The list of outputs comes from the Angular CLI itself: with `statsJson` in angular.json it writes
 // browser-stats.json, the metafile of esbuild, which the CLI uses inside. This script moves that file
@@ -7,9 +7,8 @@
 //
 // The CLI also writes main-<hash>.js, the build of src/entries.ts. The cockpit never loads it
 // directly, so this script deletes it when no other output imports it. The CLI has no option to
-// leave it out. Since Angular 22.3 the shared Angular chunk may import small helpers from it. Then
-// the file stays, and it stays in build/meta.json too. Loading it does nothing else, because it
-// only defines the entries.
+// leave it out. With scripts/ng-build.mjs nothing imports it. If a later version of the CLI makes a
+// chunk import it again, the file stays, and test/framework-chunk.test.js says so.
 
 import { readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';

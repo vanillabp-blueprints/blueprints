@@ -1,17 +1,23 @@
 package blueprint.application;
 
-import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowableOfType;
 
 import java.io.IOException;
 import java.net.ServerSocket;
+import java.net.URI;
 import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 
+import blueprint.workflowmodule.loanapproval.client.LoanApprovalApi;
+import blueprint.workflowmodule.loanapproval.client.model.Unavailable;
+import io.quarkus.rest.client.reactive.QuarkusRestClientBuilder;
 import io.quarkus.test.common.QuarkusTestResourceLifecycleManager;
 import io.quarkus.test.common.WithTestResource;
+import io.quarkus.test.common.http.TestHTTPResource;
 import io.quarkus.test.junit.QuarkusTest;
+import jakarta.ws.rs.WebApplicationException;
 import jakarta.ws.rs.core.Response;
 
 /**
@@ -56,16 +62,26 @@ public class ExternalSystemUnavailableIT {
 
   }
 
+  @TestHTTPResource
+  URI application;
+
   @Test
-  @SuppressWarnings("unchecked")
   public void aMissingCreditRatingIsA503WhichNamesItsRole() {
 
-    final var response = given().get("/loan-approval/api/request?customerId=C-1001&amount=5000");
+    // The API of the module, through the client the build generates from its OpenAPI file.
+    final var loanApproval = QuarkusRestClientBuilder
+        .newBuilder()
+        .baseUri(application)
+        .build(LoanApprovalApi.class);
 
-    assertThat(response.statusCode()).isEqualTo(Response.Status.SERVICE_UNAVAILABLE.getStatusCode());
-    assertThat((Map<String, Object>) response.as(Map.class))
-        .containsEntry("externalSystem", "credit-rating")
-        .containsEntry("status", Response.Status.SERVICE_UNAVAILABLE.getStatusCode());
+    final var refused = catchThrowableOfType(
+        WebApplicationException.class,
+        () -> loanApproval.request("C-1001", 5000));
+
+    assertThat(refused.getResponse().getStatus()).isEqualTo(Response.Status.SERVICE_UNAVAILABLE.getStatusCode());
+    final var answer = refused.getResponse().readEntity(Unavailable.class);
+    assertThat(answer.getExternalSystem()).isEqualTo("credit-rating");
+    assertThat(answer.getStatus()).isEqualTo(Response.Status.SERVICE_UNAVAILABLE.getStatusCode());
 
   }
 

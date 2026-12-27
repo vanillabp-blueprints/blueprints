@@ -43,6 +43,13 @@
       <artifactId>h2</artifactId>
       <scope>runtime</scope>
     </dependency>
+    <!-- The client of the API of the user interface. The test calls the module with it, as a form does. -->
+    <dependency>
+      <groupId>io.vanillabp.blueprint.module-process-driver-springboot</groupId>
+      <artifactId>loan-approval-gui-api-client</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test</artifactId>

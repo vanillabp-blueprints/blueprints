@@ -105,6 +105,10 @@ jobs:
       # markers go, as in nightly.yaml; the files themselves stay.
       - name: Forget the downloads which failed in an earlier run
         run: find ~/.m2/repository -type f -name '*.lastUpdated' -delete 2>/dev/null || true
+      # every file of the local repository newer than this mark was fetched by this job
+      - uses: vanillabp/maven-release-parent/.github/actions/count-fetched-artifacts@main
+        with:
+          step: mark
       - name: Install every cockpit backend
         # Without tests: build.yaml runs them on every BPMS. Here only the artifacts count.
         # The snapshots of each backend are resolved at once before it is built, see
@@ -127,6 +131,12 @@ jobs:
           path: ~/.m2/repository/io/vanillabp/blueprint*/
           if-no-files-found: error
           retention-days: 1
+      # also after a failed build: a 429 of Maven Central is the case to measure
+      - name: Count what Maven fetched past the cache
+        if: always()
+        uses: vanillabp/maven-release-parent/.github/actions/count-fetched-artifacts@main
+        with:
+          step: report
 
   frontend:
     name: ${{ matrix.frontend }}
@@ -189,6 +199,10 @@ jobs:
       # markers go, as in nightly.yaml; the files themselves stay.
       - name: Forget the downloads which failed in an earlier run
         run: find ~/.m2/repository -type f -name '*.lastUpdated' -delete 2>/dev/null || true
+      # every file of the local repository newer than this mark was fetched by this job
+      - uses: vanillabp/maven-release-parent/.github/actions/count-fetched-artifacts@main
+        with:
+          step: mark
       - uses: actions/download-artifact@v8
         with:
           name: backends
@@ -237,3 +251,9 @@ jobs:
       - name: Stop the Camunda 8 cluster
         if: always() && matrix.bpms == 'camunda8'
         run: bin/camunda8_cluster.sh stop
+      # also after a failed build: a 429 of Maven Central is the case to measure
+      - name: Count what Maven fetched past the cache
+        if: always()
+        uses: vanillabp/maven-release-parent/.github/actions/count-fetched-artifacts@main
+        with:
+          step: report

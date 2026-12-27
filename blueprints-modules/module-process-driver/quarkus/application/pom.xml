@@ -57,6 +57,13 @@
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-config-yaml</artifactId>
     </dependency>
+    <!-- The client of the API of the user interface. The test calls the module with it, as a form does. -->
+    <dependency>
+      <groupId>io.vanillabp.blueprint.module-process-driver-quarkus</groupId>
+      <artifactId>loan-approval-gui-api-client</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
     <dependency>
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-junit</artifactId>

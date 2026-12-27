@@ -24,6 +24,10 @@
       from 21 upwards.
     -->
     <maven.compiler.proc>full</maven.compiler.proc>
+    <!--
+      The platform itself. This module cannot have the parent of Spring Boot, so it imports the
+      Spring Boot BOM below. The version goes only with that import.
+    -->
     <spring-boot.version>4.2.1</spring-boot.version>
   </properties>
 
