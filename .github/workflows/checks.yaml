@@ -89,9 +89,10 @@ jobs:
         run: python bin/check_module_resources.py
       # Active since the first platform twin exists (2026-08-15). It keeps the two twins of
       # a blueprint saying the same thing: every difference between their sources (Java,
-      # configuration, models and the rest below 'src') is either the platform, and then it is approved with a reason, or a mistake. The index
-      # comes along because a blueprint with a single twin is a failure as well, unless the
-      # index declares the missing platform 'not-applicable'.
+      # configuration, models and the rest below 'src') is either the platform, and then it is
+      # approved with a reason, or a mistake. The index comes along because a blueprint with a
+      # single twin is a failure as well, unless the index declares the missing platform
+      # 'not-applicable'.
       - name: Compare the platform twins of every blueprint
         run: python bin/check_twin_diff.py blueprints.yaml
       # The nightly build writes the snapshots of .github/nightly-snapshots.properties into the

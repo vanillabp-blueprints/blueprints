@@ -66,7 +66,7 @@ quarkus:
 ```
 
 The price is that the version numbers have to stay apart. VanillaBP numbers its own in 2.x, and
-the engine uses its version. This application and its workflow modules pick their own. A
+the engine uses its minor version. This application and its workflow modules pick their own. A
 collision is loud, not silent: Flyway ends the boot with "Found more than one migration with
 version X". `SchemaIT` asserts that the migrations of every owner are in that one history. A
 location left out of the list would show up there.
@@ -118,10 +118,28 @@ target/classes/db/migration-engine/V7.24.0.1__camunda_engine.sql
 ```
 
 No file here names the engine version. The build takes the JAR which the adapter brings and reads
-the version from its name, so the schema and the engine cannot be of two versions. That version is
-also the migration version. A newer adapter with a newer engine raises the schema with it. The new
-scripts are new migrations, not edits to applied ones. The property `camunda7-engine.database` in
-the `camunda7` profile is needed because Camunda ships one set of scripts per database. Those scripts write the engine's own version table,
+the version from its name, so the schema and the engine cannot be of two versions. The property
+`camunda7-engine.database` in the `camunda7` profile is needed because Camunda ships one set of
+scripts per database.
+
+The migration version is the minor of the engine with a zero behind it, `7.24.0` for every 7.24. The
+engines change their create scripts with a minor and not with a patch. So an adapter which brings a
+newer patch changes nothing in an existing database: Flyway finds the same names and the same
+content. If a patch ever changed a script, Flyway would compare the checksums and stop the start.
+
+These scripts are for a new database. They create the tables, they do not change them. When an
+adapter brings a newer minor, the names change, and the application stops at its start: Flyway
+misses the migrations it applied before. That is right, because the new scripts would try to create
+tables which are there. An existing database needs these steps then:
+
+1. Copy the seven files which were applied into `application/src/main/resources/db/migration`. Take them out of
+   the JAR of the old version of your application, and keep their names.
+2. Remove the two plugins which take the scripts out of the engine JAR.
+3. Add the step to the new minor as a migration of its own. The engine JAR has the statements, below
+   `org/camunda/bpm/engine/db/upgrade`, one file per database and step. Operaton and CIB seven keep
+   them below their own package, and some of the file names still count in versions of Camunda 7.
+
+Those scripts write the engine's own version table,
 `ACT_GE_SCHEMA_LOG`, and it stays the engine's business. A configured table prefix does not
 work with them, because their statements carry fixed table names.
 

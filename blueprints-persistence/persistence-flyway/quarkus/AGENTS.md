@@ -45,21 +45,21 @@ it.
 
 ## Core files
 
-|                                    File                                     |                                                               Why it matters                                                                |
-|-----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
-| `loan-approval/src/main/resources/loan-approval/db/migration/V1.0.0__*.sql` | the module's schema: its aggregate table. It is inside the module's resource directory, because modules share one classpath                 |
-| `application/pom.xml`, profile `camunda7`                                   | takes Camunda's scripts out of the engine JAR and names them for Flyway; the version of the JAR the adapter brings is the migration version |
-| `application/src/main/resources/application.yaml`                           | the locations per owner, `strategy: validate`, `vanillabp.outbox.create-schema: false`, `quarkus.flyway.migrate-at-start: false`            |
-| `application/src/main/resources/application-camunda7.yaml`                  | `database-schema-update: false` and the engine's migrations, added where the engine is embedded                                             |
-| `loan-approval/src/test/resources/application.yaml`                         | `quarkus.flyway.locations`: the module's test IS an application and applies its own migrations                                              |
-| `application/src/test/java/.../SchemaIT.java`                               | reads VanillaBP's migrations, asserts their tables exist and that every owner is in the one history                                         |
-| `application/src/test/java/.../WorkflowOnTheOwnSchemaIT.java`               | runs a workflow on the schema the migration built                                                                                           |
+|                                    File                                     |                                                              Why it matters                                                               |
+|-----------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
+| `loan-approval/src/main/resources/loan-approval/db/migration/V1.0.0__*.sql` | the module's schema: its aggregate table. It is inside the module's resource directory, because modules share one classpath               |
+| `application/pom.xml`, profile `camunda7`                                   | takes Camunda's scripts out of the engine JAR and names them for Flyway; the minor of the JAR the adapter brings is the migration version |
+| `application/src/main/resources/application.yaml`                           | the locations per owner, `strategy: validate`, `vanillabp.outbox.create-schema: false`, `quarkus.flyway.migrate-at-start: false`          |
+| `application/src/main/resources/application-camunda7.yaml`                  | `database-schema-update: false` and the engine's migrations, added where the engine is embedded                                           |
+| `loan-approval/src/test/resources/application.yaml`                         | `quarkus.flyway.locations`: the module's test IS an application and applies its own migrations                                            |
+| `application/src/test/java/.../SchemaIT.java`                               | reads VanillaBP's migrations, asserts their tables exist and that every owner is in the one history                                       |
+| `application/src/test/java/.../WorkflowOnTheOwnSchemaIT.java`               | runs a workflow on the schema the migration built                                                                                         |
 
 Rules which hold beyond this blueprint:
 
 - One history, and the version numbers have to stay apart. Flyway keeps one timeline per
   history table and knows nothing about who wrote a migration. VanillaBP numbers its own in
-  2.x, and the engine uses its version. The application and its modules pick their own. A
+  2.x, and the engine uses its minor version. The application and its modules pick their own. A
   collision ends the boot with "Found more than one migration with version X", so it is loud,
   not silent.
 - Do not try to give an owner a history of its own here. The extension applies ONE
@@ -114,10 +114,13 @@ Rules which hold beyond this blueprint:
    `vanillabp.outbox.create-schema: false`. With an embedded Camunda 7 engine also
    `vanillabp.adapters.<adapter-id>.database-schema-update: false`, and let the build take
    `org/camunda/bpm/engine/db/create/activiti.<database>.create.*.sql` out of the engine JAR
-   and name the files `V<engine-version>.<n>__camunda_<part>.sql`, with the version of the JAR
-   which the adapter brings and not with a second pin, in the order engine,
-   identity, history, CMMN, DMN. Keep that in the engine's Maven profile, so that a build for a
-   remote engine does not carry it.
+   and name the files `V<major>.<minor>.0.<n>__camunda_<part>.sql`, in the order engine,
+   identity, history, CMMN, DMN. Read major and minor from the JAR which the adapter brings and not
+   from a second pin, and leave the patch out: the scripts are the same for every patch of a minor.
+   The create scripts are for a new database. For an existing one the applied files stay as they
+   are, copied into the project, and the step to a newer minor of the engine is a migration of its
+   own, made from `org/camunda/bpm/engine/db/upgrade` in the engine JAR. Keep all of that in the engine's Maven
+   profile, so that a build for a remote engine does not carry it.
 7. If the project's database is not H2, every location changes with it: VanillaBP's SQL
    directory, the engine's script names, and any statement written by hand. Flyway does not
    hide the differences between SQL dialects. That is the price of its simplicity.

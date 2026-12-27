@@ -47,18 +47,18 @@ would find no history and try to apply every migration again.
 
 ## Core files
 
-|                                    File                                     |                                                               Why it matters                                                                |
-|-----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
-| `loan-approval/src/main/resources/loan-approval/db/migration/V1.0.0__*.sql` | the module's schema: its aggregate table. It is inside the module's resource directory, because modules share one classpath                 |
-| `application/src/main/resources/db/migration`                               | where the application's own migrations go. This blueprint owns no table of its own, so the directory holds a README and nothing else        |
-| `application/src/main/java/.../config/SchemaConfiguration.java`             | one `Flyway` plus one `FlywayMigrationInitializer` per owner, each with a history table of its own                                          |
-| `application/pom.xml`, profile `camunda7`                                   | takes Camunda's scripts out of the engine JAR and names them for Flyway; the version of the JAR the adapter brings is the migration version |
-| `application/src/main/resources/application.yaml`                           | `ddl-auto: validate`, `vanillabp.outbox.create-schema: false`, the locations per owner                                                      |
-| `application/src/main/resources/application-camunda7.yaml`                  | `database-schema-update: false` and the engine's migrations, added where the engine is embedded                                             |
-| `loan-approval/src/test/resources/application.yaml`                         | `spring.flyway.locations`: the module's test IS an application and applies its own migrations                                               |
-| `application/src/test/java/.../SchemaIT.java`                               | reads VanillaBP's migrations, asserts their tables exist and that every owner has a history of its own                                      |
-| `application/src/test/java/.../MissingTableIT.java`                         | asserts a forgotten migration ends the boot with VanillaBP's message                                                                        |
-| `application/src/test/java/.../WorkflowOnTheOwnSchemaIT.java`               | runs a workflow on the migrated schema: a table described wrongly comes out here instead of in production                                   |
+|                                    File                                     |                                                              Why it matters                                                               |
+|-----------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
+| `loan-approval/src/main/resources/loan-approval/db/migration/V1.0.0__*.sql` | the module's schema: its aggregate table. It is inside the module's resource directory, because modules share one classpath               |
+| `application/src/main/resources/db/migration`                               | where the application's own migrations go. This blueprint owns no table of its own, so the directory holds a README and nothing else      |
+| `application/src/main/java/.../config/SchemaConfiguration.java`             | one `Flyway` plus one `FlywayMigrationInitializer` per owner, each with a history table of its own                                        |
+| `application/pom.xml`, profile `camunda7`                                   | takes Camunda's scripts out of the engine JAR and names them for Flyway; the minor of the JAR the adapter brings is the migration version |
+| `application/src/main/resources/application.yaml`                           | `ddl-auto: validate`, `vanillabp.outbox.create-schema: false`, the locations per owner                                                    |
+| `application/src/main/resources/application-camunda7.yaml`                  | `database-schema-update: false` and the engine's migrations, added where the engine is embedded                                           |
+| `loan-approval/src/test/resources/application.yaml`                         | `spring.flyway.locations`: the module's test IS an application and applies its own migrations                                             |
+| `application/src/test/java/.../SchemaIT.java`                               | reads VanillaBP's migrations, asserts their tables exist and that every owner has a history of its own                                    |
+| `application/src/test/java/.../MissingTableIT.java`                         | asserts a forgotten migration ends the boot with VanillaBP's message                                                                      |
+| `application/src/test/java/.../WorkflowOnTheOwnSchemaIT.java`               | runs a workflow on the migrated schema: a table described wrongly comes out here instead of in production                                 |
 
 Rules which hold beyond this blueprint:
 
@@ -122,10 +122,13 @@ own. Its `FlywayMigrationInitializer` makes the entity manager factory wait for 
    an embedded Camunda 7 engine also
    `vanillabp.adapters.<adapter-id>.database-schema-update: false`, and let the build take
    `org/camunda/bpm/engine/db/create/activiti.<database>.create.*.sql` out of the engine JAR
-   and name the files `V<engine-version>.<n>__camunda_<part>.sql`, with the version of the JAR
-   which the adapter brings and not with a second pin, in the order engine,
-   identity, history, CMMN, DMN. Keep that in the engine's Maven profile, so that a build for a
-   remote engine does not carry it.
+   and name the files `V<major>.<minor>.0.<n>__camunda_<part>.sql`, in the order engine,
+   identity, history, CMMN, DMN. Read major and minor from the JAR which the adapter brings and not
+   from a second pin, and leave the patch out: the scripts are the same for every patch of a minor.
+   The create scripts are for a new database. For an existing one the applied files stay as they
+   are, copied into the project, and the step to a newer minor of the engine is a migration of its
+   own, made from `org/camunda/bpm/engine/db/upgrade` in the engine JAR. Keep all of that in the engine's Maven
+   profile, so that a build for a remote engine does not carry it.
 6. If the project's database is not H2, every location changes with it: VanillaBP's SQL
    directory, the engine's script names, and any statement written by hand. Flyway does not
    hide the differences between SQL dialects. That is the price of its simplicity.

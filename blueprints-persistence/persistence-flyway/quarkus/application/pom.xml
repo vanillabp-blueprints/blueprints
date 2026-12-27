@@ -169,7 +169,8 @@
                 The engine whose schema is applied is the one the adapter brings. Its version stands
                 in no file here, so the schema and the engine cannot be of two versions. Flyway needs
                 a version and a file name, Camunda's scripts have neither, so the build takes them out
-                of that JAR and names them. A newer adapter brings its schema with it.
+                of that JAR and names them. They are for a new database. The README says what a newer
+                minor of the engine asks of an existing one.
               -->
               <execution>
                 <id>unpack-engine-schema</id>
@@ -212,20 +213,25 @@
                       the way Camunda's own installation applies them: the engine first, then
                       identity, history, CMMN and DMN.
                     -->
-                    <pathconvert property="engine.version">
+                    <!--
+                      The version in the names is the minor of the engine with a zero behind it. The
+                      scripts are the same for every patch of a minor, so an adapter which brings a
+                      newer patch finds its migrations applied already.
+                    -->
+                    <pathconvert property="schema.version">
                       <path location="${org.camunda.bpm:camunda-engine:jar}"/>
-                      <regexpmapper from="^.*camunda-engine-(.*)\.jar$" to="\1"/>
+                      <regexpmapper from="^.*camunda-engine-(\d+\.\d+)\..*\.jar$" to="\1.0"/>
                     </pathconvert>
                     <property name="engine.scripts" value="${project.build.directory}/engine-schema/org/camunda/bpm/engine/db/create"/>
                     <property name="flyway.engine" value="${project.build.outputDirectory}/db/migration-engine"/>
                     <mkdir dir="${flyway.engine}"/>
-                    <copy file="${engine.scripts}/activiti.${camunda7-engine.database}.create.engine.sql" tofile="${flyway.engine}/V${engine.version}.1__camunda_engine.sql"/>
-                    <copy file="${engine.scripts}/activiti.${camunda7-engine.database}.create.identity.sql" tofile="${flyway.engine}/V${engine.version}.2__camunda_identity.sql"/>
-                    <copy file="${engine.scripts}/activiti.${camunda7-engine.database}.create.history.sql" tofile="${flyway.engine}/V${engine.version}.3__camunda_history.sql"/>
-                    <copy file="${engine.scripts}/activiti.${camunda7-engine.database}.create.case.engine.sql" tofile="${flyway.engine}/V${engine.version}.4__camunda_case_engine.sql"/>
-                    <copy file="${engine.scripts}/activiti.${camunda7-engine.database}.create.case.history.sql" tofile="${flyway.engine}/V${engine.version}.5__camunda_case_history.sql"/>
-                    <copy file="${engine.scripts}/activiti.${camunda7-engine.database}.create.decision.engine.sql" tofile="${flyway.engine}/V${engine.version}.6__camunda_decision_engine.sql"/>
-                    <copy file="${engine.scripts}/activiti.${camunda7-engine.database}.create.decision.history.sql" tofile="${flyway.engine}/V${engine.version}.7__camunda_decision_history.sql"/>
+                    <copy file="${engine.scripts}/activiti.${camunda7-engine.database}.create.engine.sql" tofile="${flyway.engine}/V${schema.version}.1__camunda_engine.sql"/>
+                    <copy file="${engine.scripts}/activiti.${camunda7-engine.database}.create.identity.sql" tofile="${flyway.engine}/V${schema.version}.2__camunda_identity.sql"/>
+                    <copy file="${engine.scripts}/activiti.${camunda7-engine.database}.create.history.sql" tofile="${flyway.engine}/V${schema.version}.3__camunda_history.sql"/>
+                    <copy file="${engine.scripts}/activiti.${camunda7-engine.database}.create.case.engine.sql" tofile="${flyway.engine}/V${schema.version}.4__camunda_case_engine.sql"/>
+                    <copy file="${engine.scripts}/activiti.${camunda7-engine.database}.create.case.history.sql" tofile="${flyway.engine}/V${schema.version}.5__camunda_case_history.sql"/>
+                    <copy file="${engine.scripts}/activiti.${camunda7-engine.database}.create.decision.engine.sql" tofile="${flyway.engine}/V${schema.version}.6__camunda_decision_engine.sql"/>
+                    <copy file="${engine.scripts}/activiti.${camunda7-engine.database}.create.decision.history.sql" tofile="${flyway.engine}/V${schema.version}.7__camunda_decision_history.sql"/>
                   </target>
                 </configuration>
               </execution>
@@ -272,7 +278,8 @@
                 The engine whose schema is applied is the one the adapter brings. Its version stands
                 in no file here, so the schema and the engine cannot be of two versions. Flyway needs
                 a version and a file name, Operaton's scripts have neither, so the build takes them out
-                of that JAR and names them. A newer adapter brings its schema with it.
+                of that JAR and names them. They are for a new database. The README says what a newer
+                minor of the engine asks of an existing one.
               -->
               <execution>
                 <id>unpack-engine-schema</id>
@@ -315,20 +322,25 @@
                       the way Operaton's own installation applies them: the engine first, then
                       identity, history, CMMN and DMN.
                     -->
-                    <pathconvert property="engine.version">
+                    <!--
+                      The version in the names is the minor of the engine with a zero behind it. The
+                      scripts are the same for every patch of a minor, so an adapter which brings a
+                      newer patch finds its migrations applied already.
+                    -->
+                    <pathconvert property="schema.version">
                       <path location="${org.operaton.bpm:operaton-engine:jar}"/>
-                      <regexpmapper from="^.*operaton-engine-(.*)\.jar$" to="\1"/>
+                      <regexpmapper from="^.*operaton-engine-(\d+\.\d+)\..*\.jar$" to="\1.0"/>
                     </pathconvert>
                     <property name="engine.scripts" value="${project.build.directory}/engine-schema/org/operaton/bpm/engine/db/create"/>
                     <property name="flyway.engine" value="${project.build.outputDirectory}/db/migration-engine"/>
                     <mkdir dir="${flyway.engine}"/>
-                    <copy file="${engine.scripts}/activiti.${operaton-engine.database}.create.engine.sql" tofile="${flyway.engine}/V${engine.version}.1__operaton_engine.sql"/>
-                    <copy file="${engine.scripts}/activiti.${operaton-engine.database}.create.identity.sql" tofile="${flyway.engine}/V${engine.version}.2__operaton_identity.sql"/>
-                    <copy file="${engine.scripts}/activiti.${operaton-engine.database}.create.history.sql" tofile="${flyway.engine}/V${engine.version}.3__operaton_history.sql"/>
-                    <copy file="${engine.scripts}/activiti.${operaton-engine.database}.create.case.engine.sql" tofile="${flyway.engine}/V${engine.version}.4__operaton_case_engine.sql"/>
-                    <copy file="${engine.scripts}/activiti.${operaton-engine.database}.create.case.history.sql" tofile="${flyway.engine}/V${engine.version}.5__operaton_case_history.sql"/>
-                    <copy file="${engine.scripts}/activiti.${operaton-engine.database}.create.decision.engine.sql" tofile="${flyway.engine}/V${engine.version}.6__operaton_decision_engine.sql"/>
-                    <copy file="${engine.scripts}/activiti.${operaton-engine.database}.create.decision.history.sql" tofile="${flyway.engine}/V${engine.version}.7__operaton_decision_history.sql"/>
+                    <copy file="${engine.scripts}/activiti.${operaton-engine.database}.create.engine.sql" tofile="${flyway.engine}/V${schema.version}.1__operaton_engine.sql"/>
+                    <copy file="${engine.scripts}/activiti.${operaton-engine.database}.create.identity.sql" tofile="${flyway.engine}/V${schema.version}.2__operaton_identity.sql"/>
+                    <copy file="${engine.scripts}/activiti.${operaton-engine.database}.create.history.sql" tofile="${flyway.engine}/V${schema.version}.3__operaton_history.sql"/>
+                    <copy file="${engine.scripts}/activiti.${operaton-engine.database}.create.case.engine.sql" tofile="${flyway.engine}/V${schema.version}.4__operaton_case_engine.sql"/>
+                    <copy file="${engine.scripts}/activiti.${operaton-engine.database}.create.case.history.sql" tofile="${flyway.engine}/V${schema.version}.5__operaton_case_history.sql"/>
+                    <copy file="${engine.scripts}/activiti.${operaton-engine.database}.create.decision.engine.sql" tofile="${flyway.engine}/V${schema.version}.6__operaton_decision_engine.sql"/>
+                    <copy file="${engine.scripts}/activiti.${operaton-engine.database}.create.decision.history.sql" tofile="${flyway.engine}/V${schema.version}.7__operaton_decision_history.sql"/>
                   </target>
                 </configuration>
               </execution>
@@ -362,7 +374,8 @@
                 The engine whose schema is applied is the one the adapter brings. Its version stands
                 in no file here, so the schema and the engine cannot be of two versions. Flyway needs
                 a version and a file name, CIB seven's scripts have neither, so the build takes them out
-                of that JAR and names them. A newer adapter brings its schema with it.
+                of that JAR and names them. They are for a new database. The README says what a newer
+                minor of the engine asks of an existing one.
               -->
               <execution>
                 <id>unpack-engine-schema</id>
@@ -407,20 +420,25 @@
                       CIB seven's modeler has a script, too. It is left out, because the
                       adapter switches the modeler off.
                     -->
-                    <pathconvert property="engine.version">
+                    <!--
+                      The version in the names is the minor of the engine with a zero behind it. The
+                      scripts are the same for every patch of a minor, so an adapter which brings a
+                      newer patch finds its migrations applied already.
+                    -->
+                    <pathconvert property="schema.version">
                       <path location="${org.cibseven.bpm:cibseven-engine:jar}"/>
-                      <regexpmapper from="^.*cibseven-engine-(.*)\.jar$" to="\1"/>
+                      <regexpmapper from="^.*cibseven-engine-(\d+\.\d+)\..*\.jar$" to="\1.0"/>
                     </pathconvert>
                     <property name="engine.scripts" value="${project.build.directory}/engine-schema/org/cibseven/bpm/engine/db/create"/>
                     <property name="flyway.engine" value="${project.build.outputDirectory}/db/migration-engine"/>
                     <mkdir dir="${flyway.engine}"/>
-                    <copy file="${engine.scripts}/activiti.${cibseven-engine.database}.create.engine.sql" tofile="${flyway.engine}/V${engine.version}.1__cibseven_engine.sql"/>
-                    <copy file="${engine.scripts}/activiti.${cibseven-engine.database}.create.identity.sql" tofile="${flyway.engine}/V${engine.version}.2__cibseven_identity.sql"/>
-                    <copy file="${engine.scripts}/activiti.${cibseven-engine.database}.create.history.sql" tofile="${flyway.engine}/V${engine.version}.3__cibseven_history.sql"/>
-                    <copy file="${engine.scripts}/activiti.${cibseven-engine.database}.create.case.engine.sql" tofile="${flyway.engine}/V${engine.version}.4__cibseven_case_engine.sql"/>
-                    <copy file="${engine.scripts}/activiti.${cibseven-engine.database}.create.case.history.sql" tofile="${flyway.engine}/V${engine.version}.5__cibseven_case_history.sql"/>
-                    <copy file="${engine.scripts}/activiti.${cibseven-engine.database}.create.decision.engine.sql" tofile="${flyway.engine}/V${engine.version}.6__cibseven_decision_engine.sql"/>
-                    <copy file="${engine.scripts}/activiti.${cibseven-engine.database}.create.decision.history.sql" tofile="${flyway.engine}/V${engine.version}.7__cibseven_decision_history.sql"/>
+                    <copy file="${engine.scripts}/activiti.${cibseven-engine.database}.create.engine.sql" tofile="${flyway.engine}/V${schema.version}.1__cibseven_engine.sql"/>
+                    <copy file="${engine.scripts}/activiti.${cibseven-engine.database}.create.identity.sql" tofile="${flyway.engine}/V${schema.version}.2__cibseven_identity.sql"/>
+                    <copy file="${engine.scripts}/activiti.${cibseven-engine.database}.create.history.sql" tofile="${flyway.engine}/V${schema.version}.3__cibseven_history.sql"/>
+                    <copy file="${engine.scripts}/activiti.${cibseven-engine.database}.create.case.engine.sql" tofile="${flyway.engine}/V${schema.version}.4__cibseven_case_engine.sql"/>
+                    <copy file="${engine.scripts}/activiti.${cibseven-engine.database}.create.case.history.sql" tofile="${flyway.engine}/V${schema.version}.5__cibseven_case_history.sql"/>
+                    <copy file="${engine.scripts}/activiti.${cibseven-engine.database}.create.decision.engine.sql" tofile="${flyway.engine}/V${schema.version}.6__cibseven_decision_engine.sql"/>
+                    <copy file="${engine.scripts}/activiti.${cibseven-engine.database}.create.decision.history.sql" tofile="${flyway.engine}/V${schema.version}.7__cibseven_decision_history.sql"/>
                   </target>
                 </configuration>
               </execution>
