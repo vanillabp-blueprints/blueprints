@@ -70,6 +70,13 @@
       "groupName": "Angular"
     },
     {
+      "description": "The cockpit frontends name 'cross-spawn', 'js-yaml' and 'semver' only as overrides below '@hey-api/openapi-ts', which generates their API client. The generator is written for the major versions it asks for itself, and another major can stop it from starting: 'cross-spawn' 8 has no export 'sync' any more. A new major therefore comes with the generator and is not proposed on its own. Patches and minors are still proposed. Remove this rule together with the overrides when a release of the generator works without them.",
+      "matchFileNames": ["blueprints-cockpit/*-frontend/*/package.json"],
+      "matchPackageNames": ["cross-spawn", "js-yaml", "semver"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
       "description": "The coordinates of the module-packaging blueprint are invented on purpose: it shows an application built from artifacts of its own, and 'com.acme' exists nowhere. Renovate reported them as dependencies it could not look up, which is true and useless, and a permanent warning on the dependency dashboard hides the real ones.",
       "matchPackageNames": ["/^com\\.acme/"],
       "enabled": false
