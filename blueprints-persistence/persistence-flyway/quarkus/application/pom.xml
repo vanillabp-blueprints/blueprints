@@ -169,8 +169,9 @@
                 The engine whose schema is applied is the one the adapter brings. Its version stands
                 in no file here, so the schema and the engine cannot be of two versions. Flyway needs
                 a version and a file name, Camunda's scripts have neither, so the build takes them out
-                of that JAR and names them. They are for a new database. The README says what a newer
-                minor of the engine asks of an existing one.
+                of that JAR and names them. They are for a new database. What an existing one needs when
+                a newer engine comes is in the wiki of the adapter:
+                https://github.com/vanillabp/camunda7-adapter/wiki/Configuration#a-newer-engine-on-an-existing-database
               -->
               <execution>
                 <id>unpack-engine-schema</id>
@@ -278,8 +279,9 @@
                 The engine whose schema is applied is the one the adapter brings. Its version stands
                 in no file here, so the schema and the engine cannot be of two versions. Flyway needs
                 a version and a file name, Operaton's scripts have neither, so the build takes them out
-                of that JAR and names them. They are for a new database. The README says what a newer
-                minor of the engine asks of an existing one.
+                of that JAR and names them. They are for a new database. What an existing one needs when
+                a newer engine comes is in the wiki of the adapter:
+                https://github.com/vanillabp/operaton-adapter/wiki/Configuration#a-newer-engine-on-an-existing-database
               -->
               <execution>
                 <id>unpack-engine-schema</id>
@@ -374,8 +376,9 @@
                 The engine whose schema is applied is the one the adapter brings. Its version stands
                 in no file here, so the schema and the engine cannot be of two versions. Flyway needs
                 a version and a file name, CIB seven's scripts have neither, so the build takes them out
-                of that JAR and names them. They are for a new database. The README says what a newer
-                minor of the engine asks of an existing one.
+                of that JAR and names them. They are for a new database. What an existing one needs when
+                a newer engine comes is in the wiki of the adapter:
+                https://github.com/vanillabp/cibseven-adapter/wiki/Home#a-newer-engine-on-an-existing-database
               -->
               <execution>
                 <id>unpack-engine-schema</id>

@@ -117,9 +117,11 @@ Rules which hold beyond this blueprint:
    and name the files `V<major>.<minor>.0.<n>__camunda_<part>.sql`, in the order engine,
    identity, history, CMMN, DMN. Read major and minor from the JAR which the adapter brings and not
    from a second pin, and leave the patch out: the scripts are the same for every patch of a minor.
-   The create scripts are for a new database. For an existing one the applied files stay as they
-   are, copied into the project, and the step to a newer minor of the engine is a migration of its
-   own, made from `org/camunda/bpm/engine/db/upgrade` in the engine JAR. Keep all of that in the engine's Maven
+   The create scripts are for a new database. For an existing one, follow the wiki of the engine in
+   use: [Camunda 7](https://github.com/vanillabp/camunda7-adapter/wiki/Configuration#a-newer-engine-on-an-existing-database),
+   [Operaton](https://github.com/vanillabp/operaton-adapter/wiki/Configuration#a-newer-engine-on-an-existing-database),
+   [CIB seven](https://github.com/vanillabp/cibseven-adapter/wiki/Home#a-newer-engine-on-an-existing-database).
+   Keep all of that in the engine's Maven
    profile, so that a build for a remote engine does not carry it.
 7. If the project's database is not H2, every location changes with it: VanillaBP's SQL
    directory, the engine's script names, and any statement written by hand. Flyway does not
