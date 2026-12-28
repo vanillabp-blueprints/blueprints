@@ -79,6 +79,10 @@ jobs:
       # markers go, as in nightly.yaml; the files themselves stay.
       - name: Forget the downloads which failed in an earlier run
         run: find ~/.m2/repository -type f -name '*.lastUpdated' -delete 2>/dev/null || true
+      # every file of the local repository newer than this mark was fetched by this job
+      - uses: vanillabp/maven-release-parent/.github/actions/count-fetched-artifacts@main
+        with:
+          step: mark
       - name: Start a Camunda 8 cluster
         if: matrix.bpms == 'camunda8'
         # The same as in build.yaml. The address is set here and not in the build step, so a
@@ -134,3 +138,9 @@ jobs:
       - name: Stop the Camunda 8 cluster
         if: always() && matrix.bpms == 'camunda8'
         run: bin/camunda8_cluster.sh stop
+      # also after a failed build: a 429 of Maven Central is the case to measure
+      - name: Count what Maven fetched past the cache
+        if: always()
+        uses: vanillabp/maven-release-parent/.github/actions/count-fetched-artifacts@main
+        with:
+          step: report

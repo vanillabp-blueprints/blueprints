@@ -2,13 +2,18 @@
 #
 # A Camunda 8 cluster for the integration tests, as small as one can be.
 #
-# Camunda 8 keeps its secondary storage in Elasticsearch and does not finish booting
-# without it, so this is two containers rather than one. Authentication is switched off:
-# the tests address the REST API directly, and a cluster that lives for the length of one
-# build has nothing to protect.
+# Camunda 8 needs a secondary storage, which is where it answers searches from. Here that is an
+# H2 database in the memory of the cluster itself, so one container is the whole cluster. The
+# Camunda 8 adapter tests its lines from 8.9 on the same way (ClusterUnderTest in its
+# test-support). Every blueprint works with it, the ones which search and which read history and
+# diagrams included. A cluster in production keeps its secondary storage in a database or in
+# Elasticsearch of its own.
+#
+# Authentication is switched off: the tests address the REST API directly, and a cluster that
+# lives for the length of one build has nothing to protect.
 #
 # Usage: bin/camunda8_cluster.sh start|stop|logs
-#        CAMUNDA_VERSION, ELASTICSEARCH_VERSION and REST_PORT can be overridden.
+#        CAMUNDA_VERSION and REST_PORT can be overridden.
 #        CAMUNDA_VERSION defaults to the version the Camunda 8 adapter accepts, see below.
 #
 # Used by .github/workflows/build.yaml and usable locally for the same purpose:
@@ -39,53 +44,22 @@ set -o pipefail
 # adapter was built against 8.10.5. No build failed, and somebody had to read the startup log
 # of the adapter to see it. Set CAMUNDA_VERSION to run another version on purpose.
 CAMUNDA_VERSION="${CAMUNDA_VERSION:-}"
-ELASTICSEARCH_VERSION="${ELASTICSEARCH_VERSION:-8.18.2}"
 REST_PORT="${REST_PORT:-8080}"
-NETWORK=vanillabp-camunda8
-ELASTICSEARCH=vanillabp-elasticsearch
 CAMUNDA=vanillabp-camunda8-cluster
-# Booting Elasticsearch and Camunda takes a while on a cold CI runner.
+# Booting Camunda takes a while on a cold CI runner.
 READY_TIMEOUT_SECONDS="${READY_TIMEOUT_SECONDS:-300}"
 # The root of this repository. The blueprint POMs below it name the adapter version.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." >/dev/null 2>&1 && pwd)"
-# How often a cluster whose exporter never starts working is thrown away and started again.
-START_ATTEMPTS="${START_ATTEMPTS:-2}"
-# How long the exporter gets to write its first index before the cluster counts as broken.
-EXPORTER_TIMEOUT_SECONDS="${EXPORTER_TIMEOUT_SECONDS:-120}"
 
 start() {
-  local attempt=1
-
   if [ -z "${CAMUNDA_VERSION}" ]; then
     CAMUNDA_VERSION="$(adapter_client_version)" || exit 1
   fi
   echo "Starting Camunda 8 ${CAMUNDA_VERSION}"
 
-  while true; do
-    start_containers
+  start_container
 
-    if exporting; then
-      echo "Camunda 8 is listening on http://localhost:${REST_PORT}"
-      return 0
-    fi
-
-    # A broker whose exporter never starts working hands no work out: a workflow starts, the
-    # cluster confirms it, and no job is ever delivered. From the outside that looks like a
-    # defect of whichever blueprint runs into it, and on 2026-08-20 it cost four jobs of one
-    # CI run and an hour of reading test logs. Better to say it here.
-    echo "The exporter of Camunda 8 wrote no index to Elasticsearch (attempt ${attempt})." >&2
-
-    if [ "${attempt}" -ge "${START_ATTEMPTS}" ]; then
-      echo "Its secondary storage is not working, so every test against it would wait for" >&2
-      echo "deliveries which never happen." >&2
-      logs
-      exit 1
-    fi
-
-    attempt=$((attempt + 1))
-    echo "Starting over." >&2
-    stop
-  done
+  echo "Camunda 8 is listening on http://localhost:${REST_PORT}"
 }
 
 # The version of the Camunda client which the Camunda 8 adapter is built against. It is read
@@ -224,61 +198,25 @@ maven() {
   fi
 }
 
-start_containers() {
-  docker network create "${NETWORK}" >/dev/null 2>&1 || true
-
-  docker run --detach \
-    --name "${ELASTICSEARCH}" \
-    --network "${NETWORK}" \
-    --env discovery.type=single-node \
-    --env xpack.security.enabled=false \
-    --env "ES_JAVA_OPTS=-Xms1g -Xmx1g" \
-    "docker.elastic.co/elasticsearch/elasticsearch:${ELASTICSEARCH_VERSION}" >/dev/null
-
-  # 'wait_for_status=yellow' rather than the bare health endpoint: that one answers while the
-  # cluster is still red, and a broker connecting to a red Elasticsearch is exactly the state
-  # this script used to hand over.
-  await "Elasticsearch" "docker exec ${ELASTICSEARCH} curl --silent --fail http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s"
-
+start_container() {
   docker run --detach \
     --name "${CAMUNDA}" \
-    --network "${NETWORK}" \
     --publish "${REST_PORT}:8080" \
     --publish 26500:26500 \
     --env CAMUNDA_SECURITY_AUTHENTICATION_UNPROTECTEDAPI=true \
     --env CAMUNDA_SECURITY_AUTHORIZATIONS_ENABLED=false \
-    --env CAMUNDA_DATA_SECONDARYSTORAGE_TYPE=elasticsearch \
-    --env "CAMUNDA_DATA_SECONDARYSTORAGE_ELASTICSEARCH_URL=http://${ELASTICSEARCH}:9200" \
+    --env CAMUNDA_DATA_SECONDARYSTORAGE_TYPE=rdbms \
+    --env "CAMUNDA_DATA_SECONDARYSTORAGE_RDBMS_URL=jdbc:h2:mem:camunda;DB_CLOSE_DELAY=-1" \
+    --env CAMUNDA_DATA_SECONDARYSTORAGE_RDBMS_USERNAME=sa \
+    --env CAMUNDA_DATA_SECONDARYSTORAGE_RDBMS_PASSWORD=sa \
     "camunda/camunda:${CAMUNDA_VERSION}" >/dev/null
 
   await "Camunda 8" "curl --silent --fail http://localhost:${REST_PORT}/v2/topology"
-}
-
-# Whether the exporter is doing its work, asked of Elasticsearch rather than of the broker's
-# log. The log is no use for this question: it warns 'Failed to open exporter' while
-# Elasticsearch is still starting and succeeds on a later attempt, so a cluster which then runs
-# a whole build carries those lines too (measured on 2026-08-20, twice, on a cluster which was
-# fine). What separates a working exporter from a broken one is whether Camunda's indices
-# exist, and only Elasticsearch can be asked that.
-exporting() {
-  local waited=0
-
-  while ! indices_exist; do
-    if [ "${waited}" -ge "${EXPORTER_TIMEOUT_SECONDS}" ]; then
-      return 1
-    fi
-    sleep 5
-    waited=$((waited + 5))
-  done
-
-  echo "The exporter of Camunda 8 writes to Elasticsearch after ${waited}s"
-
-}
-
-indices_exist() {
-  docker exec "${ELASTICSEARCH}" \
-      curl --silent --fail "http://localhost:9200/_cat/indices?h=index" 2>/dev/null \
-    | grep -q "^camunda-"
+  # The topology is there before the secondary storage is. A search is answered from that
+  # storage, so a cluster which answers one is complete.
+  await "The secondary storage of Camunda 8" "curl --silent --fail --request POST \
+    --header Content-Type:application/json --data {} \
+    http://localhost:${REST_PORT}/v2/process-definitions/search"
 }
 
 # Polls until the check succeeds, and says what it was waiting for when it does not.
@@ -301,15 +239,12 @@ await() {
 }
 
 logs() {
-  echo "=== ${ELASTICSEARCH} ==="
-  docker logs --tail 50 "${ELASTICSEARCH}" 2>&1 || true
   echo "=== ${CAMUNDA} ==="
   docker logs --tail 100 "${CAMUNDA}" 2>&1 || true
 }
 
 stop() {
-  docker rm --force "${CAMUNDA}" "${ELASTICSEARCH}" >/dev/null 2>&1 || true
-  docker network rm "${NETWORK}" >/dev/null 2>&1 || true
+  docker rm --force "${CAMUNDA}" >/dev/null 2>&1 || true
 }
 
 case "${1:-}" in

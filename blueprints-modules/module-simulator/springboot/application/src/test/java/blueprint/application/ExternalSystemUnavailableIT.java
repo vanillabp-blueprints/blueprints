@@ -1,10 +1,10 @@
 package blueprint.application;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowableOfType;
 
 import java.io.IOException;
 import java.net.ServerSocket;
-import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Value;
@@ -12,7 +12,13 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.support.RestClientAdapter;
+import org.springframework.web.service.invoker.HttpServiceProxyFactory;
+
+import blueprint.workflowmodule.loanapproval.client.LoanApprovalApi;
+import blueprint.workflowmodule.loanapproval.client.model.Unavailable;
 
 /**
  * What a user sees when a system around the application does not answer.
@@ -50,24 +56,23 @@ public class ExternalSystemUnavailableIT {
   }
 
   @Test
-  @SuppressWarnings("unchecked")
   public void aMissingCreditRatingIsA503WhichNamesItsRole() {
 
-    final var answer = RestClient
-        .create("http://localhost:"
-            + port)
-        .get()
-        .uri("/loan-approval/api/request?customerId=C-1001&amount=5000")
-        .exchange((
-            request,
-            response) -> Map.of(
-                "status", response.getStatusCode().value(),
-                "body", response.bodyTo(Map.class)));
+    // The API of the module, through the client the build generates from its OpenAPI file.
+    final var loanApproval = HttpServiceProxyFactory
+        .builderFor(RestClientAdapter.create(RestClient.create("http://localhost:"
+            + port)))
+        .build()
+        .createClient(LoanApprovalApi.class);
 
-    assertThat(answer.get("status")).isEqualTo(HttpStatus.SERVICE_UNAVAILABLE.value());
-    assertThat((Map<String, Object>) answer.get("body"))
-        .containsEntry("externalSystem", "credit-rating")
-        .containsEntry("status", HttpStatus.SERVICE_UNAVAILABLE.value());
+    final var refused = catchThrowableOfType(
+        HttpServerErrorException.class,
+        () -> loanApproval.request("C-1001", 5000));
+
+    assertThat(refused.getStatusCode()).isEqualTo(HttpStatus.SERVICE_UNAVAILABLE);
+    final var answer = refused.getResponseBodyAs(Unavailable.class);
+    assertThat(answer.externalSystem()).isEqualTo("credit-rating");
+    assertThat(answer.status()).isEqualTo(HttpStatus.SERVICE_UNAVAILABLE.value());
 
   }
 

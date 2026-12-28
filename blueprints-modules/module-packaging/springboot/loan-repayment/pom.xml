@@ -17,6 +17,10 @@
     <maven.compiler.release>21</maven.compiler.release>
     <!-- The BPMS profile of the build, named once on the Maven command line. -->
     <bpms>none</bpms>
+    <!--
+      The platform itself. This module cannot have the parent of Spring Boot, so it imports the
+      Spring Boot BOM below. The version goes only with that import.
+    -->
     <spring-boot.version>4.2.1</spring-boot.version>
     <vanillabp.version>2.0.1</vanillabp.version>
     <camunda7-adapter.version>2.0.1</camunda7-adapter.version>

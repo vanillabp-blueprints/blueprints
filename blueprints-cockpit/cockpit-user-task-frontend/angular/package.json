@@ -21,7 +21,7 @@
     "generate:client": "openapi-ts",
     "check:imports": "node scripts/check-imports.mjs",
     "write:bc-build": "node scripts/write-bc-build.mjs",
-    "build:micro-frontends": "ng build && node scripts/write-manifest.mjs",
+    "build:micro-frontends": "node scripts/ng-build.mjs && node scripts/write-manifest.mjs",
     "check:entries": "bc-check-entries dist/micro-frontends/bc-manifest.json --metafile build/meta.json",
     "build:jar": "node scripts/build-ui-jar.mjs",
     "build:image": "node scripts/build-image.mjs",

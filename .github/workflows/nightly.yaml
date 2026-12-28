@@ -180,6 +180,10 @@ jobs:
             find "${repository}" -type d -name '*-SNAPSHOT' -prune -exec rm -rf {} +
             find "${repository}" -type f -name '*.lastUpdated' -delete
           fi
+      # every file of the local repository newer than this mark was fetched by this job
+      - uses: vanillabp/maven-release-parent/.github/actions/count-fetched-artifacts@main
+        with:
+          step: mark
       # After the cache steps, because their keys hash the POMs. The snapshots of the night
       # need what the matrix will need, so the POMs name them before anything is resolved.
       - name: Write the snapshots of the night into the blueprint POMs
@@ -194,6 +198,12 @@ jobs:
         with:
           path: ~/.m2/nightly-delta
           key: nightly-delta-${{ github.run_id }}
+      # also after a failed build: a 429 of Maven Central is the case to measure
+      - name: Count what Maven fetched past the cache
+        if: always()
+        uses: vanillabp/maven-release-parent/.github/actions/count-fetched-artifacts@main
+        with:
+          step: report
 
   # The same build as on a push, but against today's snapshots of spi-for-java,
   # adapter-platform-integration and the adapters rather than whatever was cached. A
@@ -288,6 +298,10 @@ jobs:
             mkdir -p "${repository}"
             cp -a "${HOME}/.m2/nightly-delta/." "${repository}/"
           fi
+      # every file of the local repository newer than this mark was fetched by this job
+      - uses: vanillabp/maven-release-parent/.github/actions/count-fetched-artifacts@main
+        with:
+          step: mark
       # The versions of the night, from .github/nightly-snapshots.properties. After the cache
       # steps, whose keys hash the POMs, and before the cluster script, which reads the version
       # of the Camunda 8 adapter out of the POMs.
@@ -398,6 +412,12 @@ jobs:
       - name: Stop the Camunda 8 cluster
         if: always() && matrix.bpms == 'camunda8'
         run: bin/camunda8_cluster.sh stop
+      # also after a failed build: a 429 of Maven Central is the case to measure
+      - name: Count what Maven fetched past the cache
+        if: always()
+        uses: vanillabp/maven-release-parent/.github/actions/count-fetched-artifacts@main
+        with:
+          step: report
 
   # The second part, after the first one. '!cancelled()' lets it run when the first part is
   # red, because a red blueprint should not hide the result of the others.

@@ -1,17 +1,30 @@
 #!/usr/bin/env python3
-"""Compare the Java sources of a blueprint's platform twins.
+"""Compare the sources of a blueprint's platform twins: Java, configuration, models, the rest.
 
 VanillaBP application code is platform-invariant in everything but the platform's own
 annotations and APIs. The twins of a blueprint are supposed to prove that continuously, so
 this script compares them and fails on every difference which is not approved.
 
-  <group>/<blueprint-id>/springboot/**/src/{main,test}/java/**/*.java
-  <group>/<blueprint-id>/quarkus/**/src/{main,test}/java/**/*.java
+  <group>/<blueprint-id>/springboot/**/src/**
+  <group>/<blueprint-id>/quarkus/**/src/**
 
-Compared is what the code says, not how it is written down: package and import lines and
+Of a Java file, compared is what the code says, not how it is written down: package and import lines and
 comments are removed before comparing, so a different import or a Javadoc explaining one
 platform never shows up as a difference. What remains - types, signatures, annotations and
 bodies - has to be identical or approved.
+
+Of a yaml file, compared are the settings and not the text, because the comments explain one
+platform each. The settings which belong to a platform are left out (PLATFORM_SETTINGS says
+which and why): 'spring.datasource.url' and 'quarkus.datasource.jdbc.url' say the same thing
+in two languages. What is left is what VanillaBP, the adapters and the blueprint itself read,
+and that is the same on both platforms. A missing profile file and a name-clash-avoidance mode
+which only one twin sets are the two mistakes this would have found in 2026.
+
+Every other file, a BPMN model, a template, an SQL script or an OpenAPI file, has to be the same
+byte by byte. PLATFORM_FILES names the few which only one platform has.
+
+POMs, READMEs and AGENTS.md are not compared. They describe one platform each, so nearly every
+line differs, and an approval of such a difference would say nothing.
 
 Approved differences live in '<group>/<blueprint-id>/twin-diff-allow.txt', one line each:
 
@@ -44,6 +57,7 @@ Usage: bin/check_twin_diff.py [blueprints.yaml]
 """
 
 import hashlib
+import re
 import sys
 from difflib import unified_diff
 from pathlib import Path
@@ -62,6 +76,27 @@ CATEGORIES_BEFORE_THEIR_TWIN_PHASE = ()
 # started on Spring Boot, and its Quarkus twin is written.
 BLUEPRINTS_BEFORE_THEIR_TWIN_PHASE = ()
 
+# The settings of a yaml file which only one platform reads, by the beginning of their name, and
+# what they are. The other twin says the same in settings of its own or needs nothing.
+PLATFORM_SETTINGS = {
+    r"spring\.": "Spring Boot itself",
+    r"logging\.": "the log levels on Spring Boot",
+    r"server\.": "the web server on Spring Boot",
+    r"management\.": "the management endpoints of Spring Boot",
+    r"%?\"?[a-z,-]*\"?\.?quarkus\.": "Quarkus itself",
+    r"vanillabp\.adapters\.[^.]+\.webapps\.":
+        "the web applications of the engines, which the adapters bring on Spring Boot only",
+    r"cibseven\.webclient\.": "the web client of CIB seven, which runs on Spring Boot only",
+    r"business-cockpit\.jwt\.enabled$":
+        "switches off the login tokens of the cockpit, which are off by default on Spring Boot",
+}
+
+# The files which only one platform has, by the end of their path.
+PLATFORM_FILES = (
+    # how Spring Boot finds the auto-configuration of a module
+    "META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports",
+)
+
 TODO_REASON = "TODO: say why the twins differ here"
 
 HEADER = """\
@@ -72,18 +107,53 @@ HEADER = """\
 """
 
 
-def java_sources(platform_directory):
-    """Every Java source of a platform twin, keyed by its path inside the twin."""
+def sources_of(platform_directory):
+    """Every source file of a platform twin, keyed by its path inside the twin."""
 
     sources = {}
-    for java in sorted(platform_directory.glob("**/src/*/java/**/*.java")):
-        path = java.relative_to(platform_directory)
+    for file in sorted(platform_directory.glob("**/src/**/*")):
+        path = file.relative_to(platform_directory)
         # A build writes the code it generates from an OpenAPI file below 'target'. That code
         # is not part of the blueprint, and each platform generates its own.
-        if "target" in path.parts:
+        if "target" in path.parts or not file.is_file():
             continue
-        sources[path.as_posix()] = java
+        if path.as_posix().endswith(PLATFORM_FILES):
+            continue
+        sources[path.as_posix()] = file
     return sources
+
+
+def content_of(file):
+    """What is compared of a file, as a list of lines."""
+
+    if file.suffix == ".java":
+        return code_of(file)
+    if file.suffix in (".yaml", ".yml"):
+        return settings_of(file)
+    content = file.read_bytes()
+    try:
+        return content.decode("utf-8").splitlines()
+    except UnicodeDecodeError:
+        return [f"binary, {hashlib.sha256(content).hexdigest()}"]
+
+
+def settings_of(file):
+    """The settings of a yaml file as 'name: value', without the ones of one platform."""
+
+    import yaml
+
+    def flat(node, name):
+        if isinstance(node, dict) and node:
+            for key, value in node.items():
+                yield from flat(value, f"{name}.{key}" if name else str(key))
+        else:
+            yield name, node
+
+    return sorted(
+        f"{name}: {value!r}"
+        for document in yaml.safe_load_all(file.read_text(encoding="utf-8"))
+        for name, value in flat(document or {}, "")
+        if name and not any(re.match(own, name) for own in PLATFORM_SETTINGS))
 
 
 def code_of(java):
@@ -158,10 +228,10 @@ def difference_of(blueprint, path, springboot, quarkus):
 
     if springboot is None or quarkus is None:
         present = "quarkus" if springboot is None else "springboot"
-        java = quarkus if springboot is None else springboot
-        return f"only-{present}", "\n".join(code_of(java))
+        file = quarkus if springboot is None else springboot
+        return f"only-{present}", "\n".join(content_of(file))
 
-    left, right = code_of(springboot), code_of(quarkus)
+    left, right = content_of(springboot), content_of(quarkus)
     if left == right:
         return None
     diff = unified_diff(
@@ -182,8 +252,8 @@ def hash_of(text):
 def differences_of(blueprint_directory):
     """Every difference between the twins of one blueprint, keyed by its file."""
 
-    springboot = java_sources(blueprint_directory / "springboot")
-    quarkus = java_sources(blueprint_directory / "quarkus")
+    springboot = sources_of(blueprint_directory / "springboot")
+    quarkus = sources_of(blueprint_directory / "quarkus")
 
     found = {}
     for path in sorted(set(springboot) | set(quarkus)):

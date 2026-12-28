@@ -13,6 +13,7 @@ import { pathToFileURL } from 'node:url';
 import { after, before, describe, it } from 'node:test';
 import { build } from 'esbuild';
 import { chromium } from 'playwright';
+import { expect } from 'playwright/test';
 import { findFrameworkCode } from '@vanillabp/bc-module-kit/check';
 import { startServer } from './server.js';
 
@@ -146,7 +147,7 @@ describe('a cockpit with a header', () => {
     const { page, pageErrors } = await openPage('?header');
     assert.deepEqual(await showHeader(page), [{ moduleId: 'loan-approval', element: BUTTON }]);
     const button = page.getByTestId('request-loan');
-    assert.equal(await button.textContent(), 'Request a loan');
+    await assertText(button, 'Request a loan');
     assert.equal(await page.locator(`#header ${BUTTON}`).evaluate((element) => element.shadowRoot?.mode), 'open');
     // The page makes every button green. The button of the module keeps its own colour.
     assert.notEqual(await button.evaluate((element) => getComputedStyle(element).backgroundColor), 'rgb(0, 128, 0)');
@@ -198,7 +199,7 @@ describe('a cockpit with a header', () => {
     for (const values of [{ applicant: ' ', amount: '25000' }, { applicant: 'Jane Doe', amount: '0' }, { applicant: 'Jane Doe', amount: '' }]) {
       await fillIn(page, values);
       await page.getByTestId('start-form-ok').click();
-      assert.equal(await page.getByTestId('start-form-error').textContent(), 'Please enter the applicant and an amount above zero.');
+      await assertText(page.getByTestId('start-form-error'), 'Please enter the applicant and an amount above zero.');
     }
     assert.deepEqual(received, []);
     assert.equal(await dialogs(page).count(), 1);
@@ -215,7 +216,7 @@ describe('a cockpit with a header', () => {
       await openStartForm(page);
       await fillIn(page, { applicant: 'Jane Doe', amount: '25000' });
       await page.getByTestId('start-form-ok').click();
-      assert.equal(await page.getByTestId('start-form-error').textContent(), text);
+      await assertText(page.getByTestId('start-form-error'), text);
       assert.equal(received.length, 1);
       assert.equal(await dialogs(page).count(), 1);
       assert.equal(await page.getByTestId('start-form-ok').isEnabled(), true);
@@ -227,9 +228,9 @@ describe('a cockpit with a header', () => {
   it('speaks the language of the user', async () => {
     const { page } = await openPage('?header&language=de');
     await showHeader(page);
-    assert.equal(await page.getByTestId('request-loan').textContent(), 'Kredit beantragen');
+    await assertText(page.getByTestId('request-loan'), 'Kredit beantragen');
     await openStartForm(page);
-    assert.equal(await page.getByTestId('start-form-cancel').textContent(), 'Abbrechen');
+    await assertText(page.getByTestId('start-form-cancel'), 'Abbrechen');
     await page.close();
   });
 });
@@ -288,3 +289,12 @@ describe('a cockpit without a header', () => {
     await page.close();
   });
 });
+
+/**
+ * Waits until a locator is visible and shows exactly this text, at most five seconds.
+ * A hidden element has a text too, so the text alone would not say that a user sees it.
+ */
+async function assertText(locator, expected) {
+  await expect(locator).toBeVisible({ timeout: 5000 });
+  await expect(locator).toHaveText(expected, { timeout: 5000 });
+}

@@ -304,11 +304,21 @@ module test runs under the BPMS profile of the build, but it reads the profile f
 source root. A test root without `application-<bpms>.yaml` runs that profile under the default.
 Then it tests a configuration the blueprint does not ship. So a test root has a profile file
 for every BPMS whose application profile names a mode. `bin/check_scoping_modes.py` compares
-every profile of every source root of a blueprint, main and test, and fails on a difference:
+every profile of every source root of a blueprint, main and test, and fails on a difference. It reads
+the file a workflow module ships as well, `<module-id>/<module-id>.yaml`, and a mode set for one
+module or one workflow:
 
 ```bash
 python3 bin/check_scoping_modes.py
 ```
+
+No file shows an environment variable, and `VANILLABP_ADAPTERS_CAMUNDA7_NAMECLASHAVOIDANCE` would win
+over every file. So the CI sets no `VANILLABP_*` variable which changes a mode. The address of the
+Camunda 8 cluster is the only one it sets.
+
+The script also checks that every profile which sets up a Camunda 8 adapter names `job-lease`. The
+adapter has no default for this key and ends the start without it. A build shows that only after it
+has started a cluster.
 
 A Maven module which runs no BPMS has no BPMS profile to compare. The simulator of
 `module-under-load` is such a module, and `MODULES_WITHOUT_A_BPMS` in the script names it.
@@ -655,9 +665,17 @@ sources are the same in both twins, so `check_twin_diff.py` finds no difference 
 README of the Quarkus twin calls it "an application of its own" and does not name the platform,
 like every Quarkus README.
 
-Where both twins are there, it compares their Java sources after removing package lines,
-imports and comments. So a different import or a Javadoc written for one platform is never a
-difference. Everything left over has to be approved in
+Where both twins are there, it compares everything below their `src` directories:
+
+- Java sources, after removing package lines, imports and comments. So a different import or a
+  Javadoc written for one platform is never a difference.
+- yaml files by their settings, without the comments. Settings only one platform reads, like
+  `spring.*` and `quarkus.*`, are left out. `PLATFORM_SETTINGS` in the script lists them. What
+  VanillaBP, the adapters and the blueprint read has to be the same.
+- every other file byte by byte: BPMN models, templates, SQL scripts, OpenAPI files.
+
+POMs, READMEs and `AGENTS.md` are not compared, because they describe one platform each. Everything
+left over has to be approved in
 `<group>/<blueprint-id>/twin-diff-allow.txt`, one line per file:
 
 ```
@@ -677,6 +695,19 @@ spread to every blueprint copied from this one.
 
 Write the reason in terms of the platform, not of the code. "bean and injection annotations
 only" says what a reviewer needs. "uses @Inject" does not.
+
+## The quoted yaml blocks
+
+A README may quote a part of a configuration file. Name the file in backticks in the paragraph right
+above the block. `bin/check_yaml_blocks.py` then compares the two: every key of the block has to be in
+the file with the same value. The block may leave out what it wants, and it may start at a deeper key.
+
+```bash
+python3 bin/check_yaml_blocks.py
+```
+
+A block whose paragraph names no file is an example, and the script only lists it. In a file table,
+say what a profile file is for and do not list its settings. A list goes stale, and no check reads it.
 
 ## The file tables
 
@@ -885,6 +916,10 @@ names for `io.camunda:camunda-client-java`. This client is the lowest cluster ve
 accepts. So the cluster moves with the adapter. A pin used to be here, and it fell behind: it
 said 8.10.0 while the adapter was built against 8.10.5. Set `CAMUNDA_VERSION` to run another
 version on purpose.
+
+The cluster is one container. It keeps its secondary storage, the place it answers searches from, in
+an H2 database in its own memory. No blueprint needs Elasticsearch, the ones which search and which
+read history and diagrams included.
 
 Locally the script first asks Maven with your own settings, so an adapter you installed yourself
 wins. If that does not find the adapter, it asks again with `.github/maven/settings.xml`. So you need no profile and no settings of your

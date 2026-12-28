@@ -12,6 +12,7 @@ import { pathToFileURL } from 'node:url';
 import { after, before, describe, it } from 'node:test';
 import { build } from 'esbuild';
 import { chromium } from 'playwright';
+import { expect } from 'playwright/test';
 import { findFrameworkCode } from '@vanillabp/bc-module-kit/check';
 import { startServer } from './server.js';
 
@@ -307,11 +308,11 @@ describe('a new build of the module', () => {
   });
 });
 
-/** Waits until a locator shows a text, at most five seconds. */
+/**
+ * Waits until a locator is visible and shows exactly this text, at most five seconds.
+ * A hidden element has a text too, so the text alone would not say that a user sees it.
+ */
 async function assertText(locator, expected) {
-  try {
-    await locator.filter({ hasText: expected }).waitFor({ timeout: 5000 });
-  } catch {
-    assert.equal(await locator.textContent(), expected);
-  }
+  await expect(locator).toBeVisible({ timeout: 5000 });
+  await expect(locator).toHaveText(expected, { timeout: 5000 });
 }

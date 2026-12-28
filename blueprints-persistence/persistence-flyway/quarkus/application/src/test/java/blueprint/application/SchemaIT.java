@@ -148,6 +148,25 @@ public class SchemaIT {
 
   }
 
+  @Test
+  public void aNewerPatchOfTheEngineFindsItsMigrationsApplied() throws Exception {
+
+    if (!engineIsEmbedded()) {
+      return;
+    }
+
+    assertThat(appliedMigrations("flyway_schema_history"))
+        .describedAs(
+            "The engine's scripts are the same for every patch of a minor, so their versions name"
+                + " the minor and a zero. With the patch in the version, Flyway would miss the"
+                + " applied migrations of the older patch, and an existing database would stop the"
+                + " start.")
+        .filteredOn(migration -> migration.matches("\\S+ (camunda|operaton|cibseven) .*"))
+        .hasSize(7)
+        .allMatch(migration -> migration.matches("\\d+\\.\\d+\\.0\\.\\d .*"));
+
+  }
+
   /**
    * Asks the artifact which tables it brings instead of repeating a list nobody compares. Flyway
    * knows every migration it found and in which location it lies, so VanillaBP's are the scripts

@@ -123,6 +123,35 @@
         </executions>
       </plugin>
       <!--
+        The client of the API of the workflow module, for the integration test only. It comes from
+        the OpenAPI file of the module, so the test writes no path and no parameter by hand.
+      -->
+      <plugin>
+        <groupId>org.openapitools</groupId>
+        <artifactId>openapi-generator-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>loan-approval-test-client</id>
+            <goals>
+              <goal>generate</goal>
+            </goals>
+            <phase>generate-test-sources</phase>
+            <configuration>
+              <inputSpec>${project.basedir}/../loan-approval/src/main/resources/loan-approval/openapi/loan-approval.yaml</inputSpec>
+              <output>${project.build.directory}/generated-test-sources/openapi</output>
+              <addCompileSourceRoot>false</addCompileSourceRoot>
+              <addTestCompileSourceRoot>true</addTestCompileSourceRoot>
+              <apiPackage>blueprint.workflowmodule.loanapproval.client</apiPackage>
+              <modelPackage>blueprint.workflowmodule.loanapproval.client.model</modelPackage>
+              <configOptions>
+                <!-- The method returns the body. An error status comes as an exception of the REST client. -->
+                <returnResponse>false</returnResponse>
+              </configOptions>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <!--
         The application brings the adapters, so the rule of the parent POM which keeps them
         out of a workflow module is switched off here.
       -->

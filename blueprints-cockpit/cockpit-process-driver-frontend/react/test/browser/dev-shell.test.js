@@ -11,6 +11,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { after, before, describe, it } from 'node:test';
 import { chromium } from 'playwright';
+import { expect } from 'playwright/test';
 import { startServer } from './server.js';
 
 const projectDir = resolve(import.meta.dirname, '..', '..');
@@ -170,7 +171,7 @@ describe('the page "Process driver"', () => {
 
   it('names the switch of the driver when the application does not answer at all', async () => {
     const { page, pageErrors } = await openDevShell({ driver: 502 });
-    await assertText(page.getByTestId('process-driver-error'), "The application does not answer. Start the application with the Maven profile 'test-driver' and the property 'process-driver.enabled=true'.");
+    await assertText(page.getByTestId('process-driver-error'), "The application does not answer. Start the application with the Maven profile 'test-driver' and the property 'process-driver.enabled=true'. The README of the backend shows the command.");
     assert.deepEqual(pageErrors, []);
     await page.close();
   });
@@ -248,11 +249,11 @@ describe('the names of the web components', () => {
   });
 });
 
-/** Waits until a locator shows a text, at most fifteen seconds: the dev shell waits for the cockpit. */
+/**
+ * Waits until a locator is visible and shows exactly this text, at most fifteen seconds: the dev shell waits for the cockpit.
+ * A hidden element has a text too, so the text alone would not say that a user sees it.
+ */
 async function assertText(locator, expected) {
-  try {
-    await locator.filter({ hasText: expected }).waitFor({ timeout: 15000 });
-  } catch {
-    assert.equal(await locator.textContent(), expected);
-  }
+  await expect(locator).toBeVisible({ timeout: 15000 });
+  await expect(locator).toHaveText(expected, { timeout: 15000 });
 }

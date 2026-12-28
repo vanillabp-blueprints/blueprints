@@ -40,7 +40,8 @@
     <operaton-adapter.version>2.0.1</operaton-adapter.version>
     <!--
       The engine versions of the BPMS adapters above. The JSON dataformat of the engine has to
-      have the same version as the engine, so these follow the adapters, not Renovate.
+      have the same version as the engine, so these follow the adapters, not Renovate. No BOM
+      manages it. These pins go when the adapters publish one which does.
     -->
     <camunda7-engine.version>7.24.0</camunda7-engine.version>
     <operaton-engine.version>2.2.2</operaton-engine.version>

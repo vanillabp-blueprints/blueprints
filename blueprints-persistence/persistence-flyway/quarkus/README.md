@@ -66,7 +66,7 @@ quarkus:
 ```
 
 The price is that the version numbers have to stay apart. VanillaBP numbers its own in 2.x, and
-the engine uses its version. This application and its workflow modules pick their own. A
+the engine uses its minor version. This application and its workflow modules pick their own. A
 collision is loud, not silent: Flyway ends the boot with "Found more than one migration with
 version X". `SchemaIT` asserts that the migrations of every owner are in that one history. A
 location left out of the list would show up there.
@@ -117,10 +117,23 @@ target/classes/db/migration-engine/V7.24.0.1__camunda_engine.sql
                                    ...
 ```
 
-Two properties in the `camunda7` profile decide it. `camunda7-engine.version` is also the
-migration version. `camunda7-engine.database` is needed because Camunda ships one set of
-scripts per database. Raising the engine version raises the schema with it. The new scripts are
-new migrations, not edits to applied ones. Those scripts write the engine's own version table,
+No file here names the engine version. The build takes the JAR which the adapter brings and reads
+the version from its name, so the schema and the engine cannot be of two versions. The property
+`camunda7-engine.database` in the `camunda7` profile is needed because Camunda ships one set of
+scripts per database.
+
+The migration version is the minor of the engine with a zero behind it, `7.24.0` for every 7.24. The
+engines change their create scripts with a minor and not with a patch. So an adapter which brings a
+newer patch changes nothing in an existing database: Flyway finds the same names and the same
+content. If a patch ever changed a script, Flyway would compare the checksums and stop the start.
+
+The scripts are for a new database. They create the tables, they do not change them. What an existing
+database needs when a newer engine comes is in the wiki of the adapter, for
+[Camunda 7](https://github.com/vanillabp/camunda7-adapter/wiki/Configuration#a-newer-engine-on-an-existing-database),
+[Operaton](https://github.com/vanillabp/operaton-adapter/wiki/Configuration#a-newer-engine-on-an-existing-database) and
+[CIB seven](https://github.com/vanillabp/cibseven-adapter/wiki/Home#a-newer-engine-on-an-existing-database).
+
+The scripts also write the engine's own version table,
 `ACT_GE_SCHEMA_LOG`, and it stays the engine's business. A configured table prefix does not
 work with them, because their statements carry fixed table names.
 
@@ -215,9 +228,8 @@ reads their `camunda:` attributes:
 mvn install verify -Pcibseven
 ```
 
-The `operaton` profile takes the scripts out of Operaton's engine JAR in the same way. Its
-property `operaton-engine.version` is the migration version. The `cibseven` profile does the
-same with CIB seven's engine JAR and `cibseven-engine.version`. It leaves out the script of CIB
+The `operaton` profile takes the scripts out of Operaton's engine JAR in the same way. The
+`cibseven` profile does the same with CIB seven's engine JAR. It leaves out the script of CIB
 seven's modeler, because the adapter switches the modeler off.
 
 Start the application:

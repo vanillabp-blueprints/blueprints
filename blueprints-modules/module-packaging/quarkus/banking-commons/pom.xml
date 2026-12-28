@@ -25,6 +25,10 @@
     <maven.compiler.proc>full</maven.compiler.proc>
     <quarkus.version>3.40.2</quarkus.version>
     <jandex-maven-plugin.version>3.6.1</jandex-maven-plugin.version>
+    <!--
+      Not part of the Quarkus BOM, so this blueprint says which version it uses. A pin
+      goes when the Quarkus BOM manages its library.
+    -->
     <lombok.version>1.18.48</lombok.version>
   </properties>
 

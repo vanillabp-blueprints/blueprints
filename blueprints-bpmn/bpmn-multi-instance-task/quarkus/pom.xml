@@ -36,7 +36,10 @@
     <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
     <maven-failsafe-plugin.version>3.6.1</maven-failsafe-plugin.version>
     <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
-    <!-- Not part of the Quarkus BOM, so this blueprint says which version it uses. -->
+    <!--
+      Not part of the Quarkus BOM, so this blueprint says which version it uses. A pin
+      goes when the Quarkus BOM manages its library.
+    -->
     <lombok.version>1.18.48</lombok.version>
     <assertj.version>3.27.7</assertj.version>
     <!-- All VanillaBP artifacts are version managed by the VanillaBP BOM. -->
@@ -48,7 +51,8 @@
     <operaton-adapter.version>2.0.1</operaton-adapter.version>
     <!--
       The engine versions of the BPMS adapters above. The JSON dataformat of the engine has to
-      have the same version as the engine, so these follow the adapters, not Renovate.
+      have the same version as the engine, so these follow the adapters, not Renovate. No BOM
+      manages it. These pins go when the adapters publish one which does.
     -->
     <camunda7-engine.version>7.24.0</camunda7-engine.version>
     <operaton-engine.version>2.2.2</operaton-engine.version>
