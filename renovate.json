@@ -77,6 +77,19 @@
       "enabled": false
     },
     {
+      "description": "TypeScript 7 waits until April 2027. '@hey-api/openapi-ts', which generates the API client of the cockpit frontends, stops with it: version 7 no longer has the programming interface of version 6 which the generator uses. The generator needs a release for it, so nothing in this repository can be changed to make it work. Because only one pull request is open at a time, a red one would hold back every other update. Renovate knows no rule which ends on a day, so the schedule leaves out the months December to March, and TypeScript 7 is proposed again from April on. It stays on the dependency dashboard until then. Remove this rule when TypeScript 7 is in use, or it pauses again next December. Without 'separateMultipleMajor' TypeScript 6, which the generator accepts, would not be proposed either.",
+      "matchFileNames": ["blueprints-cockpit/*-frontend/{react,vue}/package.json"],
+      "matchPackageNames": ["typescript"],
+      "separateMultipleMajor": true
+    },
+    {
+      "description": "The pause of the rule above. The hours are those of 'schedule' at the top.",
+      "matchFileNames": ["blueprints-cockpit/*-frontend/{react,vue}/package.json"],
+      "matchPackageNames": ["typescript"],
+      "matchNewValue": "/^7\\./",
+      "schedule": ["* 22-23,0-5 * 4-11 *"]
+    },
+    {
       "description": "The coordinates of the module-packaging blueprint are invented on purpose: it shows an application built from artifacts of its own, and 'com.acme' exists nowhere. Renovate reported them as dependencies it could not look up, which is true and useless, and a permanent warning on the dependency dashboard hides the real ones.",
       "matchPackageNames": ["/^com\\.acme/"],
       "enabled": false
