@@ -1207,10 +1207,16 @@ the pull request which moves the POMs to the release.
 
 ## Dependency updates
 
-Renovate opens the pull requests (`renovate.json`) at night, and merges them itself once the
-checks above are green. Every blueprint POM repeats the same versions. So an upgrade is one
-pull request which touches all of them, never one per blueprint. Only one is open at a time, so
-the matrix does not compete with the branch somebody works on.
+Renovate opens the pull requests (`renovate.json`) at night. A patch merges itself once the
+checks above are green, and so does a minor of a workflow action, a build tool or a test
+library. Every other minor and every major waits until somebody has read its release notes:
+the worker of [vanillabp/ops](https://github.com/vanillabp/ops/blob/main/OPERATIONS.md) or a
+person. These are the rules of all VanillaBP repositories.
+
+Every blueprint POM repeats the same versions. So an upgrade is one pull request which touches
+all of them, never one per blueprint. Only one is open at a time, so the matrix does not compete
+with the branch somebody works on. A pull request which waits therefore holds back the ones
+after it.
 
 Two exceptions are on purpose:
 
@@ -1219,8 +1225,8 @@ Two exceptions are on purpose:
   `.github/nightly-snapshots.properties` (see `After a release`). Once an adapter which pins its
   engine is released, the preset it ships keeps an update inside the line the blueprints build
   against.
-- Spring Boot and Quarkus are not merged automatically. Their versions are also written in the
-  table under `Versions` above, and a bot cannot carry them there.
+- A minor of Spring Boot or Quarkus gets a pull request of its own. The line is also written in
+  the table under `Versions` above, and a bot cannot carry it there.
 
 Automatic merging relies on the checks being required for the branch. Without branch protection
 which names them, Renovate merges as soon as GitHub lets it. Nobody wants that.

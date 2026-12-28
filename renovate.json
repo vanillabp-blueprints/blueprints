@@ -17,10 +17,21 @@
   "labels": ["dependencies"],
   "minimumReleaseAge": "3 days",
   "minimumReleaseAgeBehaviour": "timestamp-optional",
-  "automerge": true,
-  "platformAutomerge": true,
-  "automergeStrategy": "squash",
   "packageRules": [
+    {
+      "description": "Only a patch merges itself, as in every repository of VanillaBP. The rules about merging here are those of vanillabp/renovate-config, which this repository does not extend, because it has groups of its own. A minor or a major waits until the worker of vanillabp/ops or a person has read its release notes. A patch also goes first, because only one pull request is open at a time and this one does not wait for anybody.",
+      "matchUpdateTypes": ["patch"],
+      "automerge": true,
+      "platformAutomerge": true,
+      "prPriority": 1
+    },
+    {
+      "description": "Nothing of a workflow reaches a blueprint somebody copies, and the run which uses it shows a break. So a minor and a digest merge themselves here as well.",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "automerge": true,
+      "platformAutomerge": true
+    },
     {
       "description": "VanillaBP and the BPMS adapters follow the framework, not Renovate. Their versions are bumped when a release is cut, and while they are snapshots there is nothing to look up. Once the adapters are released the Camunda 8 preset extended above takes over, and it keeps a blueprint inside the release line it was written for: the version suffix (2.1.0-8.9) is the lowest cluster version the adapter accepts, and Renovate never proposes an update that changes it.",
       "matchPackageNames": ["/^io\\.vanillabp/"],
@@ -32,17 +43,40 @@
       "enabled": false
     },
     {
-      "description": "One pull request for everything Maven, minor and patch. The same version is repeated in every blueprint POM on purpose, so an upgrade touches all of them at once and the matrix builds every blueprint for it. Per dependency that was one full run each; grouped it is one run for all of them, and the property that matters is kept: no blueprint stays behind on a version its neighbour already moved.",
+      "description": "One pull request for all patches of Maven. The same version is repeated in every blueprint POM on purpose, so an upgrade touches all of them at once and the matrix builds every blueprint for it. Per dependency that was one full run each; grouped it is one run for all of them, and the property that matters is kept: no blueprint stays behind on a version its neighbour already moved.",
       "matchManagers": ["maven", "maven-wrapper"],
-      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "matchUpdateTypes": ["patch", "digest"],
       "groupName": "blueprint dependencies"
+    },
+    {
+      "description": "The minors get a pull request of their own, one for all of them. A group merges itself only when everything in it may, so one minor among the patches would hold back all of them.",
+      "matchManagers": ["maven", "maven-wrapper"],
+      "matchUpdateTypes": ["minor"],
+      "groupName": "blueprint dependencies (minor)"
+    },
+    {
+      "description": "Tools and test libraries merge themselves for a minor as well, together with the patches. A break in them shows up as a red build.",
+      "matchDatasources": ["maven"],
+      "matchPackageNames": [
+        "org.junit{/,}**",
+        "org.mockito{/,}**",
+        "org.testcontainers{/,}**",
+        "org.apache.maven.plugins{/,}**",
+        "com.diffplug.spotless{/,}**",
+        "org.jacoco{/,}**",
+        "org.codehaus.mojo{/,}**",
+        "org.projectlombok:lombok"
+      ],
+      "matchUpdateTypes": ["minor"],
+      "groupName": "blueprint dependencies",
+      "automerge": true,
+      "platformAutomerge": true
     },
     {
       "description": "Majors stay one pull request per dependency. A green build proves the least there, so they are read rather than counted, and grouping them would hide which one broke what.",
       "matchManagers": ["maven", "maven-wrapper"],
       "matchUpdateTypes": ["major"],
-      "groupName": "{{{depName}}}",
-      "automerge": false
+      "groupName": "{{{depName}}}"
     },
     {
       "description": "The WRAPPER is bumped by hand, the Maven distribution is not. Both live in this manager: 'maven-wrapper' names the wrapper, whose bump requires running the wrapper plugin to rewrite 'mvnw' and 'mvnw.cmd' - the hosted Renovate app cannot do that, its artifact update fails, and what is left replaces version strings while the scripts keep the old logic. 'maven' names the distribution in 'distributionUrl' and is a single line, so those updates work and stay automatic.",
@@ -95,16 +129,12 @@
       "enabled": false
     },
     {
-      "description": "Spring Boot and Quarkus are proposed as a patch and as a minor separately, rather than only as the newest version there is. Without this a waiting minor would hide the patch below it, and the patch is the one which merges itself.",
-      "matchPackageNames": [
-        "org.springframework.boot:spring-boot-starter-parent",
-        "org.springframework.boot:spring-boot-dependencies",
-        "io.quarkus.platform:quarkus-bom"
-      ],
+      "description": "A dependency of Maven is proposed as a patch and as a minor separately, rather than only as the newest version there is. Without this a waiting minor would hide the patch below it, and the patch is the one which merges itself.",
+      "matchManagers": ["maven", "maven-wrapper"],
       "separateMinorPatch": true
     },
     {
-      "description": "A minor of Spring Boot or Quarkus moves the line the blueprints are written for, and the versions table of CONTRIBUTING.md names that line, so it has to be carried there by hand. It leaves the group above and gets a pull request per platform, because a group is only as fast as the slowest thing in it and this one waits for a person.",
+      "description": "A minor of Spring Boot or Quarkus moves the line the blueprints are written for, and the versions table of CONTRIBUTING.md names that line, so it has to be carried there by hand. It leaves the group of the minors and gets a pull request per platform, because a group is only as fast as the slowest thing in it and this one waits for a person.",
       "matchPackageNames": [
         "org.springframework.boot:spring-boot-starter-parent",
         "org.springframework.boot:spring-boot-dependencies",
@@ -112,7 +142,6 @@
       ],
       "matchUpdateTypes": ["minor", "major"],
       "groupName": "{{{depName}}}",
-      "automerge": false,
       "addLabels": ["needs-doc-update"]
     },
     {
