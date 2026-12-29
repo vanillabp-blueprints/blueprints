@@ -53,7 +53,7 @@ which no process subscribes to, and no workflow starts. The call itself does not
 | `loan-approval/src/main/java/.../loanapproval/Workflow.java`                               | `ProcessService#startWorkflowByMessage` and the message name. The ONLY class using `ProcessService`                                          |
 | `loan-approval/src/main/java/.../loanapproval/Service.java`                                | the business code. Calls `Workflow` naming the business event, is called by `WorkflowTaskHandler`, never touches VanillaBP                   |
 | `loan-approval/src/main/java/.../loanapproval/model/Aggregate.java`                        | the workflow aggregate: a JPA entity with the natural ID as primary key, holding all state the process needs                                 |
-| `loan-approval/src/main/resources/loan-approval/loan-approval.yaml`                        | the module's own configuration. It is loaded by its file name and wins over `application.yaml`                                               |
+| `loan-approval/src/main/resources/loan-approval/loan-approval.yaml`                        | the module's own configuration. It is loaded by its file name, and `application.yaml` wins over it                                           |
 | `loan-approval/src/test/java/.../LoanApprovalIT.java`                                      | starts a real workflow and waits for the effect of the task                                                                                  |
 
 ## Boilerplate files

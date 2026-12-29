@@ -275,7 +275,7 @@ shared library is for: both modules ask the same directory the same question.
 
 Camunda 7 serves its own web applications, and the `camunda7` profile of this blueprint
 configures a user for them. They are also where prefixing becomes visible: the deployed
-processes are named `loan-approval-loan_approval` and `loan-repayment-loan_repayment` there,
+processes are named `loan-approval__loan_approval` and `loan-repayment__loan_repayment` there,
 while everything in this repository keeps calling them `loan_approval` and `loan_repayment`.
 Where they are served and how to log in is in the
 [adapter's wiki](https://github.com/vanillabp/camunda7-adapter/wiki/Cockpit-Tasklist-and-Admin).
