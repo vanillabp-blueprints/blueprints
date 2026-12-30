@@ -271,7 +271,7 @@ The names in those lines come from `banking-commons`. This is the shortest way t
 shared library is for: both modules ask the same directory the same question.
 
 You see the prefix wherever the engine shows its deployments. There the processes are named
-`loan-approval-loan_approval` and `loan-repayment-loan_repayment`. Everything in this
+`loan-approval__loan_approval` and `loan-repayment__loan_repayment`. Everything in this
 repository keeps calling them `loan_approval` and `loan_repayment`.
 
 ## How it works

@@ -51,8 +51,9 @@ What is worth looking at:
   scan never reaches the module. That is how it is when the module comes from another team as a
   JAR, and a module made from this blueprint keeps working there.
 - It brings its own configuration. `loan-approval/loan-approval.yaml` inside the module is
-  loaded automatically and wins over `application.yaml`. So the configuration a module needs
-  stays with the module and is not spread across the project.
+  loaded automatically. So the configuration a module needs stays with the module and is not
+  spread across the project. The file carries defaults: what the application sets in its
+  `application.yaml` wins over it.
 - One class per direction of the BPMN wiring. `Service` is the business code and never touches
   VanillaBP. `Workflow` is what the application tells the process and the only place
   `ProcessService` is injected. `WorkflowTaskHandler` is what the process tells the

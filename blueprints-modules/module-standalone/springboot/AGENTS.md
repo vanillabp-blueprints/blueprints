@@ -50,7 +50,7 @@ places or in none.
 | `src/main/java/.../loanapproval/Workflow.java`                 | what the application tells the process, e.g. `ProcessService#startWorkflow`. The ONLY class using `ProcessService`                           |
 | `src/main/java/.../loanapproval/Service.java`                  | the business code. Calls `Workflow` naming the business event, is called by `WorkflowTaskHandler`, never touches VanillaBP                   |
 | `src/main/java/.../loanapproval/model/Aggregate.java`          | the workflow aggregate: a JPA entity with the natural ID as primary key, holding all state the process needs, shared with no BPMS            |
-| `src/main/resources/loan-approval.yaml`                        | the module's own configuration. It is next to `application.yaml` and wins over it                                                            |
+| `src/main/resources/loan-approval.yaml`                        | the module's own configuration. It is next to `application.yaml`, which wins over it                                                         |
 | `src/test/java/.../LoanApprovalIT.java`                        | starts a real workflow and waits for the effect of the task                                                                                  |
 
 ## Boilerplate files
