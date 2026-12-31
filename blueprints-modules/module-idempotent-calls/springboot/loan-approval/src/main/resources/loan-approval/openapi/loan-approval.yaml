@@ -1,0 +1,84 @@
+openapi: 3.0.3
+info:
+  title: Loan approval
+  description: >
+    The API of the use case 'loan-approval'. A person opens the start form and the result in a
+    browser. The one POST request takes a header, which the address bar of a browser cannot send.
+    So the button of the start form sends it.
+
+    The build generates the Java interface 'LoanApprovalApi' from this file, and 'ApiController'
+    implements it. So the paths, the parameters and the answers below are the contract, and nobody
+    writes them by hand.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+tags:
+  - name: loan-approval
+    description: Operating the use case 'loan-approval'
+paths:
+  /loan-approval/api/start-form:
+    get:
+      tags:
+        - loan-approval
+      operationId: startForm
+      summary: Shows the page which plays the caller
+      responses:
+        '200':
+          description: A page with a button, which sends the same request each time it is pressed
+          content:
+            text/html:
+              schema:
+                type: string
+  /loan-approval/api/start:
+    post:
+      tags:
+        - loan-approval
+      operationId: start
+      summary: Starts a loan approval once, although the request may come twice
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: >
+            Names this request. The caller makes it up, and sends the same one when it repeats the
+            request
+          schema:
+            type: string
+        - name: amount
+          in: query
+          description: The amount requested
+          schema:
+            type: integer
+            default: 5000
+      responses:
+        '200':
+          description: >
+            The id of the loan request started. A repetition gets the same id
+          content:
+            text/plain:
+              schema:
+                type: string
+        '400':
+          description: The header is missing, so nothing was started
+        '409':
+          description: The same request is still running. The caller may send it again
+  /loan-approval/api/{loanRequestId}:
+    get:
+      tags:
+        - loan-approval
+      operationId: show
+      summary: Shows what the process did, which is the second half of operating it in a browser
+      parameters:
+        - name: loanRequestId
+          in: path
+          required: true
+          description: The id returned by starting the process
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The workflow aggregate as it is stored right now
+          content:
+            text/plain:
+              schema:
+                type: string

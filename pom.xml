@@ -43,6 +43,8 @@
     <module>blueprints-modules/module-standalone/quarkus</module>
     <module>blueprints-modules/module-interaction/springboot</module>
     <module>blueprints-modules/module-interaction/quarkus</module>
+    <module>blueprints-modules/module-idempotent-calls/springboot</module>
+    <module>blueprints-modules/module-idempotent-calls/quarkus</module>
     <module>blueprints-modules/module-packaging/springboot</module>
     <module>blueprints-modules/module-packaging/quarkus</module>
     <module>blueprints-modules/module-bpms-migration/springboot</module>

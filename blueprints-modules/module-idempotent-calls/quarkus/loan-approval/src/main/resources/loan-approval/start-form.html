@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!--
+  Plays the caller of the API. The address bar of a browser cannot send a header, so this page
+  sends it. It makes one key when it is loaded, and every press of the button uses that key. So
+  the second press is what a repeated request looks like.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Request a loan</title>
+</head>
+<body>
+  <h1>Request a loan</h1>
+  <p>Press the button twice. Both requests have the same key, so one workflow starts. Reload the
+    page to get a new key.</p>
+  <p>Idempotency-Key: <code id="key"></code></p>
+  <p>
+    <label>Amount <input id="amount" type="number" value="5000"></label>
+    <button id="request" type="button">Request the loan</button>
+  </p>
+  <ol id="answers"></ol>
+  <script>
+    // A browser offers randomUUID on localhost and over HTTPS only.
+    const idempotencyKey = crypto.randomUUID();
+    document.getElementById('key').textContent = idempotencyKey;
+
+    document.getElementById('request').addEventListener('click', async () => {
+      const amount = document.getElementById('amount').value;
+      const response = await fetch(`start?amount=${encodeURIComponent(amount)}`, {
+        method: 'POST',
+        headers: { 'Idempotency-Key': idempotencyKey },
+      });
+      const answer = document.createElement('li');
+      if (response.ok) {
+        const loanRequestId = await response.text();
+        const link = document.createElement('a');
+        link.href = loanRequestId;
+        link.textContent = loanRequestId;
+        answer.append('Loan request ', link);
+      } else {
+        answer.textContent = `Refused with status ${response.status}`;
+      }
+      document.getElementById('answers').append(answer);
+    });
+  </script>
+</body>
+</html>
