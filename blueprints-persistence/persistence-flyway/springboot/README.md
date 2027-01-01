@@ -33,12 +33,12 @@ The process is the one from `module-single`, and nothing about it changed: a loa
 a single service task. What changed is who creates the tables it needs, and who owns which of
 them.
 
-|                                                          Table                                                          |          Created by          |                               From                                |
-|-------------------------------------------------------------------------------------------------------------------------|------------------------------|-------------------------------------------------------------------|
-| `VANILLABP_PHASE_TWO_OUTBOX`, `VANILLABP_PHASE_TWO_OUTBOX_PAYLOAD`, `VANILLABP_TASK_DELIVERY`, `VANILLABP_HOUSEKEEPING` | Flyway, VanillaBP's history  | the SQL in `io.vanillabp:vanillabp-schema`, one file per database |
-| `ACT_*`                                                                                                                 | Flyway, the application's    | Camunda's own scripts, taken out of the engine JAR by the build   |
-| `LOAN_APPROVAL`                                                                                                         | Flyway, the module's history | `loan-approval/.../loan-approval/db/migration`                    |
-| `FLYWAY_SCHEMA_HISTORY*`                                                                                                | Flyway                       | one history table per owner, see below                            |
+|                                                                        Table                                                                         |          Created by          |                               From                                |
+|------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------|-------------------------------------------------------------------|
+| `VANILLABP_PHASE_TWO_OUTBOX`, `VANILLABP_PHASE_TWO_OUTBOX_PAYLOAD`, `VANILLABP_TASK_DELIVERY`, `VANILLABP_HOUSEKEEPING`, `VANILLABP_IDEMPOTENT_CALL` | Flyway, VanillaBP's history  | the SQL in `io.vanillabp:vanillabp-schema`, one file per database |
+| `ACT_*`                                                                                                                                              | Flyway, the application's    | Camunda's own scripts, taken out of the engine JAR by the build   |
+| `LOAN_APPROVAL`                                                                                                                                      | Flyway, the module's history | `loan-approval/.../loan-approval/db/migration`                    |
+| `FLYWAY_SCHEMA_HISTORY*`                                                                                                                             | Flyway                       | one history table per owner, see below                            |
 
 Three settings make this real, and all three are in the configuration, not in code.
 `ddl-auto: validate` makes Hibernate check the result instead of building it.
@@ -173,7 +173,10 @@ it instead of running the handler twice. Either
   (the default).
 ```
 
-Each of the four tables is checked that way, and the message names the one which is missing.
+Each of the first four tables is checked that way, and the message names the one which is
+missing. `VANILLABP_IDEMPOTENT_CALL` is not checked, because only an application which injects
+`IdempotentCalls` needs it. Such an application still starts without it, logs the statement
+which creates it, and its first call through `IdempotentCalls` fails.
 `MissingTableIT` holds this in place: it points VanillaBP's Flyway instance at a location
 without migrations.
 
