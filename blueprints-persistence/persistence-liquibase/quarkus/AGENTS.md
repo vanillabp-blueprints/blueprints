@@ -29,15 +29,17 @@ coordinates, which carry the name of the blueprint.
 | `persistence-liquibase`                                | Maven artifactId of the root POM                                                                                                                                        |
 | `LOAN_APPROVAL`                                        | the aggregate's table, in the entity AND in the module's changelog                                                                                                      |
 
-Four names are not placeholders and must not be renamed here: `VANILLABP_PHASE_TWO_OUTBOX`,
-`VANILLABP_PHASE_TWO_OUTBOX_PAYLOAD`, `VANILLABP_TASK_DELIVERY` and `VANILLABP_HOUSEKEEPING`
-are VanillaBP's tables. Each of the four can be given a name of its own at runtime, with
-`vanillabp.outbox.jdbc.table`, `vanillabp.outbox.jdbc.payload-table`,
-`vanillabp.outbox.jdbc.delivery-table` and `vanillabp.outbox.jdbc.housekeeping-table`. The
-changelog takes the same names through its properties `vanillabp.outbox.table`,
-`vanillabp.payload.table`, `vanillabp.delivery.table` and `vanillabp.housekeeping.table`, set
-before the include. If you write a name on one side only, nobody reads that table. This
-blueprint keeps the default names.
+Five names are not placeholders and must not be renamed here: `VANILLABP_PHASE_TWO_OUTBOX`,
+`VANILLABP_PHASE_TWO_OUTBOX_PAYLOAD`, `VANILLABP_TASK_DELIVERY`, `VANILLABP_HOUSEKEEPING` and
+`VANILLABP_IDEMPOTENT_CALL` are VanillaBP's tables. Only an application which injects
+`IdempotentCalls` uses the last one, but the schema artifact creates it anyway. Each of the five
+can be given a name of its own at runtime, with `vanillabp.outbox.jdbc.table`,
+`vanillabp.outbox.jdbc.payload-table`, `vanillabp.outbox.jdbc.delivery-table`,
+`vanillabp.outbox.jdbc.housekeeping-table` and `vanillabp.idempotency.table`. The changelog
+takes the same names through its properties `vanillabp.outbox.table`, `vanillabp.payload.table`,
+`vanillabp.delivery.table`, `vanillabp.housekeeping.table` and
+`vanillabp.idempotent-call.table`, set before the include. If you write a name on one side only,
+nobody reads that table. This blueprint keeps the default names.
 
 `loan-approval` is also the `logicalFilePath` of the module's changelog. Renaming the module
 means renaming that path. But never change the path of a changelog which was already applied

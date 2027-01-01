@@ -29,15 +29,17 @@ coordinates, which carry the name of the blueprint.
 | `persistence-flyway`                                | Maven artifactId of the root POM                                                                                                                                        |
 | `LOAN_APPROVAL`                                     | the aggregate's table, in the entity AND in the module's migration                                                                                                      |
 
-Four names are not placeholders and must not be renamed here: `VANILLABP_PHASE_TWO_OUTBOX`,
-`VANILLABP_PHASE_TWO_OUTBOX_PAYLOAD`, `VANILLABP_TASK_DELIVERY` and `VANILLABP_HOUSEKEEPING`
-are VanillaBP's tables. Each of the four can get a name of its own at runtime, with
-`vanillabp.outbox.jdbc.table`, `vanillabp.outbox.jdbc.payload-table`,
-`vanillabp.outbox.jdbc.delivery-table` and `vanillabp.outbox.jdbc.housekeeping-table`. The SQL
-in `io.vanillabp:vanillabp-schema` cannot follow such a name. It is generated while that
-artifact is built and carries the defaults. So whoever renames a table edits the generated
-statements as well. A table renamed on one side only is a table nobody reads. This blueprint
-keeps the default names.
+Five names are not placeholders and must not be renamed here: `VANILLABP_PHASE_TWO_OUTBOX`,
+`VANILLABP_PHASE_TWO_OUTBOX_PAYLOAD`, `VANILLABP_TASK_DELIVERY`, `VANILLABP_HOUSEKEEPING` and
+`VANILLABP_IDEMPOTENT_CALL` are VanillaBP's tables. Only an application which injects
+`IdempotentCalls` uses the last one, but the schema artifact creates it anyway. Each of the five
+can get a name of its own at runtime, with `vanillabp.outbox.jdbc.table`,
+`vanillabp.outbox.jdbc.payload-table`, `vanillabp.outbox.jdbc.delivery-table`,
+`vanillabp.outbox.jdbc.housekeeping-table` and `vanillabp.idempotency.table`. The SQL in
+`io.vanillabp:vanillabp-schema` cannot follow such a name. It is generated while that artifact
+is built and carries the defaults. So whoever renames a table edits the generated statements as
+well. A table renamed on one side only is a table nobody reads. This blueprint keeps the default
+names.
 
 `loan-approval` is also the name of the module's migration directory. It is one of the
 locations the extension reads. Renaming the module renames the directory and the location with
